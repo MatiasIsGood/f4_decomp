@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiExtraData.h"
 #include <stddef.h>
 #include <stdint.h>
 
@@ -22,12 +23,6 @@ public:
 };
 
 // src: RTTI (NiExtraData); name after CommonLibF4 NiExtraData.h
-class NiExtraData : public NiObject
-{
-public:
-    BSFixedString name;   // 010
-};
-
 // src: RTTI (NiFloatExtraData); the field as the NIF format names it (src: nif.xml (NifTools), Float Data).
 class NiFloatExtraData : public NiExtraData
 {
@@ -58,12 +53,6 @@ public:
     virtual bool IsEqual(NiObject* pObject);  // vptr at 0x00
     unsigned int m_uiRefCount;                // 0x08
     unsigned int m_uiUnk0C;                   // 0x0C
-};
-
-class NiExtraData : public NiObject
-{
-public:
-    void* m_pkName;             // 0x10
 };
 
 class NiFloatsExtraData : public NiExtraData

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
@@ -314,7 +315,6 @@ public:
 };
 
 
-class NiExtraData;
 class NiTimeController;
 
 // src: PDB 1.10.155 (base, the destructor, PrependController, GetExtraData, AddExtraData, RemoveExtraData and their
@@ -472,18 +472,6 @@ public:
 };
 
 // src: PDB 1.10.155 (base, the destructor, virtual slots 40 to 43 with their parameters; the size, 0x18)
-class NiExtraData : public NiObject
-{
-public:
-    virtual ~NiExtraData();
-    virtual bool KeepForExport() const;
-    virtual bool KeepForExporterOnly() const;
-    virtual bool IsStreamable() const;
-    virtual bool IsCloneable() const;
-
-    unsigned char unknown010[0x8];
-};
-
 // BSBehaviorGraphExtraData::TagS (src: PDB 1.10.155), a static the shared map does not name
 extern const BSFixedString DAT_146098df0;
 

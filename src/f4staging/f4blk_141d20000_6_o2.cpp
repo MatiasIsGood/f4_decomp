@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d20000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiExtraData.h"
 #include "NiPoint3.h"
 
 // @f4 0x141d26960
@@ -42,7 +43,6 @@ unsigned long long PackVertexData(unsigned int n, NiPoint3* pos, NiPoint2* uv0, 
 }
 }
 extern BSGraphics::Renderer DAT_1461e0900;
-class NiExtraData { public: char pad; };
 class NiObjectNET { public: bool AddExtraData(NiExtraData* d); };
 class BSPositionData : public NiExtraData {
 public:

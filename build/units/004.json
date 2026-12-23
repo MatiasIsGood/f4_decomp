@@ -6680,7 +6680,7 @@
 ],
 "symbols":{
 "?DAT_1458e2a00@f4m_1402be0a0@@3VBSFixedString@@A":"0x1458e2a00",
-"?GetExtraData@NiObjectNET@f4m_1402be0a0@@QEBAPEAVNiExtraData@2@AEBVBSFixedString@@@Z":"0x141b97a10"
+"?GetExtraData@NiObjectNET@f4m_1402be0a0@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z":"0x141b97a10"
 }
 },
 {
@@ -20181,7 +20181,7 @@
 "?FUN_141b0f450@f4m_1402f37b0@@YAXPEADPEAI@Z":"0x141b0f450",
 "?FUN_141b10830@BSCRC32@f4m_1402f3730@@SAXAEAI_KI@Z":"0x141b10830",
 "?FUN_141b10830@f4m_1402f37b0@@YAXAEAI_KI@Z":"0x141b10830",
-"?GetExtraData@NiObjectNET@f4m_1402f3f20@@QEBAPEAVNiExtraData@2@AEBVBSFixedString@@@Z":"0x141b97a10",
+"?GetExtraData@NiObjectNET@f4m_1402f3f20@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z":"0x141b97a10",
 "?HasKeyword@?$BGSTypedKeywordValueArray@$03@f4m_1402f3c40@@QEBA_NPEAVBGSKeyword@2@@Z":"0x1402f6810",
 "?QLength@BSFixedString@f4m_1402f3290@@QEBAIXZ":"0x141b42170",
 "?SwapMaterials@BGSModelMaterialSwap@f4m_1402f3290@@QEBAXPEAVNiAVObject@2@@Z":"0x140052fc0",
@@ -22615,7 +22615,8 @@
 "?Deallocate@BSTObjectArenaScrapAlloc@f4m_1402fe090@@QEBAXPEAX@Z":"0x141b138c0",
 "?DoCombine@BSMeshCombiner@f4m_1402fe090@@QEAAPEAVNiNode@2@PEBD@Z":"0x14283b6a0",
 "?FUN_1402ff190@f4m_1402fe090@@YAHPEBUCollisionLayerClosure@1@W4COL_LAYER@1@@Z":"0x1402ff190",
-"?FUN_140301190@NiObjectNET@f4m_1402fe090@@QEAAPEAVNiExtraData@2@AEBVBSFixedString@@AEBUCreateBSXFlags@2@@Z":"0x140301190",
+"?FUN_1403010d0@NiExtraDataContainer@f4m_1402fe090@@IEAAPEAVNiExtraData@@AEBVBSFixedString@@AEBUCreateBSXFlags@2@@Z":"0x1403010d0",
+"?FUN_140301190@NiObjectNET@f4m_1402fe090@@QEAAPEAVNiExtraData@@AEBVBSFixedString@@AEBUCreateBSXFlags@2@@Z":"0x140301190",
 "?FUN_141b97820@f4m_1402fe090@@YAXPEAVNiObjectNET@1@AEBVBSFixedString@@@Z":"0x141b97820",
 "?MakeIdentity@NiTransform@@QEAAXXZ":"0x141b8fdd0",
 "?SettingUpdated@SettingHandlerMap@f4m_1402fe090@@YAXAEBVSetting@@@Z":"0x141c91e10",
@@ -22731,8 +22732,8 @@
 "?FUN_141b10fc0@f4m_1402ff190@@YAXPEAUBSTArrayBase@@@Z":"0x141b10fc0",
 "?FUN_141b10fd0@f4m_1402ff190@@YAXPEAVBSTArrayHeapAllocator@@@Z":"0x141b10fd0",
 "?FUN_141b11250@f4m_1402ff190@@YAXPEAVBSTArrayHeapAllocator@@@Z":"0x141b11250",
-"?FUN_141b978c0@f4m_1402ff190@@YA_NPEAVNiObjectNET@1@PEAVNiExtraData@1@@Z":"0x141b978c0",
-"?FUN_141cade80@f4m_1402ff190@@YAPEAVNiExtraData@1@PEAXI@Z":"0x141cade80",
+"?FUN_141b978c0@f4m_1402ff190@@YA_NPEAVNiObjectNET@1@PEAVNiExtraData@@@Z":"0x141b978c0",
+"?FUN_141cade80@f4m_1402ff190@@YAPEAVNiExtraData@@PEAXI@Z":"0x141cade80",
 "?FUN_141d7eff0@f4m_1402ff190@@YAPEAVNiCollisionObject@1@PEAXIPEAVbhkPhysicsSystem@1@@Z":"0x141d7eff0",
 "?FUN_141d83b60@f4m_1402ff190@@YAPEAVbhkPhysicsSystem@1@PEAXPEAVhknpPhysicsSystemData@1@@Z":"0x141d83b60",
 "?FUN_141d8c7a0@f4m_1402ff190@@YAPEAVhknpCompressedMeshShape@1@PEAXAEAUhkVector4f@1@@Z":"0x141d8c7a0",
@@ -43728,7 +43729,7 @@
 "?FUN_140355610@f4m_140353c60@@YAXPEAUSearchOwner@1@HPEAUNestedSearchArgs@1@@Z":"0x140355610",
 "?FUN_1405641b0@f4m_1403537c0@@YA_NPEAXPEBX_N@Z":"0x1405641b0",
 "?FUN_140568ff0@f4m_140353cf0@@YAGPEAXH@Z":"0x140568ff0",
-"?GetExtraData@NiObjectNET@f4m_1403538e0@@QEBAPEAVNiExtraData@2@AEBVBSFixedString@@@Z":"0x141b97a10",
+"?GetExtraData@NiObjectNET@f4m_1403538e0@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z":"0x141b97a10",
 "?SetAtIfNotPresentImpl@?$BSTBTreePolicy@USubgraphIdentifier@f4m_140353430@@U12@UEntry@?$BSTScrapSet@USubgraphIdentifier@f4m_140353430@@@2@UBSTObjectArenaScrapAlloc@2@$0IA@$0A@@f4m_140353430@@QEAA_NAEBUSubgraphIdentifier@2@0@Z":"0x14035af70"
 }
 },
@@ -44245,7 +44246,7 @@
 "symbols":{
 "?DAT_146542bc0@f4m_140356380@@3VBSFixedString@@A":"0x146542bc0",
 "?FUN_1403539d0@f4m_140356380@@YAHPEBVParentVisitor@1@AEBV?$BSTSmartPointer@VParent@BSConnectPoint@f4m_140356380@@VBSTSmartPointerIntrusiveRefCount@3@@1@@Z":"0x1403539d0",
-"?GetExtraData@NiObjectNET@f4m_140356380@@QEBAPEAVNiExtraData@2@AEBVBSFixedString@@@Z":"0x141b97a10"
+"?GetExtraData@NiObjectNET@f4m_140356380@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z":"0x141b97a10"
 }
 },
 {
@@ -66648,7 +66649,7 @@
 "?ConfigureFadeNodeRange@f4m_1403cc5c0@@YAXAEAVBSFadeNode@1@M_N@Z":"0x1401cfac0",
 "?DAT_146723180@f4m_1403cc5c0@@3VBSFixedString@1@A":"0x146723180",
 "?FUN_141b97820@NiObjectNET@f4m_1403cc5c0@@QEAAX$$QEAVBSFixedString@2@@Z":"0x141b97820",
-"?GetExtraData@NiObjectNET@f4m_1403cc5c0@@QEBAPEAVNiExtraData@2@AEBVBSFixedString@2@@Z":"0x141b97a10",
+"?GetExtraData@NiObjectNET@f4m_1403cc5c0@@QEBAPEAVNiExtraData@@AEBVBSFixedString@2@@Z":"0x141b97a10",
 "?GetPortalGraph@TESWorldSpace@f4m_1403cc5c0@@QEAAPEAVBSPortalGraph@2@XZ":"0x1404949c0",
 "?SetLODMultType@BSFadeNode@f4m_1403cc5c0@@QEAAXW4ENUM_LOD_MULT@2@@Z":"0x1427d1d40",
 "?Update@NiAVObject@f4m_1403cc5c0@@QEAAXAEAVNiUpdateData@2@@Z":"0x141ba3be0",
@@ -71054,7 +71055,7 @@
 "?FUN_1403e88e0@f4m_1403e3ba0@@YA_JXZ":"0x1403e88e0",
 "?FUN_1403f4da0@f4m_1403e30d0@@YADPEAE@Z":"0x1403f4da0",
 "?GetEditorDead@TESObjectREFR@f4m_1403e35c0@@QEBA_NXZ":"0x1403f3ae0",
-"?GetExtraData@NiObjectNET@f4m_1403e35c0@@QEBAPEAVNiExtraData@2@AEBVBSFixedString@@@Z":"0x141b97a10",
+"?GetExtraData@NiObjectNET@f4m_1403e35c0@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z":"0x141b97a10",
 "?GetLight@TESObjectREFR@f4m_1403e35c0@@QEBA_NAEAUREFR_LIGHT@2@@Z":"0x1403f8b20",
 "?GetPersistentCell@TESObjectCELL@f4m_1403e30d0@@QEBA_NXZ":"0x1403af4a0",
 "?GetPortalGraph@TESObjectCELL@f4m_1403e35c0@@QEBAPEAVBSPortalGraph@2@XZ":"0x1403c2980",
@@ -72194,7 +72195,7 @@
 ],
 "symbols":{
 "?DAT_1459d6e30@f4m_1403e92b0@@3VBSFixedString@@A":"0x1459d6e30",
-"?GetExtraData@NiObjectNET@f4m_1403e92b0@@QEBAPEAVNiExtraData@2@AEBVBSFixedString@@@Z":"0x141b97a10",
+"?GetExtraData@NiObjectNET@f4m_1403e92b0@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z":"0x141b97a10",
 "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_1403e92b0@@VHandleManager@2@@f4m_1403e92b0@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@f4m_1403e92b0@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@f4m_1403e92b0@@@2@@Z":"0x14000ab60",
 "?Lock@BSSpinLock@@QEAAXPEBD@Z":"0x1400244d0",
 "?SetSize@?$NiTArray@V?$NiPointer@VNiAVObject@f4m_1403e92b0@@@f4m_1403e92b0@@V?$NiTNewInterface@V?$NiPointer@VNiAVObject@f4m_1403e92b0@@@f4m_1403e92b0@@@2@@f4m_1403e92b0@@QEAAXI@Z":"0x1403de4c0"

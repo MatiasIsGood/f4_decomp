@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
@@ -19,11 +20,6 @@ namespace BGSBodyPartDefs {
 extern BSFixedString DAT_1458e2a00;   // the limb extra data's name
 
 // src: PC_PDB_2019 (class key); only what this function needs
-class NiExtraData : public NiRefObject {
-public:
-    BSFixedString kName;                   // 0x10
-};
-
 class NiObjectNET : public NiRefObject {
 public:
     NiExtraData* GetExtraData(const BSFixedString& arKey) const;   // 0x141b97a10

@@ -5,6 +5,7 @@
 #include <new>
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "NiExtraData.h"
 
 // @f4 0x141c485a0
 namespace f4m_141c485a0 {
@@ -30,11 +31,6 @@ public:
     void* Allocate(uint64_t, unsigned int, bool);
 };
 class NiObject { protected: NiObject(); public: virtual ~NiObject(); uint64_t refCount; };
-class NiExtraData : public NiObject {
-public:
-    NiExtraData(const BSFixedString&);
-    const char* name;
-};
 void FUN_141b10fd0(BSTArrayHeapAllocator*);
 void FUN_141b10d00(BSTArrayBase*);
 extern __declspec(thread) unsigned int DAT_146a8c9c0;

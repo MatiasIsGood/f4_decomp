@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 
@@ -261,9 +262,6 @@ namespace f4m_140e78fb0 {
 class Actor;
 class BSClothExtraData;
 class ScrapHeap;
-class NiExtraData {
-    unsigned char extraDataHeader[0x18];
-};
 class NiObjectNET {
 public:
     bool AddExtraData(NiExtraData* data);

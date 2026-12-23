@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "Actor.h"
 #include "AIProcess.h"
+#include "NiExtraData.h"
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
@@ -20,7 +21,6 @@ namespace f4m_140dc9b40 {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 class NiNode;
-class NiExtraData;
 class BSFadeNode;
 class NiSwitchNode;
 class NiRTTI;
@@ -81,10 +81,6 @@ public:
 };
 
 class BSShaderTextureSet : public NiRefObject {};
-class NiExtraData : public NiRefObject {
-public:
-    BSFixedString m_kName;
-};
 class NiIntegerExtraData : public NiExtraData {
 public:
     int m_iValue;

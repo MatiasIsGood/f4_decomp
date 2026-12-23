@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <string.h>
+#include "NiExtraData.h"
 #include "Setting.h"
 #include "havok_base.h"
 #include "NiRefObject.h"
@@ -1318,12 +1319,6 @@ class NiObjectNET {};
 class NiAVObject : public NiObjectNET {};
 
 class NiObject : public NiRefObject {};
-class NiExtraData : public NiObject
-{
-public:
-    const char* m_kName;
-};
-
 class NiIntegerExtraData : public NiExtraData
 {
 public:

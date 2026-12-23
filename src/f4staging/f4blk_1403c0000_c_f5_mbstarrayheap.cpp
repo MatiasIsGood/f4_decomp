@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
@@ -56,7 +57,6 @@ class NiProperty;
 class NiShadeProperty;
 class BSShaderProperty;
 class NiTimeController;
-class NiExtraData;
 class NiExtraDataContainer;
 class NiCamera;
 class TESObjectCELL;
@@ -250,17 +250,8 @@ public:
     NiExtraDataContainer* pExtra;
 };
 
-class NiExtraData;
 
 // src: PDB 1.10.155 (base, member; the size, 0x18)
-class NiExtraData : public NiObject
-{
-public:
-    virtual ~NiExtraData();
-
-    BSFixedString m_kName;
-};
-
 // src: PDB 1.10.155 (member, GetBit and SetBit and their parameters)
 template <class T, class TOwner>
 class NiTFlags

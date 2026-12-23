@@ -6,6 +6,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NiExtraData.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -73,12 +74,6 @@ public:
 };
 
 // src: PC_PDB_2019 NiExtraData
-class NiExtraData : public NiRefObject
-{
-public:
-    BSFixedString m_kName;
-};
-
 // src: PC_PDB_2019 NiObjectNET
 class NiObjectNET
 {

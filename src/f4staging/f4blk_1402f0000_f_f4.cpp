@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "NiExtraData.h"
 #include <new>
 #include <intrin.h>
 #include <emmintrin.h>
@@ -365,8 +366,6 @@ public:
 };
 
 class NiCollisionObject : public NiObject {
-};
-class NiExtraData : public NiObject {
 };
 class bhkPhysicsSystem;
 

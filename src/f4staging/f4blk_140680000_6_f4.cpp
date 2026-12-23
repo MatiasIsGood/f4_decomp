@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFaceGenAnimationData.h"
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
@@ -13,7 +14,6 @@ class BSGeometry;
 class BSShaderProperty;
 class BSTriShape;
 class NiCamera;
-class NiExtraData;
 class NiNode;
 class NiRTTI;
 class NiSwitchNode;
@@ -74,11 +74,6 @@ public:
     BSFixedString m_kName;
     NiPointer<class NiTimeController> m_spControllers;
     class NiExtraDataContainer* pExtra;
-};
-class NiExtraData : public NiObject
-{
-public:
-    unsigned char unknown010[0x8];
 };
 class NiBound
 {

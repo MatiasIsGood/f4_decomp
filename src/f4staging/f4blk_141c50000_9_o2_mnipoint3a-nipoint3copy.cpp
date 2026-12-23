@@ -3,6 +3,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
@@ -17,7 +18,6 @@ namespace f4m_141c595a0 {
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiExtraData;
 
 namespace DirectX {
 namespace PackedVector {
@@ -49,11 +49,6 @@ public:
   char geometryState[0x40];
   unsigned int TriangleCount;
   unsigned short VertexCount;
-};
-
-class NiExtraData : public NiRefObject {
-public:
-  BSFixedString m_kName;
 };
 
 class NiBinaryExtraData : public NiExtraData {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <xmmintrin.h>
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 
 // @f4 0x141c93010
@@ -196,8 +197,6 @@ public:
 
 extern "C" const BSFixedString DAT_14609a098;
 extern "C" const void* DAT_145c08f18;
-
-class NiExtraData {};
 
 class NiAVObject;
 

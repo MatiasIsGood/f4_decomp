@@ -4,6 +4,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include <new>
@@ -115,7 +116,6 @@ public:
   virtual NiControllerManager *IsNiControllerManager();
   virtual void unresolved_vfunc_39();
 };
-class NiExtraData;
 class NiObjectNET : public NiObject {
 public:
   BSFixedString m_kName;
@@ -196,7 +196,6 @@ struct FindCharacterWorldObjFunctor {
         worldObjects.capacity, 15, sizeof(character));
   }
 };
-class NiExtraData : public NiObject {};
 class BSBoneMap : public NiExtraData {
 public:
   bool RemoveBone(const BSFixedString &);

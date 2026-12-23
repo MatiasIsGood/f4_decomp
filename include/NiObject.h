@@ -1,0 +1,85 @@
+// NiObject.h: NiObject, the base of every Gamebryo scene object (standards Q5: use it, do not redefine it).
+// src: PC_PDB_2019 (class NiObject, 0x10 bytes: nothing of its own beyond NiRefObject) and CommonLibF4
+// (RE::NiObject, MIT) for the virtual functions and their order, which is the 1.10.163 one. The tree names the same
+// functions in its own copies (IsNode in 558 of them, GetRTTI in 403, CreateClone, LoadBinary, LinkObject,
+// RegisterStreamables, SaveBinary, IsEqual, ProcessClone, PostLinkObject), which is the check on the order.
+// The two IsNode overloads are declared as CommonLibF4 declares them, the one without const first: Visual C++ gives
+// an overload set its slots in reverse, so the const one is slot 3 and the other slot 4.
+// Nothing here is defined, so a unit that only holds or passes an NiObject* compiles as it did. A unit that
+// constructs a derived object now stores the vftables its bases have, as the game's code does.
+#pragma once
+#include "f4_common.h"
+#include "NiRefObject.h"
+
+class bhkBlendCollisionObject;
+class bhkLimitedHingeConstraint;
+class bhkNiCollisionObject;
+class bhkNPCollisionObject;
+class bhkRigidBody;
+class BSDynamicTriShape;
+class BSFadeNode;
+class BSGeometry;
+class BSLines;
+class BSMultiBoundNode;
+class BSSegmentedTriShape;
+class BSSubIndexTriShape;
+class BSTriShape;
+class NiCloningProcess;
+class NiControllerManager;
+class NiGeometry;
+class NiLight;
+class NiNode;
+class NiObjectGroup;
+class NiParticles;
+class NiParticleSystem;
+class NiStream;
+class NiSwitchNode;
+class NiTriBasedGeom;
+class NiTriShape;
+class NiTriStrips;
+struct NiRTTI;
+
+// gamebryo/corelibs/nimain/niobject.h  (size 0x10)
+class NiObject : public NiRefObject
+{
+public:
+    // virtual functions in vftable order (the slots this class adds to NiRefObject's two)
+    virtual const NiRTTI* GetRTTI() const;                             // slot 2  (+0x10)
+    virtual NiNode* IsNode();                                          // slot 4  (+0x20)
+    virtual const NiNode* IsNode() const;                              // slot 3  (+0x18)
+    virtual NiSwitchNode* IsSwitchNode();                              // slot 5  (+0x28)
+    virtual BSFadeNode* IsFadeNode();                                  // slot 6  (+0x30)
+    virtual BSMultiBoundNode* IsMultiBoundNode();                      // slot 7  (+0x38)
+    virtual BSGeometry* IsGeometry();                                  // slot 8  (+0x40)
+    virtual NiTriStrips* IsTriStrips();                                // slot 9  (+0x48)
+    virtual BSTriShape* IsTriShape();                                  // slot 10 (+0x50)
+    virtual BSDynamicTriShape* IsDynamicTriShape();                    // slot 11 (+0x58)
+    virtual BSSegmentedTriShape* IsSegmentedTriShape();                // slot 12 (+0x60)
+    virtual BSSubIndexTriShape* IsSubIndexTriShape();                  // slot 13 (+0x68)
+    virtual NiGeometry* IsNiGeometry();                                // slot 14 (+0x70)
+    virtual NiTriBasedGeom* IsNiTriBasedGeom();                        // slot 15 (+0x78)
+    virtual NiTriShape* IsNiTriShape();                                // slot 16 (+0x80)
+    virtual NiParticles* IsParticlesGeom();                            // slot 17 (+0x88)
+    virtual NiParticleSystem* IsParticleSystem();                      // slot 18 (+0x90)
+    virtual BSLines* IsLinesGeom();                                    // slot 19 (+0x98)
+    virtual NiLight* IsLight();                                        // slot 20 (+0xa0)
+    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();            // slot 21 (+0xa8)
+    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();      // slot 22 (+0xb0)
+    virtual bhkRigidBody* IsBhkRigidBody();                            // slot 23 (+0xb8)
+    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();  // slot 24 (+0xc0)
+    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();            // slot 25 (+0xc8)
+    virtual NiObject* CreateClone(NiCloningProcess& arCloning);        // slot 26 (+0xd0)
+    virtual void LoadBinary(NiStream& arStream);                       // slot 27 (+0xd8)
+    virtual void LinkObject(NiStream& arStream);                       // slot 28 (+0xe0)
+    virtual bool RegisterStreamables(NiStream& arStream);              // slot 29 (+0xe8)
+    virtual void SaveBinary(NiStream& arStream);                       // slot 30 (+0xf0)
+    virtual bool IsEqual(NiObject* apObject);                          // slot 31 (+0xf8)
+    virtual void ProcessClone(NiCloningProcess& arCloning);            // slot 32 (+0x100)
+    virtual void PostLinkObject(NiStream& arStream);                   // slot 33 (+0x108)
+    virtual bool StreamCanSkip();                                      // slot 34 (+0x110)
+    virtual const NiRTTI* GetStreamableRTTI();                         // slot 35 (+0x118)
+    virtual uint32_t GetBlockAllocationSize() const;                   // slot 36 (+0x120)
+    virtual NiObjectGroup* GetGroup() const;                           // slot 37 (+0x128)
+    virtual void SetGroup(NiObjectGroup* apGroup);                     // slot 38 (+0x130)
+    virtual NiControllerManager* IsNiControllerManager();              // slot 39 (+0x138)
+};

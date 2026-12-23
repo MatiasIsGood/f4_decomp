@@ -4,17 +4,13 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 
 // @f4 0x140356380
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace f4m_140356380 {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
-
-class NiExtraData : public NiRefObject {
-public:
-    BSFixedString name;
-};
 
 class NiObjectNET {
 public:

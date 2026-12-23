@@ -4,6 +4,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 
 // @f4 0x14068f050
@@ -603,9 +604,6 @@ int FUN_14068f710(const Captures_14068f710* a_captures, const void* a_name, void
 // @f4 0x14068f780
 namespace f4m_14068f780 {
 extern BSFixedString DAT_145a01298;
-
-class NiExtraData : public NiRefObject {
-};
 
 class NiIntegersExtraData : public NiExtraData {
 public:

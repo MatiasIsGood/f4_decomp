@@ -1,4 +1,5 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#include "NiExtraData.h"
 #include "NiTransform.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
@@ -115,10 +116,6 @@ class NiAVObject : public NiObjectNET {
 public:
     NiTransform m_LocalTransform;
     NiTransform m_WorldTransform;
-};
-class NiExtraData : public NiRefObject {
-public:
-    BSFixedString m_kName;
 };
 class BSXFlags : public NiExtraData {
 public:

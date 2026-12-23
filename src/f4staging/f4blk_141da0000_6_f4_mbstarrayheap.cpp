@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiExtraData.h"
 #include "Setting.h"
 #include "hkPlanarPrelude.h"
 #include "BSReadWriteLock.h"
@@ -167,12 +168,6 @@ public:
 };
 
 // src: PDB 1.10.155 (the size, 0x18, a gap named by its offset)
-class NiExtraData
-{
-public:
-    unsigned char unknown000[0x18];
-};
-
 // src: PDB 1.10.155 (base, the destructor, the constructors, the members used, at their offsets, static members, the size, 0x80, gaps named by their offset)
 class BSClothExtraData : public NiExtraData
 {

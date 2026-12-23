@@ -5,6 +5,7 @@
 #include "BSReadWriteLock.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
 #include "BSTArray_inst.h"
+#include "NiExtraData.h"
 #include "NiPoint3A.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
@@ -63,12 +64,6 @@ struct bhkIAddToWorld;
 
 class NiObject : public NiRefObject // src: PC_PDB_2019 bhkWorld base
 {
-};
-
-class NiExtraData : public NiObject // src: reasoned from named extra data base
-{
-public:
-    BSFixedString m_kName;
 };
 
 class NiObjectNET : public NiObject // src: PC_PDB_2019 NiAVObject base
@@ -394,10 +389,6 @@ public:
 class NiObjectNET : public NiObject {};
 class NiAVObject : public NiObjectNET {};
 
-class NiExtraData : public NiObject {
-public:
-    BSFixedString name;
-};
 class NiIntegerExtraData : public NiExtraData {
 public:
     int value;

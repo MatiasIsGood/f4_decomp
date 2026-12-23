@@ -4,6 +4,7 @@
 #define HK_MASKTOCMP_F DAT_142e43890
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "NiExtraData.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "BSTEventSource.h"
@@ -267,15 +268,6 @@ struct hkStepInfo
     hkPadSpu<hkReal> m_endTime;
     hkPadSpu<hkReal> m_deltaTime;
     hkPadSpu<hkReal> m_invDeltaTime;
-};
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-
-    unsigned int m_uiRefCount;  // 0x8
-    BSFixedString m_kName;      // 0x10
 };
 
 class BSBound : public NiExtraData

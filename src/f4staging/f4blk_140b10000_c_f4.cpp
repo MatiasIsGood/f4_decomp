@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiExtraData.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <new>
@@ -1151,7 +1152,6 @@ public:
     void* data;
 };
 
-class NiExtraData;
 class NiNode;
 
 // A Gamebryo object with a name and extra data.  src: PC_PDB_2019 (class name); layout src: modding community
@@ -1356,11 +1356,6 @@ public:
 };
 
 // Data attached to a scene graph object.  src: PC_PDB_2019 NiExtraData
-class NiExtraData : public NiObject {
-public:
-    BSFixedString m_kName;
-};
-
 // The extra data that names the node a part was moved to.
 class Unknown140b1ce50ParentExtra : public NiExtraData {
 public:

@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NiExtraData.h"
 #include "Setting.h"
 #include "NiRefObject.h"
 
@@ -78,10 +79,6 @@ public:
 };
 class NiObject : public NiRefObject {};
 namespace BSStringPool { struct Entry; }
-class NiExtraData : public NiObject {
-public:
-    BSFixedString m_kName;
-};
 template<class T> class NiPointer {
 public:
     NiPointer() : m_pObject(0) {}

@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "NiExtraData.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -303,7 +304,6 @@ class BSFogProperty;
 class NiAVObject;
 class NiCamera;
 class NiCollisionObject;
-class NiExtraData;
 class NiExtraDataContainer;
 class NiLight;
 class NiNode;
@@ -394,10 +394,6 @@ public:
     virtual void slot_37();
     virtual void slot_38();
     virtual void slot_39();
-};
-
-class NiExtraData : public NiObject {
-    BSFixedString m_kName;
 };
 
 class NiObjectNET : public NiObject {

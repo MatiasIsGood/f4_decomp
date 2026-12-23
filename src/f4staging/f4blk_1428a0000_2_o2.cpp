@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include <new>
+#include "NiExtraData.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 
@@ -1218,13 +1219,6 @@ EyeCenterExtraData* FUN_1428a2960()
 // @f4 0x1428a2a20
 namespace f4m_1428a2a20 {
 // src: RTTI NiExtraData
-class NiExtraData {
-public:
-    virtual ~NiExtraData();
-
-    uint8_t extraData[0x10];
-};
-
 // src: RTTI NiFloatsExtraData
 class NiFloatsExtraData : public NiExtraData {
 public:

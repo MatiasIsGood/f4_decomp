@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
@@ -61,10 +62,6 @@ public:
     void SetCollisionObject(NiCollisionObject* collision);
 };
 
-class NiExtraData : public NiObject {
-public:
-    BSFixedString name;
-};
 class NiIntegerExtraData : public NiExtraData {
 public:
     int value;
@@ -553,10 +550,6 @@ public:
 class NiObjectNET : public NiObject {};
 class NiAVObject : public NiObjectNET {};
 
-class NiExtraData : public NiObject {
-public:
-    BSFixedString name;
-};
 class NiIntegerExtraData : public NiExtraData {
 public:
     int value;

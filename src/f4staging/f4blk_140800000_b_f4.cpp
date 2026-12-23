@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 #include <new>
 #include <string.h>
@@ -309,12 +310,6 @@ class NiObject : public NiRefObject
 };
 
 // src: PC_PDB_2019 (class name)
-class NiExtraData : public NiObject
-{
-public:
-    uint64_t unk10;  // 10
-};
-
 // src: PC_PDB_2019 (class name)
 class NiTextKeyExtraData : public NiExtraData
 {

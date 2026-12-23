@@ -79004,7 +79004,7 @@
 "??_7IAllocatorFunctor@BSTArrayBase@@6B@":"0x142c496c8",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z":"0x141b10d80",
 "?DAT_14609bdd8@f4m_141704710@@3VBSFixedString@1@B":"0x14609bdd8",
-"?GetExtraData@NiObjectNET@f4m_141704710@@QEBAPEAVNiExtraData@2@AEBVBSFixedString@2@@Z":"0x141b97a10",
+"?GetExtraData@NiObjectNET@f4m_141704710@@QEBAPEAVNiExtraData@@AEBVBSFixedString@2@@Z":"0x141b97a10",
 "?QString@BSFixedString@f4m_141704710@@QEBAPEBDXZ":"0x141b41fe0",
 "?SetAllocSize@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@III@Z":"0x141b10f40",
 "__imp__stricmp":"0x142c18038"

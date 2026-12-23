@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "NiExtraData.h"
 
 // @f4 0x1402f3290
 namespace f4m_1402f3290 {
@@ -775,7 +776,6 @@ int FUN_1402f3e40(Holder_1402f3e40* self, Mod_1402f3e40* mod)
 namespace f4m_1402f3f20 {
 extern BSFixedString DAT_146542bc0;
 
-class NiExtraData;
 class NiObjectNET
 {
 public:
@@ -796,13 +796,6 @@ template <class T> struct Arr
     uint32_t uiCapacity;
     uint32_t uiPad;
     uint32_t uiSize;
-};
-class NiExtraData
-{
-public:
-    void* vtbl;
-    uint32_t uiRefCount;
-    BSFixedString kName;
 };
 class ParentsExtra : public NiExtraData
 {

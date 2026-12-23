@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
+#include "NiExtraData.h"
 #include <intrin.h>
 #include <new>
 
@@ -63,7 +64,6 @@ class hclClothInstance
 public:
     float timing;
 };
-class NiExtraData { unsigned char storage[0x18]; };
 class BSClothExtraData : public NiExtraData
 {
     BSTArray<hkRefPtr<hclClothData> > ClothDataA;

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
+#include "NiExtraData.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
@@ -483,7 +484,6 @@ int FUN_1401c6420(Owner_1401c6420* owner, Closure_1401c6420* closure)
 namespace f4m_1401c64b0 {
 // src: PC_PDB_2019 class and member names, with scene object layouts from the modding community.
 class BSFixedString;
-class NiExtraData;
 class NiTimeController;
 class NiCollisionObject;
 class NiNode;
@@ -570,12 +570,6 @@ namespace BSContainer
 }
 
 // src: Reasoned names for the attachment key checked before queuing a detach.
-class NiExtraData : public NiObject
-{
-public:
-    const char* m_kName;
-};
-
 class BipedAttachmentExtraData : public NiExtraData
 {
 public:
