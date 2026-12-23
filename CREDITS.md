@@ -68,5 +68,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [FFwLo](https://github.com/FFwLo) | 300 | 98,148 |
 | [krabokiller](https://github.com/krabokiller) | 3,094 | 93,597 |
 | [Julesssss](https://github.com/Julesssss) | 461 | 88,199 |
+| [turtnip](https://github.com/turtnip) | 824 | 80,159 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
