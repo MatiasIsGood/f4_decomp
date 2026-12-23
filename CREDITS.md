@@ -61,5 +61,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [5aaee9](https://github.com/5aaee9) | 82 | 128,119 |
 | [TefMeister](https://github.com/TefMeister) | 2,411 | 126,951 |
 | [hiddenhasuto](https://github.com/hiddenhasuto) | 391 | 116,455 |
+| [facundosterzerforino](https://github.com/facundosterzerforino) | 727 | 114,565 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
