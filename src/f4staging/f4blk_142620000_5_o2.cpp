@@ -795,8 +795,12 @@ struct HeapPart_FUN_142626e50 {
 };
 
 // A small-buffer array: elements live in the heap part once it is used, otherwise inline.
+struct HeapHolder : HeapPart_FUN_142626e50 {
+    ~HeapHolder() {}
+};
+
 struct SmallArray_FUN_142625be0 {
-    HeapPart_FUN_142626e50 heap;
+    HeapHolder heap;
     uint64_t uiInlineCount;
 
     ~SmallArray_FUN_142625be0();

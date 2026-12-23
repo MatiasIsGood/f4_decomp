@@ -237,6 +237,14 @@ protected:
     }
 };
 
+// The array's allocator functor for the length of one call.
+template <class A> struct FunctorScope
+{
+    FunctorScope(A* apAllocator) : functor(apAllocator) {}
+    ~FunctorScope() { functor.allocator = 0; }
+    BSTArrayAllocatorFunctor<A> functor;
+};
+
 template <class T, class Allocator>
 class BSTArray;
 
@@ -251,8 +259,8 @@ public:
 template <>
 BSTArray<bnet::VCCS::Fulfillment::EntitlementId, BSTArrayHeapAllocator>::BSTArray(unsigned int aiReserveSize)
 {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    InitialReserve(functor, aiReserveSize, sizeof(bnet::VCCS::Fulfillment::EntitlementId));
+    FunctorScope<BSTArrayHeapAllocator> scope(this);
+    InitialReserve(scope.functor, aiReserveSize, sizeof(bnet::VCCS::Fulfillment::EntitlementId));
 }
 }   // namespace f4m_1425d1200
 
@@ -273,6 +281,7 @@ public:
     typedef void (*Deleter)(T*);
 
     UniquePtr() throw() : ptr(0), deleter(0) {}
+    ~UniquePtr();
 
     T* ptr;             // 0x00
     Deleter deleter;    // 0x08
@@ -296,7 +305,7 @@ public:
 class BaseCallback
 {
 public:
-    virtual ~BaseCallback() throw() {}
+    virtual ~BaseCallback();
 };
 
 template <class R, class A>
@@ -342,6 +351,7 @@ public:
     typedef void (*Deleter)(T*);
 
     UniquePtr() throw() : ptr(0), deleter(0) {}
+    ~UniquePtr();
 
     T* ptr;             // 0x00
     Deleter deleter;    // 0x08
@@ -365,7 +375,7 @@ public:
 class BaseCallback
 {
 public:
-    virtual ~BaseCallback() throw() {}
+    virtual ~BaseCallback();
 };
 
 template <class R, class A>

@@ -68,6 +68,16 @@ public:
   CallbackBind(Flow *owner, Method target) : flow(owner), method(target) {}
   virtual ~CallbackBind() {}
 };
+struct OwnedRequest {
+  void *job;
+  void (*destroy)(void *);
+  ~OwnedRequest() {
+    if (destroy)
+      destroy(job);
+    job = 0;
+  }
+};
+
 struct OwnedJob {
   void *job;
   void (*destroy)(void *);
@@ -211,8 +221,8 @@ public:
 private:
     char requestState[0x22668];
 };
-extern OwnedJob FUN_1425e0700(UgcChunkedUploadInitiationRequest*);
-extern OwnedJob FUN_142647d80(OwnedJob&&, JobOptions);
+extern OwnedRequest FUN_1425e0700(UgcChunkedUploadInitiationRequest*);
+extern OwnedJob FUN_142647d80(OwnedRequest&&, JobOptions);
 struct UploadCallback {
     void* vtable;
     long long operationId;

@@ -54,6 +54,14 @@ template bool BSTArray<ShortVert, BSScrapArrayAllocator>::FUN_142936120(unsigned
 
 // @f4 0x142936160
 namespace f4m_142936160 {
+// The array's allocator functor for the length of one call.
+template <class A> struct FunctorScope_142936160
+{
+	FunctorScope_142936160(A* apAllocator) : functor(apAllocator) {}
+	~FunctorScope_142936160() { functor.allocator = 0; }
+	BSTArrayAllocatorFunctor<A> functor;
+};
+
 // src: PC_PDB_2019 0x142936160
 // bool BSTArray<char,BSScrapArrayAllocator>::InitialSetup(unsigned int aiReserveSize, unsigned int aiInitialSize)
 
@@ -79,21 +87,19 @@ template <class T, class A = BSScrapArrayAllocator>
 class BSTArray : public BSScrapArrayAllocator, public BSTArrayBase
 {
 public:
+	// the functor is gone before the result is looked at
+	__forceinline bool Reserve(BSTArrayBase* base, unsigned int requested)
+	{
+		FunctorScope_142936160<A> scope(this);
+		return FUN_141b10d50(base, scope.functor, requested, sizeof(T));
+	}
+
 	bool FUN_142936160(unsigned int reserveSize, unsigned int initialSize)
 	{
 		BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this) + sizeof(A));
 		base->size = 0;
 		unsigned int requested = reserveSize > initialSize ? reserveSize : initialSize;
-		BSTArrayAllocatorFunctor<A> functor(this);
-		bool reserved;
-		try
-		{
-			reserved = FUN_141b10d50(base, functor, requested, sizeof(T));
-		}
-		catch (...)
-		{
-			throw;
-		}
+		bool reserved = Reserve(base, requested);
 		if (reserved && initialSize != 0)
 		{
 			base->size = initialSize;
@@ -107,6 +113,14 @@ template bool BSTArray<char, BSScrapArrayAllocator>::FUN_142936160(unsigned int,
 
 // @f4 0x1429361d0
 namespace f4m_1429361d0 {
+// The array's allocator functor for the length of one call.
+template <class A> struct FunctorScope_1429361d0
+{
+	FunctorScope_1429361d0(A* apAllocator) : functor(apAllocator) {}
+	~FunctorScope_1429361d0() { functor.allocator = 0; }
+	BSTArrayAllocatorFunctor<A> functor;
+};
+
 // src: PC_PDB_2019 0x1429361d0
 // bool BSTArray<ShortVert,BSScrapArrayAllocator>::InitialSetup(unsigned int aiReserveSize, unsigned int aiInitialSize)
 
@@ -135,21 +149,19 @@ template <class T, class A = BSScrapArrayAllocator>
 class BSTArray : public BSScrapArrayAllocator, public BSTArrayBase
 {
 public:
+	// the functor is gone before the result is looked at
+	__forceinline bool Reserve(BSTArrayBase* base, unsigned int requested)
+	{
+		FunctorScope_1429361d0<A> scope(this);
+		return FUN_141b10d50(base, scope.functor, requested, sizeof(T));
+	}
+
 	bool FUN_1429361d0(unsigned int reserveSize, unsigned int initialSize)
 	{
 		BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(reinterpret_cast<char*>(this) + sizeof(A));
 		base->size = 0;
 		unsigned int requested = reserveSize > initialSize ? reserveSize : initialSize;
-		BSTArrayAllocatorFunctor<A> functor(this);
-		bool reserved;
-		try
-		{
-			reserved = FUN_141b10d50(base, functor, requested, sizeof(T));
-		}
-		catch (...)
-		{
-			throw;
-		}
+		bool reserved = Reserve(base, requested);
 		if (reserved && initialSize != 0)
 		{
 			base->size = initialSize;

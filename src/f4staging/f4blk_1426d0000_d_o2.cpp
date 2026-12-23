@@ -26,6 +26,7 @@ namespace std {
 class _Ref_count_base {
 public:
     _Ref_count_base() : m_uses(1), m_weaks(1) {}
+    virtual ~_Ref_count_base();
     long m_uses;
     long m_weaks;
 };

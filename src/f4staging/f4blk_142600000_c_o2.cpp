@@ -275,52 +275,53 @@ namespace f4m_14260c2a0 {
 // src: PC_PDB_2019 0x14260c2a0
 // Releases the two owned heap blocks of the request payload and empties them.
 
-typedef void (*Deallocator)(void*);
-extern "C" Deallocator DAT_1465a34c0;
+extern void (*DAT_1465a34c0)(void*);
 
-struct HeapArray {
-    void* data;
-    void* finish;
-    void* limit;
+// The heap part of the vector: it destroys what it holds and frees its block when it goes away.
+struct HeapVector
+{
+    ~HeapVector()
+    {
+        if (first)
+        {
+            DAT_1465a34c0(first);
+            first = 0;
+            last = 0;
+            limit = 0;
+        }
+    }
+
+    char* first;
+    char* last;
+    char* limit;
 };
 
-struct InlineBuffer {
-    void* data;
-    void* finish;
-    void* limit;
-    void* scratch;
+struct InlineBuffer
+{
+    ~InlineBuffer()
+    {
+        if (heap.first != heap.last)
+            heap.last = heap.first;
+        size = 0;
+    }
+
+    HeapVector heap;
+    uint64_t size;
 };
 
-struct RequestData {
-    HeapArray head;
-    uint8_t gap[0x1020 - sizeof(HeapArray)];
+struct RequestData
+{
+    ~RequestData();
+
+    HeapVector head;
+    uint8_t gap[0x1020 - sizeof(HeapVector)];
     InlineBuffer tail;
 };
 
-extern "C" void FUN_14260c2a0(RequestData* self)
+RequestData::~RequestData()
 {
-    try {
-        void* p = self->tail.data;
-        if (p != self->tail.finish)
-            self->tail.finish = p;
-        self->tail.scratch = nullptr;
-        if (p) {
-            DAT_1465a34c0(p);
-            self->tail.data = nullptr;
-            self->tail.finish = nullptr;
-            self->tail.limit = nullptr;
-        }
-        p = self->head.data;
-        if (p) {
-            DAT_1465a34c0(p);
-            self->head.data = nullptr;
-            self->head.finish = nullptr;
-            self->head.limit = nullptr;
-        }
-    } catch (...) {
-        DAT_1465a34c0(self);
-    }
 }
+
 }   // namespace f4m_14260c2a0
 
 // @f4 0x14260c320
@@ -633,61 +634,45 @@ uint64_t FUN_14260c7d0(uint64_t arg1, uint32_t arg2)
 
 // @f4 0x14260c850
 namespace f4m_14260c850 {
-// bnet::HttpRequest<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo> > scalar deleting destructor
-// (vtable slot 0, class name from RTTI): releases the callback context, destroys the response member and the
-// bnet::BaseHttpRequest base, then frees the object when asked to.
-
-extern const void* const DAT_143050228[];   // HttpRequest<Callback<void_t, HttpResponseInfo>> vtable
-
-void FUN_14260c030(void* request);   // bnet::BaseHttpRequest::~BaseHttpRequest
-void FUN_14260c2a0(void* member);    // destructor of the member at +0x215d8
 
 // src: PC_PDB_2019 (operator delete)
 void FreeDefaultAlignedAllocation(void* apMemory);
 
-// bnet::BaseHttpRequest (destroyed out of line)
-struct BaseHttpRequestPart
-{
-    ~BaseHttpRequestPart() { FUN_14260c030(this); }
+struct HttpRequestBase {
+    virtual ~HttpRequestBase();
 
-    const void* const* vftable;   // 00
+    char pad08[0x215d0];
 };
 
-// the member at +0x215d8 (destroyed out of line)
-struct HttpRequestResponsePart
-{
-    ~HttpRequestResponsePart() { FUN_14260c2a0(this); }
+struct JsonBuilder {
+    ~JsonBuilder();
 
-    char m_unk00[0x8];
+    char data[0x1070];
 };
 
-// bnet::HttpRequest<bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo> >
-struct VoidHttpRequest : BaseHttpRequestPart
-{
-    ~VoidHttpRequest()
+struct VoidHttpRequest : HttpRequestBase {
+    virtual ~VoidHttpRequest()
     {
-        vftable = DAT_143050228;
-        if (pfnReleaseContext)
-            pfnReleaseContext(pContext);
-        pContext = 0;
+        if (callbackFunction)
+            callbackFunction(callbackArgument);
+        callbackArgument = 0;
     }
 
     void* FUN_14260c850(unsigned int auiFlags);
 
-    char m_unk00008[0x215d0];
-    HttpRequestResponsePart response;    // 215d8
-    char m_unk215e0[0x1068];
-    void* pContext;                      // 22648
-    void (*pfnReleaseContext)(void*);    // 22650
+    JsonBuilder jsonBuilder;             // +0x215d8
+    void* callbackArgument;              // +0x22648
+    void (*callbackFunction)(void*);     // +0x22650
 };
 
 void* VoidHttpRequest::FUN_14260c850(unsigned int auiFlags)
 {
-    this->~VoidHttpRequest();
+    this->VoidHttpRequest::~VoidHttpRequest();
     if (auiFlags & 1)
         FreeDefaultAlignedAllocation(this);
     return this;
 }
+
 }   // namespace f4m_14260c850
 
 // @f4 0x14260c8d0

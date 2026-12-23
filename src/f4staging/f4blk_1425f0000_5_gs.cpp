@@ -21,27 +21,35 @@ struct Object
 
 extern Object* DAT_1466a3978;
 
-void* FUN_1425ee6e0(void*, void*);
-void  FUN_142607c60(void*, int, void*);
-void  FUN_142597100(void*);
+// The text the request is made from. Its destructor has nothing to do.
+struct RequestText
+{
+    virtual ~RequestText() {}
+
+    uint8_t data[1096];
+};
+
+RequestText FUN_1425ee6e0(void*);
+
+struct Request;
+void FUN_142597100(Request*);
+
+// Sent as soon as it is made.
+struct Request
+{
+    Request(int kind, const RequestText& text);
+    ~Request() { FUN_142597100(this); }
+
+    uint8_t data[32];
+};
+
 
 void FUN_1425f5090()
 {
     uint64_t tmp;
     if (DAT_1466a3978->m1b11c != 0 && DAT_1466a3978->m1b088 != 0)
     {
-        unsigned char buf[1104];
-        void* p = FUN_1425ee6e0(buf, &tmp);
-        try
-        {
-            unsigned char o[24];
-            FUN_142607c60(o, 1, p);
-            FUN_142597100(o);
-        }
-        catch (...)
-        {
-            throw;
-        }
+        Request(1, FUN_1425ee6e0(&tmp));
     }
 }
 }   // namespace f4m_1425f5090

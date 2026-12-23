@@ -264,38 +264,38 @@ void* FUN_14262cb30(void* apArg1, int apArg2)
 
 // @f4 0x14262cb60
 namespace f4m_14262cb60 {
-// Object layout as used by this destructor: the vtable pointer, an embedded subobject
-// destroyed by FUN_14260c2a0, and a completion callback with its argument.
-struct HttpRequestLayout {
-    void* vtable;
-    unsigned char pad0008[0x215d0];
-    unsigned char subobject215d8[0x1070];
-    void* callbackArg;
-    void (*callbackFn)(void*);
+
+struct HttpRequestBase {
+    virtual ~HttpRequestBase();
+
+    char pad08[0x215d0];
 };
 
-extern char DAT_1430542a8;
+struct JsonBuilder {
+    ~JsonBuilder();
 
-void FUN_14260c2a0(void* subobject);
-void FUN_14260c030(void* self);
+    char data[0x1070];
+};
+
+struct HttpRequestLayout : HttpRequestBase {
+    virtual ~HttpRequestLayout()
+    {
+        if (callbackFunction)
+            callbackFunction(callbackArgument);
+        callbackArgument = 0;
+    }
+
+    JsonBuilder jsonBuilder;             // +0x215d8
+    void* callbackArgument;              // +0x22648
+    void (*callbackFunction)(void*);     // +0x22650
+};
 
 void* FUN_14262cb60(HttpRequestLayout* self, unsigned int flags)
 {
-    try {
-        self->vtable = &DAT_1430542a8;
-        if (self->callbackFn) {
-            self->callbackFn(self->callbackArg);
-        }
-        self->callbackArg = nullptr;
-        FUN_14260c2a0(&self->subobject215d8);
-    } catch (...) {
-        FUN_14260c030(self);
-        throw;
-    }
-    FUN_14260c030(self);
-    if (flags & 1) {
+    self->HttpRequestLayout::~HttpRequestLayout();
+    if (flags & 1)
         operator delete(self);
-    }
     return self;
 }
+
 }   // namespace f4m_14262cb60

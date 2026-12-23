@@ -611,31 +611,35 @@ FUN_142674cd0::FUN_142674cd0()
 
 // @f4 0x142674d40
 namespace f4m_142674d40 {
-extern "C" void FUN_142676720(void* self, const void* a, uint32_t b);
-extern "C" void FUN_142674d41(void* self);
-extern "C" char DAT_142c4c18c[];
+
+// The text and its write position; it frees itself when the rest of the constructor fails.
+struct Storage
+{
+    __forceinline Storage() { memset(this, 0, offsetof(Storage, owned) + sizeof(owned)); current = begin; }
+    ~Storage();
+
+    char* begin;    // +0x0
+    char* current;  // +0x8
+    char* limit;    // +0x10
+    char* end;      // +0x18
+    bool owned;     // +0x20
+};
 
 struct Obj
 {
-    uint64_t f0;
-    uint64_t f8;
-    uint64_t f10;
-    uint64_t f18;
-    uint8_t f20;
+    __forceinline Obj(uint32_t arg) { FUN_142676720(DAT_142c4c18c, arg); }
+    void FUN_142676720(const char* a, uint32_t b);
+
+    static const char DAT_142c4c18c[];
+    Storage storage;
 };
 
 void* FUN_142674d40(Obj* self, uint32_t arg)
 {
-    try {
-        memset(self, 0, 0x21);
-        self->f8 = self->f0;
-        FUN_142676720(self, &DAT_142c4c18c, arg);
-    } catch (...) {
-        FUN_142674d41(self);
-        throw;
-    }
+    self->Obj::Obj(arg);
     return self;
 }
+
 }   // namespace f4m_142674d40
 
 // @f4 0x142674d90
@@ -727,7 +731,7 @@ struct Storage_142674e30
     char* end;          // 0x10
     char* limit;        // 0x18
     bool flag;          // 0x20
-    Storage_142674e30() throw() : end(0), limit(0), flag(false) {}
+    Storage_142674e30() throw() : end(0), limit(0), flag(false) { range.Rewind(); }
     ~Storage_142674e30()
     {
         if (range.start)
@@ -746,7 +750,6 @@ public:
 
 Buffer_FUN_142674e30::Buffer_FUN_142674e30(int n)
 {
-    storage.range.Rewind();
     FUN_142676720(DAT_1430604b4, n);
 }
 }   // namespace f4m_142674e30

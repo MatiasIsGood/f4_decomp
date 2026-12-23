@@ -11,42 +11,50 @@ namespace FUN_1425a7e40 { struct Base { Base(uint64_t,uint64_t,uint32_t); }; }
 struct Held_1425ae1f0 {
     uint64_t value;
     Held_1425ae1f0() : value(0) {}
-    ~Held_1425ae1f0();
+};
+// Two slots that are emptied when the client goes away.
+struct UserSlot_1425ae1f0
+{
+    UserSlot_1425ae1f0() : p(0) {}
+    ~UserSlot_1425ae1f0() { p = 0; }
+    void* p;
+    char text[0x100];
+};
+struct HeaderSlot_1425ae1f0
+{
+    HeaderSlot_1425ae1f0() : p(0) {}
+    ~HeaderSlot_1425ae1f0() { p = 0; }
+    void* p;
+    char text[0x80];
+};
+struct OptionalTimeout_1425ae1f0
+{
+    OptionalTimeout_1425ae1f0(const __int64& aValue) : hasValue(true) { value = aValue; }
+    ~OptionalTimeout_1425ae1f0() { if (hasValue) hasValue = false; }
+    __int64 value;
+    bool hasValue;
 };
 struct Object_1425ae1f0 : FUN_1425a7e40::Base {
     uint64_t unk00; uint64_t unk08; Held_1425ae1f0 unk10; uint64_t unk18;
     uint32_t unk20; uint32_t unk24; void (*unk28)(); uint32_t unk30; uint32_t unk34;
-    uint64_t unk38; uint8_t unk40[0x100]; uint64_t unk140; uint8_t unk148[0x80];
+    UserSlot_1425ae1f0 unk38; HeaderSlot_1425ae1f0 unk140;
     uint32_t unk1c8; uint16_t unk1cc; uint8_t unk1ce[0xa]; uint64_t unk1d8;
     uint8_t unk1e0; uint8_t unk1e1[0xf]; uint8_t unk1f0; uint8_t unk1f1[0x7];
-    uint64_t unk1f8; uint8_t unk200; uint8_t unk201[0x7]; uint32_t unk208;
+    OptionalTimeout_1425ae1f0 unk1f8; uint32_t unk208;
     uint8_t unk20c[0xc]; uint64_t unk218; uint8_t unk220; uint8_t unk221[0x10f];
     uint64_t unk330; uint64_t unk338; uint64_t unk340; uint64_t unk348; uint32_t unk350;
 
     Object_1425ae1f0(uint64_t a2, uint64_t a3, uint32_t a4, uint8_t a5);
 };
-extern uint64_t DAT_1438b0ad8;
+extern __int64 DAT_1438b0ad8;
 void FUN_14259b490();
 uint32_t FUN_1425de020();
 void FUN_1425ae720(void* self);
 
-Object_1425ae1f0::Object_1425ae1f0(uint64_t a2, uint64_t a3, uint32_t a4, uint8_t a5) : FUN_1425a7e40::Base(a2,a3,a4)
+Object_1425ae1f0::Object_1425ae1f0(uint64_t a2, uint64_t a3, uint32_t a4, uint8_t a5) : FUN_1425a7e40::Base(a2,a3,a4),
+      unk18(a3), unk20(2), unk28(FUN_14259b490), unk30(a4), unk1c8(10), unk1cc(0), unk1d8(0),
+      unk1f8((unk1e0 = 0, unk1f0 = a5, DAT_1438b0ad8)), unk208(226), unk218(0)
 {
-    unk18 = a3;
-    unk20 = 2;
-    unk28 = FUN_14259b490;
-    unk30 = a4;
-    unk38 = 0;
-    unk140 = 0;
-    unk1c8 = 10;
-    unk1cc = 0;
-    unk1d8 = 0;
-    unk1e0 = 0;
-    unk1f0 = a5;
-    unk200 = 1;
-    unk1f8 = DAT_1438b0ad8;
-    unk208 = 226;
-    unk218 = 0;
     unk220 = 0;
     unk330 = 0;
     unk338 = 0;
@@ -71,7 +79,6 @@ void FUN_1425a7e70(void* apThis);
 struct RequestHandle_1425ae2f0
 {
     RequestHandle_1425ae2f0() : p(0) {}
-    ~RequestHandle_1425ae2f0();
 
     void* p;
 };
@@ -90,6 +97,28 @@ struct ClientBase_1425ae2f0
     void* pOwner;     // 08
 };
 
+// Two slots that are emptied when the client goes away.
+struct UserSlot_1425ae2f0
+{
+    UserSlot_1425ae2f0() : p(0) {}
+    ~UserSlot_1425ae2f0() { p = 0; }
+    void* p;
+    char text[0x100];
+};
+struct HeaderSlot_1425ae2f0
+{
+    HeaderSlot_1425ae2f0() : p(0) {}
+    ~HeaderSlot_1425ae2f0() { p = 0; }
+    void* p;
+    char text[0x80];
+};
+struct OptionalTimeout_1425ae2f0
+{
+    OptionalTimeout_1425ae2f0(const __int64& aValue) : hasValue(true) { value = aValue; }
+    ~OptionalTimeout_1425ae2f0() { if (hasValue) hasValue = false; }
+    __int64 value;
+    bool hasValue;
+};
 class FUN_1425ae2f0_Client : public ClientBase_1425ae2f0
 {
 public:
@@ -101,19 +130,15 @@ public:
     int logTarget;                                        // 020
     void (*pLogCallback)(const char*, int, const char*, const char*);   // 028
     int logLevel;                                         // 030
-    void* pUserData;                                      // 038
-    char url[0x140 - 0x40];                               // 040
-    void* pHeaders;                                       // 140
-    char host[0x1c8 - 0x148];                             // 148
+    UserSlot_1425ae2f0 url;                               // 038
+    HeaderSlot_1425ae2f0 host;                            // 140
     int maxRedirects;                                     // 1c8
     short port;                                           // 1cc
     char unknown1ce[0x1d8 - 0x1ce];
     void* pProxy;                                         // 1d8
     char proxyName[0x10];                                 // 1e0
     char proxyUser[0x8];                                  // 1f0
-    __int64 timeout;                                      // 1f8
-    bool followRedirects;                                 // 200
-    char unknown201[0x208 - 0x201];
+    OptionalTimeout_1425ae2f0 timeout;                    // 1f8
     int bufferSize;                                       // 208
     char unknown20c[0x218 - 0x20c];
     void* pCertificate;                                   // 218
@@ -124,22 +149,9 @@ public:
 
 // src: reasoned 0x1425ae2f0
 FUN_1425ae2f0_Client::FUN_1425ae2f0_Client()
+    : pResponse(0), logTarget(2), pLogCallback(FUN_14259b490), logLevel(4), maxRedirects(10), port(0), pProxy(0),
+      timeout((proxyName[0] = 0, proxyUser[0] = 0, DAT_1438b0ad8)), bufferSize(0xe2), pCertificate(0)
 {
-    pResponse = 0;
-    logTarget = 2;
-    pLogCallback = FUN_14259b490;
-    logLevel = 4;
-    pUserData = 0;
-    pHeaders = 0;
-    maxRedirects = 10;
-    port = 0;
-    pProxy = 0;
-    proxyName[0] = 0;
-    proxyUser[0] = 0;
-    followRedirects = true;
-    timeout = DAT_1438b0ad8;
-    bufferSize = 0xe2;
-    pCertificate = 0;
     certificatePath[0] = 0;
     pCallbacks[0] = 0;
     pCallbacks[1] = 0;

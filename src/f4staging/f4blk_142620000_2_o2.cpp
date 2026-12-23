@@ -98,44 +98,59 @@ void FUN_142622090(Object* apArg1)
 
 // @f4 0x1426220c0
 namespace f4m_1426220c0 {
-extern "C" {
-    extern void* const DAT_1465a34c0;
-}
 
-typedef struct {
-    void* p0;
-    void* p8;
-    void* p10;
-    void* p18;
-} Ctx;
+extern void (*DAT_1465a34c0)(void*);
 
-extern "C" void FUN_1426234b0(Ctx* self, void* a, void* b);
-extern "C" void FUN_142623d60(Ctx* self, void* a, void* b);
+struct HeapVector;
+struct Element;
+void FUN_1426234b0(HeapVector* self, Element* first, Element* last);
+void FUN_142623d60(HeapVector* self, Element* first, Element* last);
+
+// The heap part of the vector: it destroys what it holds and frees its block when it goes away.
+struct HeapVector
+{
+    ~HeapVector()
+    {
+        if (first)
+        {
+            FUN_142623d60(this, first, last);
+            DAT_1465a34c0(first);
+            first = 0;
+            last = 0;
+            limit = 0;
+        }
+    }
+
+    Element* first;
+    Element* last;
+    Element* limit;
+};
+
+struct Ctx
+{
+    __forceinline ~Ctx()
+    {
+        Element* first = heap.first;
+        Element* last = heap.last;
+        if (first == last)
+            FUN_1426234b0(&heap, first, last);
+        else
+        {
+            FUN_142623d60(&heap, first, last);
+            heap.last = heap.first;
+        }
+        count = 0;
+    }
+
+    HeapVector heap;
+    uint64_t count;
+};
 
 void FUN_1426220c0(Ctx* self)
 {
-    try {
-        void* p0 = self->p0;
-        void* p8 = self->p8;
-        if (p0 == p8) {
-            FUN_1426234b0(self, p0, p8);
-        } else {
-            FUN_142623d60(self, p0, p8);
-            self->p8 = self->p0;
-        }
-        void* z = 0;
-        self->p18 = z;
-        if (self->p0) {
-            FUN_142623d60(self, self->p0, self->p8);
-            ((void (*)(void*))DAT_1465a34c0)(self->p0);
-            self->p0 = z;
-            self->p8 = z;
-            self->p10 = z;
-        }
-    } catch (...) {
-        self->p0 = 0;
-    }
+    self->~Ctx();
 }
+
 }   // namespace f4m_1426220c0
 
 // @f4 0x142622140
@@ -224,49 +239,59 @@ ElementContainer::~ElementContainer() {
 
 // @f4 0x142622210
 namespace f4m_142622210 {
-struct _Elem_142623e80;
-
-struct FixedVectorMediaLink
-{
-    _Elem_142623e80* first;
-    _Elem_142623e80* last;
-    _Elem_142623e80* capacityEnd;
-    uint64_t inlineCount;
-};
-
-void FUN_142623700(FixedVectorMediaLink* self);
-void DestroyRange_142623e80(void* self, _Elem_142623e80* first, _Elem_142623e80* last);
 
 extern void (*DAT_1465a34c0)(void*);
 
-void FUN_142622210(FixedVectorMediaLink* self)
+struct HeapVector;
+struct _Elem_142623e80;
+void FUN_142623700(HeapVector* self);
+void DestroyRange_142623e80(HeapVector* self, _Elem_142623e80* first, _Elem_142623e80* last);
+
+// The heap part of the vector: it destroys what it holds and frees its block when it goes away.
+struct HeapVector
 {
-    try
+    ~HeapVector()
     {
-        _Elem_142623e80* first = self->first;
-        _Elem_142623e80* last = self->last;
+        if (first)
+        {
+            DestroyRange_142623e80(this, first, last);
+            DAT_1465a34c0(first);
+            first = 0;
+            last = 0;
+            limit = 0;
+        }
+    }
+
+    _Elem_142623e80* first;
+    _Elem_142623e80* last;
+    _Elem_142623e80* limit;
+};
+
+struct FixedVectorMediaLink
+{
+    __forceinline ~FixedVectorMediaLink()
+    {
+        _Elem_142623e80* first = heap.first;
+        _Elem_142623e80* last = heap.last;
         if (first == last)
-            FUN_142623700(self);
+            FUN_142623700(&heap);
         else
         {
-            DestroyRange_142623e80(self, first, last);
-            self->last = self->first;
+            DestroyRange_142623e80(&heap, first, last);
+            heap.last = heap.first;
         }
-        self->inlineCount = 0;
-        if (self->first != nullptr)
-        {
-            DestroyRange_142623e80(self, self->first, self->last);
-            DAT_1465a34c0(self->first);
-            self->first = nullptr;
-            self->last = nullptr;
-            self->capacityEnd = nullptr;
-        }
+        count = 0;
     }
-    catch (...)
-    {
-        self->inlineCount = 0;
-    }
+
+    HeapVector heap;
+    uint64_t count;
+};
+
+void FUN_142622210(FixedVectorMediaLink* self)
+{
+    self->~FixedVectorMediaLink();
 }
+
 }   // namespace f4m_142622210
 
 // @f4 0x142622290
@@ -326,37 +351,58 @@ void FUN_142622140(FUN_142622140_State* self)
 
 // @f4 0x142622320
 namespace f4m_142622320 {
-extern "C" void FUN_142624430(void* self);
-extern "C" void FUN_142622920(void* element);
-extern "C" void (*DAT_1465a34c0)(void* block);
 
-struct RecordHolder {
-    char* first;
-    char* last;
-    char* limit;
+extern void (*DAT_1465a34c0)(void*);
+
+struct Record;
+void FUN_142622920(Record* element);
+struct HeapVector;
+void FUN_142624430(HeapVector* self);
+
+struct Record
+{
+    ~Record() { FUN_142622920(this); }
+
+    char data[0xbfe0];
+};
+
+// The heap part of the vector: it destroys what it holds and frees its block when it goes away.
+struct HeapVector
+{
+    ~HeapVector()
+    {
+        if (first)
+        {
+            Record* const end = last;
+            for (Record* item = first; item != end; ++item)
+            {
+                if (item)
+                    item->~Record();
+            }
+            DAT_1465a34c0(first);
+            first = 0;
+            last = 0;
+            limit = 0;
+        }
+    }
+
+    Record* first;
+    Record* last;
+    Record* limit;
+};
+
+struct RecordHolder
+{
+    __forceinline ~RecordHolder() { FUN_142624430(&records); }
+
+    HeapVector records;
 };
 
 void FUN_142622320(RecordHolder* self)
 {
-    try {
-        try { FUN_142624430(self); } catch (...) { throw; }
-        if (self->first) {
-            char* item = self->first;
-            char* const last = self->last;
-            while (item != last) {
-                if (item)
-                    FUN_142622920(item);
-                item += 0xbfe0;
-            }
-            DAT_1465a34c0(self->first);
-            self->first = nullptr;
-            self->last = nullptr;
-            self->limit = nullptr;
-        }
-    } catch (...) {
-        self->limit = nullptr;
-    }
+    self->~RecordHolder();
 }
+
 }   // namespace f4m_142622320
 
 // @f4 0x1426223a0
@@ -688,59 +734,73 @@ extern "C" void FUN_1426226e0(Cls_1426226e0* self)
 
 // @f4 0x142622740
 namespace f4m_142622740 {
-// The element range owned by the holder, plus its bookkeeping field.  src: layout from the executable
-struct ElementContainer {
-    void* first;      // +0x00
-    void* last;       // +0x08
-    void* unk10;      // +0x10
-    void* unk18;      // +0x18
+
+extern void (*DAT_1465a34c0)(void*);
+
+// The elements: the storage part has its own cleanup, which also runs when clearing them fails.
+struct ElementStorage;
+void ClearElementResources(ElementStorage* range);
+void FUN_142624590(ElementStorage* range);
+void FUN_1426240b0(ElementStorage* range);
+
+struct ElementStorage
+{
+    ~ElementStorage() { FUN_1426240b0(this); }
+
+    void* first;
+    void* last;
+    void* limit;
 };
 
-void ClearElementResources(ElementContainer* range);
-extern "C" void FUN_142624590(ElementContainer* range);
-extern "C" void FUN_1426240b0(ElementContainer* range);
-extern "C" void (*DAT_1465a34c0)(void* block);
+// The element range owned by the holder, plus its bookkeeping field.  src: layout from the executable
+struct ElementContainer
+{
+    __forceinline ~ElementContainer()
+    {
+        if (storage.first == storage.last)
+            ClearElementResources(&storage);
+        else
+            FUN_142624590(&storage);
+        size = 0;
+    }
 
-// The holder keeps three pointers at its head and the element container at +0x68.
-struct Holder {
-    void* first;        // +0x00
-    void* last;         // +0x08
-    void* limit;        // +0x10
-    uint64_t unk18;     // +0x18
-    uint64_t unk20;     // +0x20
-    uint64_t unk28;     // +0x28
-    uint64_t unk30;     // +0x30
-    uint64_t unk38;     // +0x38
-    uint64_t unk40;     // +0x40
-    uint64_t unk48;     // +0x48
-    uint64_t unk50;     // +0x50
-    uint64_t unk58;     // +0x58
-    uint64_t unk60;     // +0x60
-    ElementContainer elements;  // +0x68
+    ElementStorage storage;
+    uint64_t size;
+};
+
+// The heap part of the vector: it destroys what it holds and frees its block when it goes away.
+struct HeapVector
+{
+    ~HeapVector()
+    {
+        if (first)
+        {
+            DAT_1465a34c0(first);
+            first = 0;
+            last = 0;
+            limit = 0;
+        }
+    }
+
+    void* first;
+    void* last;
+    void* limit;
+};
+
+struct Holder
+{
+    __forceinline ~Holder() {}
+
+    HeapVector block;
+    uint64_t unk18[10];
+    ElementContainer elements;      // +0x68
 };
 
 void FUN_142622740(Holder* self)
 {
-    ElementContainer* range = &self->elements;
-    try {
-        if (range->first == range->last)
-            ClearElementResources(range);
-        else
-            FUN_142624590(range);
-        range->unk18 = nullptr;
-        FUN_1426240b0(range);
-    } catch (...) {
-        ClearElementResources(range);
-        self->first = nullptr;
-        throw;
-    }
-    if (self->first) {
-        DAT_1465a34c0(self->first);
-        self->first = nullptr;
-        self->last = nullptr;
-        self->limit = nullptr;
-    }
+    self->~Holder();
 }
+
 }   // namespace f4m_142622740
 
 // @f4 0x1426227c0

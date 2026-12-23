@@ -364,28 +364,37 @@ void FUN_142687480(void* object, void* context, ArrayBuffer* buffer)
 
 // @f4 0x1426874b0
 namespace f4m_1426874b0 {
+
 extern void FUN_1426891b0(void* object, void* value);
 
-struct Closure_1426874b0 {
-    volatile void* f00;
-    volatile void* f08;
-    volatile void* f10;
-    volatile void* f18;
-    volatile unsigned char f20;
+struct TextStorage {
+    TextStorage() : first(0), last(0), end(0) {}
+    ~TextStorage();
 
-    Closure_1426874b0(void* value) {
-        memset((void*)this, 0, 0x21);
-        f08 = f00;
-        FUN_1426891b0((void*)this, value);
+    char* first;
+    char* last;
+    char* end;
+};
+
+struct Text_1426874b0 {
+    Text_1426874b0(void* value)
+    {
+        length = 0;
+        local[0] = 0;
+        storage.last = storage.first;
+        FUN_1426891b0(this, value);
     }
 
-    ~Closure_1426874b0();
+    TextStorage storage;
+    size_t length;
+    char local[8];
 };
 
 void FUN_1426874b0(void* a1, void* a2, void* dest, void* src)
 {
-    ::new (dest) Closure_1426874b0(*(void**)src);
+    ::new (dest) Text_1426874b0(*(void**)src);
 }
+
 }   // namespace f4m_1426874b0
 
 // @f4 0x142687500

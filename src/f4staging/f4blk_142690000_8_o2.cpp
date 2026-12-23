@@ -258,44 +258,42 @@ HttpRequest_142698750::~HttpRequest_142698750() {
 
 // @f4 0x1426987b0
 namespace f4m_1426987b0 {
-extern "C" {
-    void FUN_14260c2a0(void*);
-    void FUN_14260c030(void*);
-    char DAT_14306aca8[];
-}
-void FreeDefaultAlignedAllocation(void*);
 
-struct Callback {
-    void* object;
-    void (*function)(void*);
+void FreeDefaultAlignedAllocation(void* block);
+
+struct HttpRequestBase {
+    virtual ~HttpRequestBase();
+
+    char pad08[0x215d0];
 };
 
-struct Target {
-    void* vfptr;
-    char pad0[0x215d0];
-    char member;
-    char pad1[0x22648 - 0x215d9];
-    Callback callback;
+struct JsonBuilder {
+    ~JsonBuilder();
+
+    char data[0x1070];
+};
+
+struct Target : HttpRequestBase {
+    virtual ~Target()
+    {
+        if (callbackFunction)
+            callbackFunction(callbackArgument);
+        callbackArgument = 0;
+    }
+
+    JsonBuilder jsonBuilder;             // +0x215d8
+    void* callbackArgument;              // +0x22648
+    void (*callbackFunction)(void*);     // +0x22650
 };
 
 Target* FUN_1426987b0(Target* self, int flag)
 {
-    try {
-        self->vfptr = (void*)DAT_14306aca8;
-        void (*fn)(void*) = self->callback.function;
-        if (fn)
-            fn(self->callback.object);
-        self->callback.object = 0;
-        FUN_14260c2a0(&self->member);
-    } catch (...) {
-        FUN_14260c2a0(self);
-        throw;
-    }
-    FUN_14260c030(self);
+    self->Target::~Target();
     if (flag & 1)
         FreeDefaultAlignedAllocation(self);
     return self;
 }
+
 }   // namespace f4m_1426987b0
 
 // @f4 0x142698830

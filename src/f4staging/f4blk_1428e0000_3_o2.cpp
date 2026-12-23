@@ -437,30 +437,31 @@ void Walker::FUN_1428e3810(unsigned arg) {
 
 // @f4 0x1428e38d0
 namespace f4m_1428e38d0 {
-// addr: 0x1428e38d0
-// src: reasoned
-
-extern uint64_t DAT_1430a08e8;
 
 uint32_t FUN_14291c620();
 
-struct Object_1428e38d0 {
-    void* unk00;
+struct Lock
+{
+    Lock() {}
+    virtual ~Lock();
+};
+
+struct Object_1428e38d0 : Lock
+{
+    __forceinline Object_1428e38d0() { value = FUN_14291c620(); }
+    virtual ~Object_1428e38d0();
+
     uint32_t value;
 };
 
-void __declspec(noreturn) fail_1428e38d0(Object_1428e38d0*);
-
+// addr: 0x1428e38d0
+// src: reasoned
 Object_1428e38d0* FUN_1428e38d0(Object_1428e38d0* object)
 {
-    try {
-        object->unk00 = &DAT_1430a08e8;
-        object->value = FUN_14291c620();
-    } catch (...) {
-        fail_1428e38d0(object);
-    }
+    object->Object_1428e38d0::Object_1428e38d0();
     return object;
 }
+
 }   // namespace f4m_1428e38d0
 
 // @f4 0x1428e3910
@@ -573,7 +574,12 @@ extern uint32_t DAT_1467336f0;
 extern const void* const DAT_1430a08e8[];   // ??_7SystemAllocator@Umbra@@6B@
 uint32_t FUN_14291c620();
 
-struct AllocatorInit
+struct AllocatorState
+{
+    AllocatorState() {}
+    ~AllocatorState();
+};
+struct AllocatorInit : AllocatorState
 {
     int reserved;
     AllocatorInit()

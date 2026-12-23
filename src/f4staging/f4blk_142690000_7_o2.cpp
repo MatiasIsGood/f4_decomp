@@ -639,68 +639,46 @@ HttpRequest_142697820::~HttpRequest_142697820() {
 
 // @f4 0x142697880
 namespace f4m_142697880 {
-extern const void* const DAT_143050228[];
-extern "C" void FUN_14260c2a0(void* arg);
-extern "C" void FUN_14260c030(void* arg);
+
 void FreeDefaultAlignedAllocation(void* ptr);
 
 namespace bnet
 {
-    class Base
+struct HttpRequestBase {
+    virtual ~HttpRequestBase();
+
+    char pad08[0x215d0];
+};
+
+struct JsonBuilder {
+    ~JsonBuilder();
+
+    char data[0x1070];
+};
+
+struct Request : HttpRequestBase {
+    virtual ~Request()
     {
-    public:
-        ~Base()
-        {
-            FUN_14260c030(this);
-        }
-    };
-
-    class Member
-    {
-    public:
-        ~Member()
-        {
-            FUN_14260c2a0(this);
-        }
-
-        void* m_data;
-    };
-
-    class Callback
-    {
-    public:
-        void* m_arg;
-        void (*m_fn)(void*);
-    };
-
-    class Request : public Base
-    {
-    public:
-        ~Request();
-
-        unsigned char m_gap0[0x215d7];
-        Member m_member;
-        unsigned char m_gap1[0x1068];
-        Callback m_callback;
-    };
-
-    Request::~Request()
-    {
-        *(const void**)this = DAT_143050228;
-        if (m_callback.m_fn)
-            m_callback.m_fn(m_callback.m_arg);
-        m_callback.m_arg = 0;
+        if (callbackFunction)
+            callbackFunction(callbackArgument);
+        callbackArgument = 0;
     }
+
+    JsonBuilder jsonBuilder;             // +0x215d8
+    void* callbackArgument;              // +0x22648
+    void (*callbackFunction)(void*);     // +0x22650
+};
 }
 
 // src: reasoned 0x142697880
 void* FUN_142697880(bnet::Request* obj, int flags)
 {
-    obj->~Request();
+    obj->bnet::Request::~Request();
     if (flags & 1)
         FreeDefaultAlignedAllocation(obj);
     return obj;
 }
+
 }   // namespace f4m_142697880
 
 // @f4 0x142697900

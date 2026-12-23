@@ -242,21 +242,22 @@ struct FixedString_1426a9130
 
 struct VectorVal_1426a7280
 {
-    VectorVal_1426a7280() : pAlloc(0), pFirst(0), pLast(0), pEnd(0) {}
+    VectorVal_1426a7280() : pAlloc(0), pFirst(0), pLast(0) {}
     ~VectorVal_1426a7280();
     void* pAlloc;
     void* pFirst;
     void* pLast;
-    void* pEnd;
 };
 
 struct Vector_1426a7280 : VectorVal_1426a7280
 {
-    Vector_1426a7280(Vector_1426a7280&& arOther)
+    Vector_1426a7280(Vector_1426a7280&& arOther) : pEnd(0)
     {
         FUN_1426aae80(arOther);
     }
     void FUN_1426aae80(Vector_1426a7280& arOther); // _Assign_rv
+
+    void* pEnd;
 };
 
 struct Pair_1426a7280
@@ -289,21 +290,22 @@ struct FixedString_1426a9130
 
 struct VectorVal_1426a7280
 {
-    VectorVal_1426a7280() : pAlloc(0), pFirst(0), pLast(0), pEnd(0) {}
+    VectorVal_1426a7280() : pAlloc(0), pFirst(0), pLast(0) {}
     ~VectorVal_1426a7280();
     void* pAlloc;
     void* pFirst;
     void* pLast;
-    void* pEnd;
 };
 
 struct Vector_1426a7280 : VectorVal_1426a7280
 {
-    Vector_1426a7280(Vector_1426a7280&& arOther)
+    Vector_1426a7280(Vector_1426a7280&& arOther) : pEnd(0)
     {
         FUN_1426aae80(arOther);
     }
     void FUN_1426aae80(Vector_1426a7280& arOther); // _Assign_rv
+
+    void* pEnd;
 };
 
 struct Pair_1426a7280

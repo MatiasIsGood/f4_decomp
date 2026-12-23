@@ -87,48 +87,45 @@ namespace _impl
 
 // @f4 0x14263d080
 namespace f4m_14263d080 {
-struct BufferFields
+
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer
 {
-    char* pBegin;
-    char* pEnd;
-    char* pStorage;
-    unsigned __int64 uiSize;
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
+
+    void Clear() { last = first; }
+
+    char* first;
+    char* last;
+    char* end;
 };
 
-class BufferBase : public BufferFields
+struct Buffer
 {
-public:
-    BufferBase()
+    __forceinline Buffer(const Buffer& other) : m_length(0)
     {
-        memset(static_cast<BufferFields*>(this), 0, sizeof(BufferFields));
-        acInline[0] = 0;
+        m_buffer[0] = 0;
+        m_data.Clear();
+        const uint64_t count = other.m_length;
+        const char* text = other.m_data.first;
+        if (other.m_data.end == other.m_data.first)
+            text = other.m_buffer;
+        FUN_14263d5d0(text, count);
     }
-    ~BufferBase();
-    char acInline[0x1f8];
-};
+    void FUN_14263d5d0(const char* text, uint64_t length);
 
-class Buffer : public BufferBase
-{
-public:
-    Buffer(const Buffer& arOther)
-    {
-        pEnd = pBegin;
-        FUN_14263d5d0(arOther.Data(), arOther.uiSize);
-    }
-    const char* Data() const
-    {
-        const char* p = pBegin;
-        if (pStorage == p)
-            p = acInline;
-        return p;
-    }
-    void FUN_14263d5d0(const char* apData, unsigned __int64 auiSize);
+    TextBuffer m_data;      // +0x0
+    uint64_t m_length;      // +0x18
+    char m_buffer[0x1f8];       // +0x20
 };
 
 class FUN_14263d080
 {
 public:
     FUN_14263d080(const FUN_14263d080& arOther);
+
     Buffer kBuffer;
     unsigned __int64 uiValue;
     bool bFlagA;
@@ -139,6 +136,7 @@ FUN_14263d080::FUN_14263d080(const FUN_14263d080& arOther)
     : kBuffer(arOther.kBuffer), uiValue(arOther.uiValue), bFlagA(arOther.bFlagA), bFlagB(arOther.bFlagB)
 {
 }
+
 }   // namespace f4m_14263d080
 
 // @f4 0x14263d340

@@ -985,13 +985,14 @@ class UniquePtr {
 public:
     typedef void (*Deleter)(T*);
     UniquePtr() : m_ptr(0), m_deleter(0) {}
-    UniquePtr(UniquePtr&& o) {
-        Deleter d = o.m_deleter;
+    __forceinline void Take(UniquePtr& o)
+    {
+        auto takenDeleter = o.m_deleter;
         o.m_deleter = 0;
-        m_deleter = d;
-        T* p = o.m_ptr;
+        m_deleter = takenDeleter;
+        auto takenPtr = o.m_ptr;
         o.m_ptr = 0;
-        m_ptr = p;
+        m_ptr = takenPtr;
     }
     ~UniquePtr() {
         if (m_deleter)
@@ -1026,7 +1027,8 @@ typedef bnet::UniquePtr<bnet::Status::ExtServerStatusResult> StatusPtr;
 template <>
 StatusPtr&& bnet::Callback<StatusPtr, bnet::HttpResponseInfo>::MoveData() {
     if (!m_dataSet) {
-        StatusPtr kTemp(static_cast<StatusPtr&&>(m_data));
+        StatusPtr kTemp;
+        kTemp.Take(m_data);
         if (kTemp.m_deleter)
             kTemp.m_deleter(kTemp.m_ptr);
         kTemp.m_ptr = 0;

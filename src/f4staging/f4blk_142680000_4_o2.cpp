@@ -203,52 +203,71 @@ Object* FUN_1426841b0(Object* apThis, Arg1* apArg1)
 
 // @f4 0x1426841f0
 namespace f4m_1426841f0 {
-struct DynFixedStringBase_1426841f0 {
-    const char* m_begin;
-    const char* m_end;
-    const char* m_limit;
-    size_t m_length;
-    char m_storage[0xfa0];
-    DynFixedStringBase_1426841f0() { memset(this, 0, 0x21); m_end = m_begin; }
-    ~DynFixedStringBase_1426841f0();
+
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer
+{
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
+
+    void Clear() { last = first; }
+
+    char* first;
+    char* last;
+    char* end;
 };
 
-struct DynFixedString_142684670 : DynFixedStringBase_1426841f0 {
-    void Append(const char* text, size_t length);
-    DynFixedString_142684670(const DynFixedString_142684670& other)
+struct DynFixedString_142684670
+{
+    __forceinline DynFixedString_142684670(const DynFixedString_142684670& other) : m_length(0)
     {
-        const char* text = other.m_begin;
-        if (other.m_limit == text)
-            text = other.m_storage;
-        Append(text, other.m_length);
+        m_buffer[0] = 0;
+        m_data.Clear();
+        const uint64_t count = other.m_length;
+        const char* text = other.m_data.first;
+        if (other.m_data.end == other.m_data.first)
+            text = other.m_buffer;
+        Append(text, count);
     }
+    void Append(const char* text, uint64_t length);
+
+    TextBuffer m_data;      // +0x0
+    uint64_t m_length;      // +0x18
+    char m_buffer[0xfa0];       // +0x20
 };
 
-struct UrlRecord_1426841f0 {
+struct UrlRecord_1426841f0
+{
+    UrlRecord_1426841f0(const UrlRecord_1426841f0& other);
+
     DynFixedString_142684670 m_text;
     bool m_flagA;
     bool m_flagB;
-    UrlRecord_1426841f0(const UrlRecord_1426841f0& other);
 };
 
 UrlRecord_1426841f0::UrlRecord_1426841f0(const UrlRecord_1426841f0& other)
     : m_text(other.m_text), m_flagA(other.m_flagA), m_flagB(other.m_flagB)
 {
 }
+
 }   // namespace f4m_1426841f0
 
 // @f4 0x142684270
 namespace f4m_142684270 {
-struct State_142684270
-{
-    State_142684270() { memset(this, 0, 0x21); }
-    ~State_142684270();
 
-    void* m_first;
-    void* m_current;
-    void* m_third;
-    void* m_fourth;
-    bool m_flag;
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer
+{
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
+
+    void Clear() { last = first; }
+
+    char* first;
+    char* last;
+    char* end;
 };
 
 struct Body_142684270;
@@ -256,14 +275,16 @@ void FUN_142684600(Body_142684270* a_object);
 
 struct Body_142684270
 {
-    Body_142684270()
+    __forceinline Body_142684270() : m_length(0)
     {
-        m_state.m_current = m_state.m_first;
+        m_buffer[0] = 0;
+        m_data.Clear();
         FUN_142684600(this);
     }
 
-    State_142684270 m_state;
-    char m_pad28[0xFC0 - 0x28];
+    TextBuffer m_data;
+    uint64_t m_length;
+    char m_buffer[0xFC0 - 0x20];
 };
 
 struct Object_142684270
@@ -280,6 +301,7 @@ Object_142684270::Object_142684270()
     m_lowFC0 = 0;
     m_highFC0 = 0x3B;
 }
+
 }   // namespace f4m_142684270
 
 // @f4 0x1426842c0

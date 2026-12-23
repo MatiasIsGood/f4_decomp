@@ -476,20 +476,26 @@ namespace f4m_14258c4f0 {
 // owning pointer empty, default-init the HttpResponseInfo string slots, and assert that the source
 // did not have data set. Store m_dataSet through *& so the assert reloads from this and the zero
 // block can xor eax.
-extern void *DAT_14303b820;
 bool FUN_14259b540(const char *expr, const char *a, const char *b, int line);
 
 struct CallbackBase {
-	void *vtable;
-	~CallbackBase();
+	CallbackBase() {}
+	virtual ~CallbackBase();
+};
+
+struct OwnedData {
+	OwnedData() : ptr(0), deleter(0) {}
+	~OwnedData();
+
+	void *ptr;
+	void *deleter;
 };
 
 struct CallbackStub : CallbackBase {
 	void *field_08;
 	unsigned char m_dataSet;
 	char pad_11[7];
-	void *owned_ptr;
-	void *owned_deleter;
+	OwnedData owned;
 	void *field_28;
 	unsigned long long http_30;
 	char pad_38[8];
@@ -503,12 +509,8 @@ struct CallbackStub : CallbackBase {
 };
 
 CallbackStub::CallbackStub(const CallbackStub &other)
+	: field_08(other.field_08), m_dataSet(other.m_dataSet)
 {
-	vtable = &DAT_14303b820;
-	field_08 = other.field_08;
-	*&m_dataSet = other.m_dataSet;
-	owned_ptr = 0;
-	owned_deleter = 0;
 	field_28 = 0;
 	http_30 = 0xffffffffffffffffull;
 	http_40 = 0;
@@ -697,7 +699,6 @@ public:
 class HttpResponseInfo {
 public:
     HttpResponseInfo() : m_statusCode(-1) {}
-    ~HttpResponseInfo();
 
     int64_t m_statusCode;      // 000
     uint64_t m_contentLength;  // 008
@@ -887,6 +888,7 @@ public:
     typedef void (*Deleter)(T*);
 
     UniquePtr() throw() : ptr(0), deleter(0) {}
+    ~UniquePtr();
 
     T* ptr;             // 0x00
     Deleter deleter;    // 0x08
@@ -910,7 +912,7 @@ public:
 class BaseCallback
 {
 public:
-    virtual ~BaseCallback() throw() {}
+    virtual ~BaseCallback();
 };
 
 template <class R, class A>
@@ -956,6 +958,7 @@ public:
     typedef void (*Deleter)(T*);
 
     UniquePtr() throw() : ptr(0), deleter(0) {}
+    ~UniquePtr();
 
     T* ptr;             // 0x00
     Deleter deleter;    // 0x08
@@ -979,7 +982,7 @@ public:
 class BaseCallback
 {
 public:
-    virtual ~BaseCallback() throw() {}
+    virtual ~BaseCallback();
 };
 
 template <class R, class A>

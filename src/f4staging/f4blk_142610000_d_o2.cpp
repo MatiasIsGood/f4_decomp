@@ -810,13 +810,15 @@ typedef void (*CallbackFn)(void*);
 struct Callback_14261d870 {
 	void*      data;
 	CallbackFn fn;
-	Callback_14261d870(Callback_14261d870& o) {
-		CallbackFn f = o.fn;
+	Callback_14261d870() : data(0), fn(0) {}
+	__forceinline void Take(Callback_14261d870& o)
+	{
+		auto takenDeleter = o.fn;
 		o.fn = 0;
-		fn = f;
-		void* d = o.data;
+		fn = takenDeleter;
+		auto takenPtr = o.data;
 		o.data = 0;
-		data = d;
+		data = takenPtr;
 	}
 	~Callback_14261d870() { if (fn) fn(0); }
 };
@@ -831,7 +833,8 @@ struct Owner_14261d870 {
 Callback_14261d870* FUN_14261d870(Owner_14261d870* self)
 {
 	if (!self->done) {
-		Callback_14261d870 moved(self->cb);
+		Callback_14261d870 moved;
+		moved.Take(self->cb);
 		if (moved.fn)
 			moved.fn(moved.data);
 	}

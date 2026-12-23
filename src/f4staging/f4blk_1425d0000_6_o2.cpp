@@ -1298,10 +1298,15 @@ public:
 
     T* Release() { T* p = m_ptr; m_ptr = 0; return p; }
     Deleter ReleaseDeleter() { Deleter d = m_deleter; m_deleter = 0; return d; }
-    UniquePtr(UniquePtr&& other)
+    UniquePtr() : m_ptr(0), m_deleter(0) {}
+    __forceinline void Take(UniquePtr& other)
     {
-        m_deleter = other.ReleaseDeleter();
-        m_ptr = other.Release();
+        auto takenDeleter = other.m_deleter;
+        other.m_deleter = 0;
+        m_deleter = takenDeleter;
+        auto takenPtr = other.m_ptr;
+        other.m_ptr = 0;
+        m_ptr = takenPtr;
     }
     ~UniquePtr()
     {
@@ -1344,7 +1349,8 @@ UniquePtr<VCCS::Wallet::Balance>&& Callback<UniquePtr<VCCS::Wallet::Balance>, Ht
 {
     if (!m_dataSet)
     {
-        UniquePtr<VCCS::Wallet::Balance> old(Move(m_data));
+        UniquePtr<VCCS::Wallet::Balance> old;
+        old.Take(m_data);
         old.Reset();
     }
     return Move(m_data);
@@ -1775,7 +1781,6 @@ struct Lambda_1425d6a80 {
     unsigned __int64 value;
 };
 
-extern const void* const DAT_143048cf8[];
 
 struct Callable_1425d6a80 {
     Lambda_1425d6a80 callee;
@@ -1791,10 +1796,16 @@ struct Allocator_1425d6a80 {
     }
 };
 
-struct FuncImpl_1425d6a80 {
-    FuncImpl_1425d6a80(Callable_1425d6a80&& value, const Allocator_1425d6a80& al = Allocator_1425d6a80()) : vftable(DAT_143048cf8), callee(static_cast<Callable_1425d6a80&&>(value)), alloc(al) {}
+struct ImplBase_1425d6a80 {
+    ImplBase_1425d6a80() {}
+    virtual ~ImplBase_1425d6a80();
+};
 
-    const void* const* vftable;
+struct FuncImpl_1425d6a80 : ImplBase_1425d6a80 {
+    FuncImpl_1425d6a80(Callable_1425d6a80&& value, const Allocator_1425d6a80& al = Allocator_1425d6a80()) : callee(static_cast<Callable_1425d6a80&&>(value)), alloc(al) {}
+
+    virtual ~FuncImpl_1425d6a80();
+
     Callable_1425d6a80 callee;
     Allocator_1425d6a80 alloc;
 };

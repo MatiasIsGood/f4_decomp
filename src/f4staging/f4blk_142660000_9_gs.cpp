@@ -103,6 +103,15 @@ struct AuthCallbackBind_FUN_142669310 : AuthCallback {
     GameAccountLinkConflictResolveFlow::Method method;
 };
 
+struct OwnedRequest {
+    void* job;
+    void (*destroy)(void*);
+    ~OwnedRequest() {
+        if (destroy) destroy(job);
+        job = 0;
+    }
+};
+
 struct OwnedJob {
     void* job;
     void (*destroy)(void*);
@@ -124,8 +133,8 @@ struct JobHandle_FUN_1425eede0 {
 };
 
 extern void* FUN_142669480(GlobalInfo*, User*, User*, const AuthCallback&);
-extern OwnedJob FUN_1425e0700(void* request);
-extern OwnedJob FUN_142647d80(OwnedJob&&, JobOptions);
+extern OwnedRequest FUN_1425e0700(void* request);
+extern OwnedJob FUN_142647d80(OwnedRequest&&, JobOptions);
 extern void FUN_1425ecd40(IJobCollection*, const JobHandle_FUN_1425eede0&);
 
 // src: PDB 1.10.155 bnet::GameAccountLinkConflictResolveFlow::GameAccountLinkConflictResolveFlow

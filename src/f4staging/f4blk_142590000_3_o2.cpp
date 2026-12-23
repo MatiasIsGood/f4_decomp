@@ -1301,12 +1301,17 @@ template<class T,class Allocator=BSTArrayHeapAllocator> class BSTArray : public 
 public:
     unsigned int Add(T&& amValue);
 };
+extern const void* DAT_142c4a948[];
+extern const void* DAT_142c496c8[];
+
+// Hands the array's allocator to the untyped base for the length of one call.
 struct HeapAllocatorFunctorABI {
+    HeapAllocatorFunctorABI(BSTArrayHeapAllocator* apAllocator) : vtable(DAT_142c4a948), allocator(apAllocator) {}
+    ~HeapAllocatorFunctorABI() { vtable = DAT_142c496c8; }
+
     const void* const* vtable;
     BSTArrayHeapAllocator* allocator;
 };
-extern const void* DAT_142c4a948[];
-extern const void* DAT_142c496c8[];
 namespace BSPlatform {
 class BNetImage { public: BSStringT<char,-1,DynamicMemoryManagementPol> sImageURL; unsigned __int64 uiImageSize; };
 enum BNetPlatform { UNKNOWN_PLATFORM };
@@ -1336,11 +1341,11 @@ public:
 // src: PC_PDB_2019 0x142593f00
 template<>
 unsigned int BSTArray<BSPlatform::BSUserContent,BSTArrayHeapAllocator>::Add(BSPlatform::BSUserContent&& amValue) {
-    HeapAllocatorFunctorABI allocator;
-    allocator.vtable=DAT_142c4a948;
-    allocator.allocator=this;
-    unsigned int index=AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(allocator),capacity,sizeof(BSPlatform::BSUserContent));
-    allocator.vtable=DAT_142c496c8;
+    unsigned int index;
+    {
+        HeapAllocatorFunctorABI allocator(this);
+        index = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(allocator),capacity,sizeof(BSPlatform::BSUserContent));
+    }
     BSPlatform::BSUserContent* ploc=static_cast<BSPlatform::BSUserContent*>(data)+index;
     new(ploc) BSPlatform::BSUserContent(static_cast<BSPlatform::BSUserContent&&>(amValue));
     return index;

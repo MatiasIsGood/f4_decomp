@@ -710,48 +710,60 @@ void FUN_142695920(Object* apArg1)
 
 // @f4 0x142695950
 namespace f4m_142695950 {
-// Placeholder element type used by the range destructor in this translation unit.
-struct _Elem_142696860;
 
-// Shared range-destructor helper: destroys two arrays inside each 0xC0-byte element.
-void DestroyRange_142696860(void* owner, _Elem_142696860* first, _Elem_142696860* last);
-
-// Frees the inline element arrays held by every bucket of the owning object.
-void FUN_142696090(void* owner);
-
-// Global deallocation function pointer used by the engine's containers.
 extern void (*DAT_1465a34c0)(void*);
 
-// Container: a range of 0xC0-byte elements plus a bucket count.
-struct ElementContainer {
-    _Elem_142696860* first;      // +0x00
-    _Elem_142696860* last;       // +0x08
-    _Elem_142696860* storageEnd; // +0x10
-    uint64_t bucketCount;        // +0x18
+struct HeapVector;
+struct _Elem_142696860;
+void FUN_142696090(HeapVector* self);
+void DestroyRange_142696860(HeapVector* self, _Elem_142696860* first, _Elem_142696860* last);
+
+// The heap part of the vector: it destroys what it holds and frees its block when it goes away.
+struct HeapVector
+{
+    ~HeapVector()
+    {
+        if (first)
+        {
+            DestroyRange_142696860(this, first, last);
+            DAT_1465a34c0(first);
+            first = 0;
+            last = 0;
+            limit = 0;
+        }
+    }
+
+    _Elem_142696860* first;
+    _Elem_142696860* last;
+    _Elem_142696860* limit;
+};
+
+struct ElementContainer
+{
+    __forceinline ~ElementContainer()
+    {
+        _Elem_142696860* first = heap.first;
+        _Elem_142696860* last = heap.last;
+        if (first == last)
+            FUN_142696090(&heap);
+        else
+        {
+            DestroyRange_142696860(&heap, first, last);
+            heap.last = heap.first;
+        }
+        count = 0;
+    }
+
+    HeapVector heap;
+    uint64_t count;
 };
 
 // src: reasoned name from the container layout; the target itself stays anonymous.
 void FUN_142695950(ElementContainer* owner)
 {
-    try {
-        if (owner->first == owner->last) {
-            FUN_142696090(owner);
-        } else {
-            DestroyRange_142696860(owner, owner->first, owner->last);
-            owner->last = owner->first;
-        }
-        owner->bucketCount = 0;
-        if (owner->first) {
-            DestroyRange_142696860(owner, owner->first, owner->last);
-            DAT_1465a34c0(owner->first);
-            owner->first = nullptr;
-            owner->last = nullptr;
-            owner->storageEnd = nullptr;
-        }
-    } catch (...) {
-        FUN_142696090(owner);
-    }
+    owner->~ElementContainer();
 }
+
 }   // namespace f4m_142695950
 
 // @f4 0x1426959d0
@@ -887,50 +899,43 @@ void* FUN_142695b90(void* apArg1, int apArg2)
 
 // @f4 0x142695bc0
 namespace f4m_142695bc0 {
-extern "C" {
-    extern void* DAT_14306a698;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
-    void FUN_140003110(void* p);
-}
 
-struct Member_142695bc0 {
-    ~Member_142695bc0() {
-        FUN_14260c2a0(this);
-    }
+extern "C" void FUN_140003110(void* p);
+
+struct HttpRequestBase {
+    virtual ~HttpRequestBase();
+
+    char pad08[0x215d0];
 };
 
-struct Base_142695bc0 {
-    void* vftable;
-    ~Base_142695bc0() {
-        FUN_14260c030(this);
-    }
+struct JsonBuilder {
+    ~JsonBuilder();
+
+    char data[0x1070];
 };
 
-struct HttpRequest_142695bc0 : public Base_142695bc0 {
-    char unk08[0x215d0];
-    Member_142695bc0 m_member;
-    char unk_215d9[0x106f];
-    void* m_cb_ctx;
-    void (*m_cb_fn)(void*);
-
-    ~HttpRequest_142695bc0() {
-        vftable = &DAT_14306a698;
-        if (m_cb_fn) {
-            m_cb_fn(m_cb_ctx);
-        }
-        m_cb_ctx = 0;
+struct HttpRequest_142695bc0 : HttpRequestBase {
+    virtual ~HttpRequest_142695bc0()
+    {
+        if (callbackFunction)
+            callbackFunction(callbackArgument);
+        callbackArgument = 0;
     }
+
+    JsonBuilder jsonBuilder;             // +0x215d8
+    void* callbackArgument;              // +0x22648
+    void (*callbackFunction)(void*);     // +0x22650
 };
 
 // src: PDB 1.10.155
-void* FUN_142695bc0(HttpRequest_142695bc0* p, unsigned int flags) {
-    p->~HttpRequest_142695bc0();
-    if (flags & 1) {
+void* FUN_142695bc0(HttpRequest_142695bc0* p, unsigned int flags)
+{
+    p->HttpRequest_142695bc0::~HttpRequest_142695bc0();
+    if (flags & 1)
         FUN_140003110(p);
-    }
     return p;
 }
+
 }   // namespace f4m_142695bc0
 
 // @f4 0x142695c40

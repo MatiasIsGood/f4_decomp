@@ -115,6 +115,15 @@ public:
     static void* operator new(size_t, void* storage) { return storage; }
 };
 
+struct OwnedRequest {
+    void* job;
+    void (*destroy)(void*);
+    ~OwnedRequest() {
+        if (destroy) destroy(job);
+        job = 0;
+    }
+};
+
 struct OwnedJob {
     void* job;
     void (*destroy)(void*);
@@ -135,8 +144,8 @@ struct JobHandle_FUN_1425eede0 {
     void (*destroy)(void*);
 };
 
-extern OwnedJob FUN_1425e0700(GameCodeAuthRequest_FUN_1426c3900*);
-extern OwnedJob FUN_142647d80(OwnedJob&&, JobOptions);
+extern OwnedRequest FUN_1425e0700(GameCodeAuthRequest_FUN_1426c3900*);
+extern OwnedJob FUN_142647d80(OwnedRequest&&, JobOptions);
 extern void FUN_1425ecd40(IJobCollection*, const JobHandle_FUN_1425eede0&);
 
 static inline GameCodeAuthRequest_FUN_1426c3900* makeRequest(

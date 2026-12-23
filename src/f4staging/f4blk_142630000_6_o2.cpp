@@ -1004,7 +1004,13 @@ public:
     char* m_last;       // 0x08
 };
 
-class Node_142636fa0 : public Base_FUN_142637fb0
+class Holder_142636fa0 : public Base_FUN_142637fb0
+{
+public:
+    ~Holder_142636fa0() {}
+};
+
+class Node_142636fa0 : public Holder_142636fa0
 {
 public:
     ~Node_142636fa0();

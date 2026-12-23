@@ -895,87 +895,95 @@ std::unique_ptr<Object, void (*)(Object*)> FUN_14262ed70(Object* object)
 
 // @f4 0x14262edb0
 namespace f4m_14262edb0 {
-struct ObjectState_14262ee00
-{
-    void* unk00;                     
-    void* unk08;                     
-    uint64_t unk10;                  
-    void* unk18;                     
+
+// The heap block and its two ends; giving it back also frees the object itself.
+struct StateStorage {
+    ~StateStorage();
+
+    void* unk00;                     // 00
+    void* unk08;                     // 08
+    uint64_t unk10;                  // 10
+};
+
+struct ObjectState_14262ee00 : StateStorage {
+    ~ObjectState_14262ee00();
+
+    void* unk18;                     // 18
 };
 
 void FUN_142595d00(ObjectState_14262ee00* state);
 void FUN_142599b90(ObjectState_14262ee00* state);
-void FUN_142599230(ObjectState_14262ee00* state);
-extern void (*DAT_1465a34c0)(ObjectState_14262ee00* state);
+void FUN_142599230(StateStorage* state);
+extern void (*DAT_1465a34c0)(void* block);
 
-struct Finalizer_14262ee00
+inline StateStorage::~StateStorage()
 {
-    ObjectState_14262ee00* state;    
+    FUN_142599230(this);
+    DAT_1465a34c0(this);
+}
 
-    Finalizer_14262ee00(ObjectState_14262ee00* s) : state(s) {}
-    ~Finalizer_14262ee00()
-    {
-        FUN_142599230(state);
-        DAT_1465a34c0(state);
-    }
-};
+inline ObjectState_14262ee00::~ObjectState_14262ee00()
+{
+    if (unk00 == unk08)
+        FUN_142595d00(this);
+    else
+        FUN_142599b90(this);
+    unk18 = 0;
+}
 
 void FUN_14262ee00(ObjectState_14262ee00* state)
 {
     if (state == 0)
         return;
-
-    Finalizer_14262ee00 finalizer(state);
-
-    if (state->unk00 == state->unk08)
-        FUN_142595d00(state);
-    else
-        FUN_142599b90(state);
-
-    state->unk18 = 0;
+    ObjectState_14262ee00* object = state;
+    object->~ObjectState_14262ee00();
 }
 }   // namespace f4m_14262edb0
 
 // @f4 0x14262ee00
 namespace f4m_14262ee00 {
-struct ObjectState_14262ee00
-{
-    void* unk00;                     
-    void* unk08;                     
-    uint64_t unk10;                  
-    void* unk18;                     
+
+// The heap block and its two ends; giving it back also frees the object itself.
+struct StateStorage {
+    ~StateStorage();
+
+    void* unk00;                     // 00
+    void* unk08;                     // 08
+    uint64_t unk10;                  // 10
+};
+
+struct ObjectState_14262ee00 : StateStorage {
+    ~ObjectState_14262ee00();
+
+    void* unk18;                     // 18
 };
 
 void FUN_142595d00(ObjectState_14262ee00* state);
 void FUN_142599b90(ObjectState_14262ee00* state);
-void FUN_142599230(ObjectState_14262ee00* state);
-extern void (*DAT_1465a34c0)(ObjectState_14262ee00* state);
+void FUN_142599230(StateStorage* state);
+extern void (*DAT_1465a34c0)(void* block);
 
-struct Finalizer_14262ee00
+inline StateStorage::~StateStorage()
 {
-    ObjectState_14262ee00* state;    
+    FUN_142599230(this);
+    DAT_1465a34c0(this);
+}
 
-    Finalizer_14262ee00(ObjectState_14262ee00* s) : state(s) {}
-    ~Finalizer_14262ee00()
-    {
-        FUN_142599230(state);
-        DAT_1465a34c0(state);
-    }
-};
+inline ObjectState_14262ee00::~ObjectState_14262ee00()
+{
+    if (unk00 == unk08)
+        FUN_142595d00(this);
+    else
+        FUN_142599b90(this);
+    unk18 = 0;
+}
 
 void FUN_14262ee00(ObjectState_14262ee00* state)
 {
     if (state == 0)
         return;
-
-    Finalizer_14262ee00 finalizer(state);
-
-    if (state->unk00 == state->unk08)
-        FUN_142595d00(state);
-    else
-        FUN_142599b90(state);
-
-    state->unk18 = 0;
+    ObjectState_14262ee00* object = state;
+    object->~ObjectState_14262ee00();
 }
 }   // namespace f4m_14262ee00
 

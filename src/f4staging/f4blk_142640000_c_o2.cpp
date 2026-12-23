@@ -765,8 +765,8 @@ namespace bnet
     class HttpRequestBase_FUN_14260c030
     {
     public:
-        ~HttpRequestBase_FUN_14260c030();
-        virtual void* FUN_vdtor(uint32_t flags);
+        virtual ~HttpRequestBase_FUN_14260c030();
+
         char base[0x215d0];
     };
 
@@ -774,27 +774,24 @@ namespace bnet
     {
     public:
         ~Buffer_FUN_14260c2a0();
-        char data[0x70];
+
+        char data[0x1070];
     };
 
     template <typename T>
-    class __declspec(novtable) HttpRequest_14264c9b0 : public HttpRequestBase_FUN_14260c030
+    class HttpRequest_14264c9b0 : public HttpRequestBase_FUN_14260c030
     {
     public:
         virtual ~HttpRequest_14264c9b0();
 
-        Buffer_FUN_14260c2a0 buffer;    // 0x215d8
-        char pad[0x22648 - 0x215d8 - 0x70];
-        void* callbackContext;          // 0x22648
-        void (*callbackRelease)(void*); // 0x22650
+        Buffer_FUN_14260c2a0 buffer;     // +0x215d8
+        void* callbackContext;           // +0x22648
+        void (*callbackRelease)(void*);  // +0x22650
     };
-
-extern "C" char DAT_1430593a8[];
 
     template <typename T>
     HttpRequest_14264c9b0<T>::~HttpRequest_14264c9b0()
     {
-        *(void**)this = DAT_1430593a8;
         if (callbackRelease)
             callbackRelease(callbackContext);
         callbackContext = 0;

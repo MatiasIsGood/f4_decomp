@@ -185,6 +185,16 @@ public:
     char requestStorage[0x22670];
     static void *operator new(size_t, void *storage) { return storage; }
 };
+struct OwnedRequest {
+    void *job;
+    void (*destroy)(void *);
+    ~OwnedRequest() {
+        if (destroy)
+            destroy(job);
+        job = 0;
+    }
+};
+
 struct OwnedJob {
     void *job;
     void (*destroy)(void *);
@@ -203,9 +213,9 @@ struct JobHandle_FUN_1425eede0 {
     void *job;
     void (*destroy)(void *);
 };
-extern OwnedJob FUN_1425e0700(BeamExternalAuthenticationRequest_FUN_1426c3410 *);
-extern OwnedJob FUN_1425e0700(SessionExternalAuthRequest_FUN_1426c3650 *);
-extern OwnedJob FUN_142647d80(OwnedJob &&, JobOptions);
+extern OwnedRequest FUN_1425e0700(BeamExternalAuthenticationRequest_FUN_1426c3410 *);
+extern OwnedRequest FUN_1425e0700(SessionExternalAuthRequest_FUN_1426c3650 *);
+extern OwnedJob FUN_142647d80(OwnedRequest &&, JobOptions);
 extern void FUN_1425ecd40(IJobCollection *, const JobHandle_FUN_1425eede0 &);
 
 typedef BeamExternalAuthenticationRequest_FUN_1426c3410 BeamRequest;

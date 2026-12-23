@@ -271,16 +271,25 @@ extern "C" {
     extern char DAT_1438cc980[];
     extern unsigned int DAT_1438cce00;
     extern char DAT_143046088[];
-    void FUN_141b0f450(void* cbuffer, unsigned int* fence);
-    void* FUN_141b0efd0(void* cbuffer, unsigned long long size, unsigned int align, bool flag);
 }
+void FUN_141b0f450(void* cbuffer, unsigned int* fence);
+void* FUN_141b0efd0(void* cbuffer, unsigned long long size, unsigned int align, bool flag);
 
 struct Lambda { void* f[3]; };
 struct FuncImpl { void* vtbl; void* f[3]; };
-struct FuncClass { char pad[0x18]; FuncImpl* impl; };
+struct FuncBase {
+    ~FuncBase();
+
+    char pad[0x18];
+    FuncImpl* impl;
+};
+
+struct FuncClass : FuncBase {
+    __forceinline FuncClass(Lambda&& func);
+};
 
 // src: PC_PDB_2019 0x1425b7b30
-FuncClass* FUN_1425b7b30(FuncClass* self, Lambda&& func)
+FuncClass::FuncClass(Lambda&& func)
 {
     if (DAT_1438cce00 != 2)
         FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
@@ -291,12 +300,12 @@ FuncClass* FUN_1425b7b30(FuncClass* self, Lambda&& func)
     impl->f[0] = func.f[0];
     impl->f[1] = func.f[1];
     impl->f[2] = func.f[2];
-    try {
-        self->impl = impl;
-    } catch (...) {
-        self->pad[0] = 0;
-        throw;
-    }
+    this->impl = impl;
+}
+
+FuncClass* FUN_1425b7b30(FuncClass* self, Lambda&& func)
+{
+    self->FuncClass::FuncClass(static_cast<Lambda&&>(func));
     return self;
 }
 }   // namespace f4m_1425b7b30

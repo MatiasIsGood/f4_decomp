@@ -101,25 +101,36 @@ Holder_14268f540* FUN_14268f540(Holder_14268f540* self, Callback_14268f540 c, co
 
 // @f4 0x14268f5c0
 namespace f4m_14268f5c0 {
+
 void* FUN_14268fc30(void* arg1, void* arg2);
 
-struct EHGuard {
-	void* p;
-	~EHGuard() { p = 0; }
+struct Storage {
+	Storage() { first = 0; last = 0; end = 0; }
+	~Storage();
+
+	void* first;
+	void* last;
+	void* end;
+};
+
+struct Vector : Storage {
+	__forceinline Vector(void* arg2) : size(0) { FUN_14268fc30(this, arg2); }
+
+	void* size;
+};
+
+struct Object {
+	__forceinline Object(void* arg2) : vector(arg2) {}
+
+	Vector vector;
 };
 
 void* FUN_14268f5c0(void* arg1, void* arg2)
 {
-	EHGuard g;
-	g.p = arg1;
-	void** p = (void**)arg1;
-	p[0] = 0;
-	p[1] = 0;
-	p[2] = 0;
-	p[3] = 0;
-	FUN_14268fc30(arg1, arg2);
+	static_cast<Object*>(arg1)->Object::Object(arg2);
 	return arg1;
 }
+
 }   // namespace f4m_14268f5c0
 
 // @f4 0x14268f600

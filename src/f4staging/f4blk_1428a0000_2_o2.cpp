@@ -1737,31 +1737,42 @@ public:
 }
 
 // A base whose leading member is its table pointer.
-class UmbraBase
-{
-public:
-    UmbraBase(void* table) : m_table(table) {}
-    ~UmbraBase();
-
-    void* m_table;   // 0x00
-};
 
 // The global tables the two parts of the object point at.
 extern "C" char DAT_14309b3e8;
 extern "C" char DAT_14309b400;
+
+// Forwards to the allocator it was given.
+class ForwardingAllocator
+{
+public:
+    ForwardingAllocator(void* parent) : m_table(&DAT_14309b3e8), m_parent(parent) {}
+    ~ForwardingAllocator();
+
+    void* m_table;    // +0x00
+    void* m_parent;   // +0x08
+};
+
+// Hands out memory from one buffer.
+class FixedBufferAllocator
+{
+public:
+    FixedBufferAllocator() : m_table(&DAT_14309b400), m_buffer(0), m_size(0), m_used(0) {}
+    ~FixedBufferAllocator();
+
+    void* m_table;    // +0x00
+    void* m_buffer;   // +0x08
+    void* m_size;     // +0x10
+    uint8_t m_used;   // +0x18
+};
 
 class UmbraObject
 {
 public:
     UmbraObject(void* arg);
 
-    UmbraBase m_first;    // 0x00
-    void* m_arg;          // 0x08
-    UmbraBase m_second;   // 0x10
-    void* m_18;           // 0x18
-    void* m_20;           // 0x20
-    uint8_t m_28;         // 0x28
-    uint8_t m_unused29[7];
+    ForwardingAllocator m_first;     // +0x00
+    FixedBufferAllocator m_second;   // +0x10
     uint8_t m_30;         // 0x30
     uint8_t m_unused31[7];
     Umbra::RuntimeTomeGenerator::Result m_result;   // 0x38
@@ -1769,12 +1780,8 @@ public:
 
 // src: PC_PDB_2019 0x1428a2ee0
 UmbraObject::UmbraObject(void* arg)
-    : m_first(&DAT_14309b3e8),
-      m_arg(arg),
-      m_second(&DAT_14309b400),
-      m_18(0),
-      m_20(0),
-      m_28(0),
+    : m_first(arg),
+      m_second(),
       m_30(0),
       m_result()
 {
@@ -1819,12 +1826,13 @@ public:
 class FixedBufferAllocator : public AllocatorBase
 {
 public:
-    FixedBufferAllocator(void* buffer, size_t size) : AllocatorBase(DAT_14309b400), m_buffer(buffer), m_size(size)
+    FixedBufferAllocator(void* buffer, size_t size) : AllocatorBase(DAT_14309b400), m_buffer(buffer), m_size(size), m_initialized(false)
     {
     }
 
     void* m_buffer;
     size_t m_size;
+    bool m_initialized;
 };
 
 class RuntimeTomeGenerator
@@ -1853,15 +1861,13 @@ public:
 private:
     ForwardingAllocator m_allocator;
     FixedBufferAllocator m_bufferAllocator;
-    bool m_initialized;
-    unsigned char m_pad29[7];
     bool m_ownsResult;
     RuntimeTomeGenerator::Result m_result;
 };
 
 // src: PDB 1.10.155 0x1428a2f40 (Umbra::ImpTomeCollection::ImpTomeCollection(void*, size_t))
 ImpTomeCollection::ImpTomeCollection(void* buffer, size_t size)
-    : m_allocator(0), m_bufferAllocator(buffer, size), m_initialized(false), m_ownsResult(false)
+    : m_allocator(0), m_bufferAllocator(buffer, size), m_ownsResult(false)
 {
 }
 }

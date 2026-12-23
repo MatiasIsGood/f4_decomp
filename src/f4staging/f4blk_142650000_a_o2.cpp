@@ -631,30 +631,32 @@ _14265a6d0_CallbackWrapper::_14265a6d0_CallbackWrapper(const _14265a6d0_Callback
 
 // @f4 0x14265a980
 namespace f4m_14265a980 {
-extern "C" char DAT_14304e2d8;
-extern "C" char DAT_143038348;
-extern "C" void FUN_1425ff040(void*);
 
-struct Obj
-{
-    void* m_vtable;
-    unsigned __int64 m_f08;
-    unsigned __int64 m_f10;
-    unsigned __int64 m_sub;
-    unsigned __int64 m_f20;
-    unsigned __int64 m_f28;
-    unsigned __int64 m_f30;
+void FUN_1425ff040(void*);
+
+// The callback's own class: its base only holds the two words after the table.
+struct BaseCallback {
+    virtual ~BaseCallback() {}
+
+    uint64_t unk08;
+    uint64_t unk10;
+};
+
+struct Obj : BaseCallback {
+    virtual ~Obj() { FUN_1425ff040(&m_sub); }
+
+    uint64_t m_sub;
+    uint64_t m_f20;
+    uint64_t m_f28;
+    uint64_t m_f30;
 };
 
 // src: PC_PDB_2019 0x14265a980
 void FUN_14265a980(Obj* self)
 {
-    try {
-        self->m_vtable = &DAT_14304e2d8;
-        FUN_1425ff040((char*)self + 0x18);
-        try { self->m_vtable = &DAT_143038348; } catch (...) { }
-    } catch (...) { self->m_vtable = &DAT_143038348; }
+    self->Obj::~Obj();
 }
+
 }   // namespace f4m_14265a980
 
 // @f4 0x14265a9c0

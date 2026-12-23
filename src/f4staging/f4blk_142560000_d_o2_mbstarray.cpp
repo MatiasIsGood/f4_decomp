@@ -12,6 +12,14 @@
 // @f4 0x14256d800
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace f4m_14256d800 {
+// The array's allocator functor for the length of one call.
+template <class A> struct FunctorScope_14256d800
+{
+	FunctorScope_14256d800(A* apAllocator) : functor(apAllocator) {}
+	~FunctorScope_14256d800() { functor.allocator = 0; }
+	BSTArrayAllocatorFunctor<A> functor;
+};
+
 #define BSTARRAY_SPECIAL_MEMBERS
 
 namespace BSPlatform
@@ -81,9 +89,11 @@ void BSPlatform::BSUserContent::AddRequiredDLC(DLC aRequiredDLC)
 	}
 
 	// the allocator callback the array's growth path hands to AddUninitialized
-	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> arFunctor(&dlcs);
-	uint32_t index = dlcs.AddUninitialized(arFunctor, dlcs.capacity, sizeof(DLC));
-	__nop();
+	uint32_t index;
+	{
+		FunctorScope_14256d800<BSTArrayHeapAllocator> scope(&dlcs);
+		index = dlcs.AddUninitialized(scope.functor, dlcs.capacity, sizeof(DLC));
+	}
 	if (index != (uint32_t)-1)
 	{
 		DLC* pItem = static_cast<DLC*>(dlcs.data) + index;

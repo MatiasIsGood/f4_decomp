@@ -474,46 +474,62 @@ void FUN_14260bb50(ArrayBuffer* buffer)
 
 // @f4 0x14260bba0
 namespace f4m_14260bba0 {
+
+extern void (*DAT_1465a34c0)(void*);
+
+struct HeapVector;
 // FUN_14260bba0: destroy the live element range, then release the backing block.
 // The catch keeps a cleared state if element destruction throws.
 // src: the RTTI-named DestroyRange_14260f460 callee and the field layout of its element stride.
-
 struct Elem_14260f460;
+void FUN_14260d790(HeapVector* self);
+void FUN_14260f460(HeapVector* self, Elem_14260f460* first, Elem_14260f460* last);
 
-struct VectorState_14260bba0 {
+// The heap part of the vector: it destroys what it holds and frees its block when it goes away.
+struct HeapVector
+{
+    ~HeapVector()
+    {
+        if (first)
+        {
+            FUN_14260f460(this, first, last);
+            DAT_1465a34c0(first);
+            first = 0;
+            last = 0;
+            limit = 0;
+        }
+    }
+
     Elem_14260f460* first;
     Elem_14260f460* last;
     Elem_14260f460* limit;
+};
+
+struct VectorState_14260bba0
+{
+    __forceinline ~VectorState_14260bba0()
+    {
+        Elem_14260f460* first = heap.first;
+        Elem_14260f460* last = heap.last;
+        if (first == last)
+            FUN_14260d790(&heap);
+        else
+        {
+            FUN_14260f460(&heap, first, last);
+            heap.last = heap.first;
+        }
+        count = 0;
+    }
+
+    HeapVector heap;
     uint64_t count;
 };
 
-extern "C" void FUN_14260d790(void*);
-extern "C" void FUN_14260f460(void*, Elem_14260f460*, Elem_14260f460*);
-
-typedef void (*ReleaseFn)(void*);
-extern "C" ReleaseFn DAT_1465a34c0;
-
 void FUN_14260bba0(VectorState_14260bba0* self)
 {
-    try {
-        if (self->first == self->last) {
-            FUN_14260d790(self);
-        } else {
-            FUN_14260f460(self, self->first, self->last);
-            self->last = self->first;
-        }
-        self->count = 0;
-        if (self->first != nullptr) {
-            FUN_14260f460(self, self->first, self->last);
-            DAT_1465a34c0(self->first);
-            self->first = nullptr;
-            self->last = nullptr;
-            self->limit = nullptr;
-        }
-    } catch (...) {
-        self->count = 0;
-    }
+    self->~VectorState_14260bba0();
 }
+
 }   // namespace f4m_14260bba0
 
 // @f4 0x14260bc20

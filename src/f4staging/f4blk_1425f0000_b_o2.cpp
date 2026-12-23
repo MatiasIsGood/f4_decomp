@@ -557,64 +557,60 @@ void* FUN_1425fbba0(void* self, void* input, const void*, uintptr_t key)
 
 // @f4 0x1425fbc10
 namespace f4m_1425fbc10 {
-// FUN_1425fbc10: constructor of the non-thread-safe bnet job composite (src: RTTI vftables).
-extern "C" {
-void FUN_1425ec320(void* self);                 // base constructor
-void FUN_1425ec3a0(void* self);                 // base destructor
-void FUN_142937244(void* first, unsigned int itemSize, int count,
-                   void (*ctor)(void*), void (*dtor)(void*));  // `eh vector constructor iterator'
-void FUN_1429372a8(void* first, unsigned int itemSize, unsigned int count,
-                   void (*dtor)(void*));        // `eh vector destructor iterator'
-void DAT_1425fbec0(void*);                      // element constructor
-void DAT_1425fc150(void*);                      // element destructor
-char DAT_14304db98[];                           // bnet::Job vftable
-char DAT_14304dbe8[];                           // bnet::IJobCollection vftable
-char DAT_14304db58[];                           // bnet::ProducerConsumerQueue vftable
-}
 
 struct Element {
+    Element();
+    ~Element();
+
     void* a;
     void* b;
     void* c;
 };
 
-struct Queue {
-    void* vtbl;      // +0
-    int state;       // +8
-    Element elems[2]; // +0x10
+struct QueueInterface {
+    QueueInterface() {}
+    virtual ~QueueInterface();
 };
 
-struct Composite {
-    void* jobVtbl;     // +0x00
-    char pad08[0x10];  // +0x08
-    void* collVtbl;    // +0x18
-    char pad20[0xc0];  // +0x20
-    Queue queue;       // +0xe0
+struct Queue : QueueInterface {
+    __forceinline Queue() : state(0) {}
+    virtual ~Queue();
+
+    int state;           // +0x8
+    Element elems[2];    // +0x10
 };
 
+struct Job {
+    virtual ~Job();
+
+    char pad08[0x10];
+};
+
+struct Collector {
+    virtual ~Collector();
+
+    char pad20[0xc0];
+};
+
+struct Worker : Job, Collector {
+    Worker();
+    virtual ~Worker();
+};
+
+struct Composite : Worker {
+    __forceinline Composite() {}
+    virtual ~Composite();
+
+    Queue queue;         // +0xe0
+};
+
+// FUN_1425fbc10: constructor of the non-thread-safe bnet job composite (src: RTTI vftables).
 void* FUN_1425fbc10(Composite* self)
 {
-    Queue* q;
-    try {
-        try {
-            FUN_1425ec320(self);
-        } catch (...) {
-            throw;
-        }
-        self->jobVtbl = DAT_14304db98;
-        self->collVtbl = DAT_14304dbe8;
-        q = &self->queue;
-        q->vtbl = DAT_14304db58;
-        q->state = 0;
-        FUN_142937244(q->elems, 0x18, 2, DAT_1425fbec0, DAT_1425fc150);
-    } catch (...) {
-        q->vtbl = DAT_14304dbe8;
-        FUN_1429372a8(q->elems, 0x18, 2, DAT_1425fc150);
-        FUN_1425ec3a0(self);
-        throw;
-    }
+    self->Composite::Composite();
     return self;
 }
+
 }   // namespace f4m_1425fbc10
 
 // @f4 0x1425fbc90

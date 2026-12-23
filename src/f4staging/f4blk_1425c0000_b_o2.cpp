@@ -91,102 +91,98 @@ FuncImpl* FUN_1425cb100(FuncImpl* obj, Lambda* src)
 
 // @f4 0x1425cb140
 namespace f4m_1425cb140 {
-struct Base
+
+struct FunctionImpl
 {
-    virtual Base *clone(Base *outer);
+    virtual FunctionImpl* Clone(void* space);
+};
+
+// The stored call; its base is what gets destroyed when a clone throws.
+struct FunctionBase
+{
+    FunctionBase() {}
+    ~FunctionBase();
+
+    char space[0x18];
+    FunctionImpl* impl;
+};
+
+struct Function : FunctionBase
+{
+    __forceinline Function(const Function& other)
+    {
+        if (!other.impl)
+            impl = 0;
+        else if (other.impl == (FunctionImpl*)&other)
+            impl = other.impl->Clone(this);
+        else
+            impl = other.impl->Clone(0);
+    }
 };
 
 struct Holder
 {
-    char pad0[0x18];
-    Base *member;     // +0x18
-    void *tail;       // +0x20
-};
+    Function function;
+    void* tail;
 
-struct Guard
-{
-    void *p;
-    Guard(void *v) { p = v; }
-    ~Guard() { p = 0; }
-};
-
-struct Inner
-{
-    char pad0[0x18];
-    Base *member;     // +0x18
-};
-
-struct Outer
-{
-    void *header;     // +0
-    Inner inner;      // +8
+    __forceinline Holder(const Function& aFunction, void* const& aTail) : function(aFunction), tail(aTail) {}
 };
 
 // src: reasoned (copy constructor of an object holding a cloned pointer)
-Holder *FUN_1425cb140(Holder *dst, Holder *src)
+Holder* FUN_1425cb140(Holder* dst, Holder* src)
 {
-    Guard guard(dst);
-    Base *m = src->member;
-
-    if (!m)
-    {
-        dst->member = 0;
-    }
-    else
-    {
-        if (m == (Base *)src)
-            dst->member = m->clone((Base *)dst);
-        else
-            dst->member = m->clone(0);
-    }
-
-    dst->tail = src->tail;
+    dst->Holder::Holder(src->function, src->tail);
     return dst;
 }
+
 }   // namespace f4m_1425cb140
 
 // @f4 0x1425cb1a0
 namespace f4m_1425cb1a0 {
-struct Base
+
+struct FunctionImpl
 {
-    virtual Base *clone(Base *outer);
+    virtual FunctionImpl* Clone(void* space);
+};
+
+// The stored call; its base is what gets destroyed when a clone throws.
+struct FunctionBase
+{
+    FunctionBase() {}
+    ~FunctionBase();
+
+    char space[0x18];
+    FunctionImpl* impl;
+};
+
+struct Function : FunctionBase
+{
+    __forceinline Function(const Function& other)
+    {
+        if (!other.impl)
+            impl = 0;
+        else if (other.impl == (FunctionImpl*)&other)
+            impl = other.impl->Clone(this);
+        else
+            impl = other.impl->Clone(0);
+    }
 };
 
 struct Holder
 {
-    char pad0[0x18];
-    Base *member;     // +0x18
-    void *tail;       // +0x20
-};
+    Function function;
+    void* tail;
 
-struct Guard
-{
-    void *p;
-    Guard(void *v) { p = v; }
-    ~Guard() { p = 0; }
+    __forceinline Holder(const Function& aFunction, void* const& aTail) : function(aFunction), tail(aTail) {}
 };
 
 // src: reasoned (copy constructor of an object holding a cloned pointer member)
-Holder *FUN_1425caa40(Holder *dst, Holder *src)
+Holder* FUN_1425caa40(Holder* dst, Holder* src)
 {
-    Guard guard(dst);
-    Base *m = src->member;
-
-    if (!m)
-    {
-        dst->member = 0;
-    }
-    else
-    {
-        if (m == (Base *)src)
-            dst->member = m->clone((Base *)dst);
-        else
-            dst->member = m->clone(0);
-    }
-
-    dst->tail = src->tail;
+    dst->Holder::Holder(src->function, src->tail);
     return dst;
 }
+
 }   // namespace f4m_1425cb1a0
 
 // @f4 0x1425cb200
@@ -215,22 +211,24 @@ namespace f4m_1425cb270 {
 namespace std { __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc(); }
 extern uint32_t DAT_1438cce00;
 extern uint8_t DAT_1438cc980[];
-extern "C" void FUN_141b0f450(void* cbuffer, uint32_t* fence);
-extern "C" void* FUN_141b0efd0(void* cbuffer, uint64_t size, uint32_t align, bool zero);
+void FUN_141b0f450(void* cbuffer, uint32_t* fence);
+void* FUN_141b0efd0(void* cbuffer, uint64_t size, uint32_t align, bool zero);
 extern "C" uint8_t DAT_143048bb8[];
 struct FuncImpl { void* vtable; uint64_t a, b, c; };
-struct Func { uint8_t pad[0x18]; FuncImpl* impl; };
-Func* Construct(Func* self, const void* lambda) {
-    FuncImpl* p;
-    try {
-        if (DAT_1438cce00 != 2) FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
-        p = (FuncImpl*)FUN_141b0efd0(DAT_1438cc980, 0x20, 0, false);
-    } catch (...) { self->impl = 0; throw; }
+struct FuncBase { ~FuncBase(); uint8_t pad[0x18]; FuncImpl* impl; };
+struct Func : FuncBase { __forceinline Func(const void* lambda); };
+Func::Func(const void* lambda) {
+    if (DAT_1438cce00 != 2) FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
+    FuncImpl* p = (FuncImpl*)FUN_141b0efd0(DAT_1438cc980, 0x20, 0, false);
     if (!p) std::_Xbad_alloc();
     p->vtable = DAT_143048bb8;
     p->a = *(const uint64_t*)lambda;
     p->b = *(const uint64_t*)((const uint8_t*)lambda + 8);
-    self->impl = p;
+    impl = p;
+}
+
+Func* Construct(Func* self, const void* lambda) {
+    self->Func::Func(lambda);
     return self;
 }
 }   // namespace f4m_1425cb270
@@ -306,39 +304,41 @@ Func::Func(const void* lambda) {
 
 // @f4 0x1425cb590
 namespace f4m_1425cb590 {
-extern void* DAT_143048a38;
 
-struct FuncImpl
-{
-    void* vtable;
-    void* callable;
-    char pad[8];
-    void* self;
+extern char DAT_143048a38[]; // the table of the stored call
+
+// A std::function whose target fits in its own buffer.
+struct FuncTarget {
+    const void* vtable;
+    void* capture;
+
+    FuncTarget(void* const& apCapture) : vtable(DAT_143048a38), capture(apCapture) {}
 };
 
-FuncImpl* FUN_1425cb590(FuncImpl* obj, void* value)
-{
-    FuncImpl* result;
-    try
+struct FuncBase {
+    static FuncTarget* AllocateLarge(size_t aSize);
+    ~FuncBase();
+
+    char space[0x18];
+    FuncTarget* self;
+};
+
+struct FuncImpl : FuncBase {
+    __forceinline FuncImpl(void* const& apCapture)
     {
-        if (obj)
-        {
-            obj->vtable = &DAT_143048a38;
-            obj->callable = *(void**)value;
-            result = obj;
-        }
+        if (sizeof(FuncTarget) <= sizeof(space))
+            self = ::new (static_cast<void*>(space)) FuncTarget(apCapture);
         else
-        {
-            result = 0;
-        }
+            self = AllocateLarge(sizeof(FuncTarget));
     }
-    catch (...)
-    {
-        while (1) {}
-    }
-    obj->self = result;
+};
+
+FuncImpl* FUN_1425cb590(FuncImpl* obj, void* src)
+{
+    obj->FuncImpl::FuncImpl(*(void**)src);
     return obj;
 }
+
 }   // namespace f4m_1425cb590
 
 // @f4 0x1425cb610
@@ -366,58 +366,80 @@ Func::Func(const void* lambda) {
 
 // @f4 0x1425cb6c0
 namespace f4m_1425cb6c0 {
-extern void* DAT_143048ab8;
 
-struct FuncImpl {
-    void* vtable;
-    void* callable;
-    char pad[8];
-    void* self;
+extern char DAT_143048ab8[]; // the table of the stored call
+
+// A std::function whose target fits in its own buffer.
+struct FuncTarget {
+    const void* vtable;
+    void* capture;
+
+    FuncTarget(void* const& apCapture) : vtable(DAT_143048ab8), capture(apCapture) {}
 };
 
-FuncImpl* FUN_1425cb6c0(FuncImpl* obj, void* value)
+struct FuncBase {
+    static FuncTarget* AllocateLarge(size_t aSize);
+    ~FuncBase();
+
+    char space[0x18];
+    FuncTarget* self;
+};
+
+struct FuncImpl : FuncBase {
+    __forceinline FuncImpl(void* const& apCapture)
+    {
+        if (sizeof(FuncTarget) <= sizeof(space))
+            self = ::new (static_cast<void*>(space)) FuncTarget(apCapture);
+        else
+            self = AllocateLarge(sizeof(FuncTarget));
+    }
+};
+
+FuncImpl* FUN_1425cb6c0(FuncImpl* obj, void* src)
 {
-    FuncImpl* result;
-    try {
-        if (obj) {
-            obj->vtable = &DAT_143048ab8;
-            obj->callable = *(void**)value;
-            result = obj;
-        } else {
-            result = 0;
-        }
-    } catch (...) { while (1) {} }
-    obj->self = result;
+    obj->FuncImpl::FuncImpl(*(void**)src);
     return obj;
 }
+
 }   // namespace f4m_1425cb6c0
 
 // @f4 0x1425cb720
 namespace f4m_1425cb720 {
-extern void* DAT_143048a78;
 
-struct FuncImpl {
-    void* vtable;
-    void* callable;
-    char pad[8];
-    void* self;
+extern char DAT_143048a78[]; // the table of the stored call
+
+// A std::function whose target fits in its own buffer.
+struct FuncTarget {
+    const void* vtable;
+    void* capture;
+
+    FuncTarget(void* const& apCapture) : vtable(DAT_143048a78), capture(apCapture) {}
+};
+
+struct FuncBase {
+    static FuncTarget* AllocateLarge(size_t aSize);
+    ~FuncBase();
+
+    char space[0x18];
+    FuncTarget* self;
+};
+
+struct FuncImpl : FuncBase {
+    __forceinline FuncImpl(void* const& apCapture)
+    {
+        if (sizeof(FuncTarget) <= sizeof(space))
+            self = ::new (static_cast<void*>(space)) FuncTarget(apCapture);
+        else
+            self = AllocateLarge(sizeof(FuncTarget));
+    }
 };
 
 FuncImpl* FUN_1425cb720(FuncImpl* obj, void* src)
 {
-    FuncImpl* result;
-    try {
-        if (obj) {
-            obj->vtable = &DAT_143048a78;
-            obj->callable = *(void**)src;
-            result = obj;
-        } else {
-            result = 0;
-        }
-    } catch (...) { while (1) {} }
-    obj->self = result;
+    obj->FuncImpl::FuncImpl(*(void**)src);
     return obj;
 }
+
 }   // namespace f4m_1425cb720
 
 // @f4 0x1425cb780
@@ -619,21 +641,35 @@ struct Base
     virtual Base *clone(Base *outer);
 };
 
-struct Inner
+struct InnerBase
 {
+    ~InnerBase();
+
     char pad0[0x18];
     Base *member;     // +0x18
 };
 
-struct Guard
+struct Inner : InnerBase
 {
-    void *p;
-    Guard(void *v) { p = v; }
-    ~Guard() { p = 0; }
+    __forceinline Inner(const Inner &src)
+    {
+        Base *m = src.member;
+        if (!m)
+            member = 0;
+        else
+        {
+            if (m == (Base *)&src)
+                member = m->clone((Base *)this);
+            else
+                member = m->clone(0);
+        }
+    }
 };
 
 struct Outer
 {
+    __forceinline Outer(const Outer &src) : header(src.header), inner(src.inner) {}
+
     void *header;     // +0
     Inner inner;      // +8
 };
@@ -641,27 +677,7 @@ struct Outer
 // src: reasoned (copy constructor of a derived object holding a cloned pointer)
 Outer *FUN_1425cac00(Outer *dst, Outer *src)
 {
-    dst->header = src->header;
-
-    Inner *s = &src->inner;
-    Inner *d = &dst->inner;
-
-    Guard guard(d);
-
-    Base *m = s->member;
-
-    if (!m)
-    {
-        d->member = 0;
-    }
-    else
-    {
-        if (m == (Base *)s)
-            d->member = m->clone((Base *)d);
-        else
-            d->member = m->clone(0);
-    }
-
+    dst->Outer::Outer(*src);
     return dst;
 }
 }   // namespace f4m_1425cbaf0
@@ -673,21 +689,35 @@ struct Base
     virtual Base *clone(Base *outer);
 };
 
-struct Inner
+struct InnerBase
 {
+    ~InnerBase();
+
     char pad0[0x18];
     Base *member;     // +0x18
 };
 
-struct Guard
+struct Inner : InnerBase
 {
-    void *p;
-    Guard(void *v) { p = v; }
-    ~Guard() { p = 0; }
+    __forceinline Inner(const Inner &src)
+    {
+        Base *m = src.member;
+        if (!m)
+            member = 0;
+        else
+        {
+            if (m == (Base *)&src)
+                member = m->clone((Base *)this);
+            else
+                member = m->clone(0);
+        }
+    }
 };
 
 struct Outer
 {
+    __forceinline Outer(const Outer &src) : header(src.header), inner(src.inner) {}
+
     void *header;     // +0
     Inner inner;      // +8
 };
@@ -695,27 +725,7 @@ struct Outer
 // src: reasoned (copy constructor of a derived object holding a cloned pointer)
 Outer *FUN_1425cbb50(Outer *dst, Outer *src)
 {
-    dst->header = src->header;
-
-    Inner *s = &src->inner;
-    Inner *d = &dst->inner;
-
-    Guard guard(d);
-
-    Base *m = s->member;
-
-    if (!m)
-    {
-        d->member = 0;
-    }
-    else
-    {
-        if (m == (Base *)s)
-            d->member = m->clone((Base *)d);
-        else
-            d->member = m->clone(0);
-    }
-
+    dst->Outer::Outer(*src);
     return dst;
 }
 }   // namespace f4m_1425cbb50

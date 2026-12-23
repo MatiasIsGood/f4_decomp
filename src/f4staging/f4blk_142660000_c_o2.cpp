@@ -149,8 +149,7 @@ namespace bnet {
     ResponseCallbackPtr UniquePtr<BoundCallback>::StaticCast(UniquePtr&& source,
                                                             ResponseCallbackPtr::Deleter deleter) {
         UniquePtr owner(static_cast<UniquePtr&&>(source));
-        ResponseCallbackPtr result(static_cast<ResponseCallback*>(owner.Release()), deleter);
-        return result;
+        return ResponseCallbackPtr(static_cast<ResponseCallback*>(owner.Release()), deleter);
     }
 }
 }   // namespace f4m_14266c1e0

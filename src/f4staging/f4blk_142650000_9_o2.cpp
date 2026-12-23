@@ -341,13 +341,15 @@ namespace f4m_142659ad0 {
 struct UniquePtr_142659ad0 {
     void* ptr;
     void (*deleter)(void*);
-    __forceinline UniquePtr_142659ad0(UniquePtr_142659ad0& other) {
-        void (*d)(void*) = other.deleter;
+    UniquePtr_142659ad0() : ptr(0), deleter(0) {}
+    __forceinline void Take(UniquePtr_142659ad0& other)
+    {
+        auto takenDeleter = other.deleter;
         other.deleter = 0;
-        deleter = d;
-        void* p = other.ptr;
+        deleter = takenDeleter;
+        auto takenPtr = other.ptr;
         other.ptr = 0;
-        ptr = p;
+        ptr = takenPtr;
     }
     void Reset() {
         if (deleter) {
@@ -387,7 +389,8 @@ void CallbackBind_142659ad0::Call()
 {
     void* a2 = arg2;
     if (!called) {
-        UniquePtr_142659ad0 tmp(up);
+        UniquePtr_142659ad0 tmp;
+        tmp.Take(up);
         tmp.Reset();
     }
     (obj->*fn)(arg0, up, a2, arg3);

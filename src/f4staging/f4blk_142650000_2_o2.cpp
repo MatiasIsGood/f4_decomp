@@ -157,28 +157,22 @@ Callback_1426527a0::~Callback_1426527a0() {
 
 // @f4 0x1426527f0
 namespace f4m_1426527f0 {
-extern void* DAT_143045de8;
-extern void* DAT_143038348;
 
 struct BaseCallbackStub {
-    void* vftable;
+    virtual ~BaseCallbackStub() {}
+
     uint64_t m_unk08;
     uint64_t m_unk10;
-
-    ~BaseCallbackStub() {
-        vftable = &DAT_143038348;
-    }
 };
 
 struct FUN_1426527f0 : public BaseCallbackStub {
     void* m_context;
     void (*m_cleanup)(void*);
 
-    ~FUN_1426527f0();
+    virtual ~FUN_1426527f0();
 };
 
 FUN_1426527f0::~FUN_1426527f0() {
-    vftable = &DAT_143045de8;
     if (m_cleanup) {
         m_cleanup(m_context);
     }
@@ -211,50 +205,57 @@ Callback_142652840::~Callback_142652840() {
 
 // @f4 0x142652890
 namespace f4m_142652890 {
-struct Object
+
+extern void (*DAT_1465a34c0)(void*);
+
+struct Record;
+void FUN_142652be0(Record* element);
+void FUN_142653940();
+
+struct Record
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    ~Record() { FUN_142652be0(this); }
+
+    char data[0x128];
 };
 
-void FUN_142653940();
-void FUN_142652be0(void*) throw();
-extern void* DAT_1465a34c0;
+// The heap part of the vector: it destroys what it holds and frees its block when it goes away.
+struct HeapVector
+{
+    ~HeapVector()
+    {
+        if (first)
+        {
+            Record* const end = last;
+            for (Record* item = first; item != end; ++item)
+            {
+                if (item)
+                    item->~Record();
+            }
+            DAT_1465a34c0(first);
+            first = 0;
+            last = 0;
+            limit = 0;
+        }
+    }
+
+    Record* first;
+    Record* last;
+    Record* limit;
+};
+
+struct Object
+{
+    __forceinline ~Object() { FUN_142653940(); }
+
+    HeapVector records;
+};
 
 void FUN_142652890(Object* apArg1, void* apArg2)
 {
-    try
-    {
-        FUN_142653940();
-    }
-    catch (...)
-    {
-        FUN_142652be0(apArg1);
-        throw;
-    }
-    void* begin = apArg1->m0;
-    if (begin != 0)
-    {
-        void* end = apArg1->m8;
-        if (begin != end)
-        {
-            void* cur = begin;
-            do
-            {
-                if (cur != 0)
-                {
-                    FUN_142652be0(cur);
-                }
-                cur = (uint8_t*)cur + 0x128;
-            } while (cur != end);
-        }
-        ((void(*)(void*) throw())DAT_1465a34c0)(apArg1->m0);
-        apArg1->m0 = 0;
-        apArg1->m8 = 0;
-        apArg1->m10 = 0;
-    }
+    apArg1->~Object();
 }
+
 }   // namespace f4m_142652890
 
 // @f4 0x142652910

@@ -948,12 +948,14 @@ void FUN_142661df0(OwnerSlot58A* self)
 
 // @f4 0x142661e30
 namespace f4m_142661e30 {
-extern char DAT_14304dc58[],DAT_14304dad0[];
 extern void FUN_1425fc630(void*);
 extern void FUN_142661be0(void*);
 struct RootStorage {  unsigned __int64 field000; unsigned __int64 field008; unsigned __int64 field010; unsigned __int64 field018; unsigned __int64 field020; unsigned __int64 field028; unsigned __int64 field030; unsigned __int64 field038; unsigned __int64 field040; unsigned __int64 field048; unsigned __int64 field050; unsigned __int64 field058; unsigned __int64 field060; unsigned __int64 field068; unsigned __int64 field070; unsigned __int64 field078; unsigned __int64 field080; unsigned __int64 field088; unsigned __int64 field090; unsigned __int64 field098; unsigned __int64 field0a0; unsigned __int64 field0a8; unsigned __int64 field0b0; unsigned __int64 field0b8; unsigned __int64 field0c0; unsigned __int64 field0c8; unsigned __int64 field0d0; unsigned __int64 field0d8; unsigned __int64 field0e0; unsigned __int64 field0e8; unsigned __int64 field0f0; unsigned __int64 field0f8; unsigned __int64 field100; unsigned __int64 field108; unsigned __int64 field110; unsigned __int64 field118; unsigned __int64 field120; unsigned __int64 field128; unsigned __int64 field130; unsigned __int64 field138; unsigned __int64 field140; unsigned __int64 field148; unsigned __int64 field150; unsigned __int64 field158; unsigned __int64 field160; unsigned __int64 field168; unsigned __int64 field170; unsigned __int64 field178; unsigned __int64 field180; unsigned __int64 field188; unsigned __int64 field190; ~RootStorage(){FUN_142661be0(this);} };
-struct AsyncOperationStorage { void* vtable; ~AsyncOperationStorage(){vtable=DAT_14304dad0;} };
-struct ObservableStorage:public AsyncOperationStorage { unsigned __int64 field08,field10,field18,field20; ~ObservableStorage(){vtable=DAT_14304dc58;FUN_1425fc630(this);} };
+struct AsyncOperationStorage { virtual ~AsyncOperationStorage() {} };
+struct ObservableStorage : public AsyncOperationStorage {
+    unsigned __int64 field08, field10, field18, field20;
+    virtual ~ObservableStorage() { FUN_1425fc630(this); }
+};
 class FUN_142661e30:public RootStorage { public: ObservableStorage operation; ~FUN_142661e30(); };
 // src: RTTI Observable<AsyncOperation,BNetError> base cleanup at +0x198, 0x142661e30
 FUN_142661e30::~FUN_142661e30(){}

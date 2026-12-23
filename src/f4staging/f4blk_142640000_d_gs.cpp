@@ -91,6 +91,16 @@ public:
   CallbackBind(Flow *owner, Method target) : flow(owner), method(target) {}
   virtual ~CallbackBind() {}
 };
+struct OwnedRequest {
+  void *job;
+  void (*destroy)(void *);
+  ~OwnedRequest() {
+    if (destroy)
+      destroy(job);
+    job = 0;
+  }
+};
+
 struct OwnedJob {
   void *job;
   void (*destroy)(void *);
@@ -116,8 +126,8 @@ public:
   char requestStorage[0x22668];
   static void *operator new(size_t, void *storage) { return storage; }
 };
-extern OwnedJob FUN_1425e0700(LegalDocumentsRequest_FUN_1426bb720 *);
-extern OwnedJob FUN_142647d80(OwnedJob &&, JobOptions);
+extern OwnedRequest FUN_1425e0700(LegalDocumentsRequest_FUN_1426bb720 *);
+extern OwnedJob FUN_142647d80(OwnedRequest &&, JobOptions);
 extern void FUN_1425ecd40(IJobCollection *, const JobHandle_FUN_1425eede0 &);
 extern unsigned FUN_1425de000();
 struct Result {

@@ -896,45 +896,54 @@ void FUN_14268adc0(Obj_14268adc0* self)
 
 // @f4 0x14268ae20
 namespace f4m_14268ae20 {
-extern void (*DAT_1465a34c0)(void*);
 
-struct SubObj {
-    uint64_t unk00;
-    void FUN_142612120();
-    ~SubObj() { FUN_142612120(); }
+extern void (*DAT_1465a34c0)(void*);
+void FUN_142612120(void* details);
+
+struct Details {
+    ~Details() { FUN_142612120(this); }
+
+    uint8_t data[0x258];
 };
 
-struct BaseObj {
-    uint64_t unk00;
-    void* data;
-    void* unk10;
-    void* unk18;
-    ~BaseObj() {
+struct HeapText {
+    ~HeapText()
+    {
         if (data) {
             DAT_1465a34c0(data);
             data = 0;
-            unk10 = 0;
-            unk18 = 0;
+            end = 0;
+            capacity = 0;
         }
     }
+
+    void* data;
+    void* end;
+    void* capacity;
 };
 
-struct OwnedObj : BaseObj {
+struct OwnedObj {
+    ~OwnedObj()
+    {
+        if (flag290)
+            flag290 = 0;
+    }
+
+    uint64_t unk00;
+    HeapText text;        // 008
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    SubObj sub38;
-    uint8_t unk40[0x250];
-    uint8_t flag290;
-    ~OwnedObj() {
-        if (flag290) flag290 = 0;
-    }
+    Details details;      // 038
+    uint8_t flag290;      // 290
 };
 
 void FUN_14268ae20(OwnedObj* obj)
 {
-    if (obj) obj->~OwnedObj();
+    if (obj)
+        obj->~OwnedObj();
 }
+
 }   // namespace f4m_14268ae20
 
 // @f4 0x14268aeb0

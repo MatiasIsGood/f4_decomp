@@ -381,6 +381,15 @@ struct UserProvider {
     SharedUser m_user;
 };
 
+struct OwnedRequest {
+    void* job;
+    void (*destroy)(void*);
+    ~OwnedRequest() {
+        if (destroy) destroy(job);
+        job = 0;
+    }
+};
+
 struct OwnedJob {
     void* job;
     void (*destroy)(void*);
@@ -402,8 +411,8 @@ struct JobHandle_FUN_1425eede0 {
 };
 
 void* FUN_142615a80(void* apUser, GlobalInfo* apGlobalInfo, unsigned __int64* apUploadId, const RetryCallback& arCallback);
-extern OwnedJob FUN_1425e0700(void* apRequest);
-extern OwnedJob FUN_142647d80(OwnedJob&& arJob, JobOptions aOptions);
+extern OwnedRequest FUN_1425e0700(void* apRequest);
+extern OwnedJob FUN_142647d80(OwnedRequest&& arJob, JobOptions aOptions);
 
 struct JobBase {
     virtual ~JobBase();

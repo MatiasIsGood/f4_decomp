@@ -666,37 +666,35 @@ bnet::HttpRequest<bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::
 
 // @f4 0x142633a70
 namespace f4m_142633a70 {
-struct ListPlatformsRequest
+
+struct RequestBase
 {
-    void* vtable;
+    RequestBase(int kind, void* params, const char* path, int flags, void* context, bool retry);
+    virtual ~RequestBase();
 };
 
-extern char DAT_1430556d8;
-
-void FUN_142633960(ListPlatformsRequest* self, int kind, void* params, const char* path, int flags,
-                   void* context, bool retry);
+struct ListPlatformsRequest;
 void FUN_14267e800(ListPlatformsRequest* self);
 void FUN_14267e8f0(ListPlatformsRequest* self);
+
+struct ListPlatformsRequest : RequestBase
+{
+    __forceinline ListPlatformsRequest(void* params, void* context)
+        : RequestBase(6, params, "/ugc-static/list/platforms", 0, context, false)
+    {
+        FUN_14267e800(this);
+        FUN_14267e8f0(this);
+    }
+    virtual ~ListPlatformsRequest();
+};
 
 // src: RTTI
 ListPlatformsRequest* ListPlatformsRequest_ctor(ListPlatformsRequest* self, void* params, void* context)
 {
-    try {
-        FUN_142633960(self, 6, params, "/ugc-static/list/platforms", 0, context, false);
-    } catch (...) {
-        FUN_14267e8f0(self);
-        throw;
-    }
-    self->vtable = &DAT_1430556d8;
-    try {
-        FUN_14267e800(self);
-        FUN_14267e8f0(self);
-    } catch (...) {
-        FUN_14267e800(self);
-        throw;
-    }
+    self->ListPlatformsRequest::ListPlatformsRequest(params, context);
     return self;
 }
+
 }   // namespace f4m_142633a70
 
 // @f4 0x142633ae0

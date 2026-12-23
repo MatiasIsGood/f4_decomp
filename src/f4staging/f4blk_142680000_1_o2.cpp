@@ -589,39 +589,45 @@ void FUN_142681e60(Object* apArg1)
 
 // @f4 0x142681e90
 namespace f4m_142681e90 {
-struct ManagedObject_142681e90
-{
-    void* data;
-    void* unk08;
-    void* unk10;
-    uint8_t unk18[0x17a0];
-    uint64_t subObject;
-    volatile unsigned char catchFlag;
-};
 
 extern void (*DAT_1465a34c0)(void*);
 
-void FUN_142681d20(uint64_t* subObject, uint64_t first, uint64_t second, uint64_t third);
+// The heap part of the vector: it destroys what it holds and frees its block when it goes away.
+struct HeapVector
+{
+    ~HeapVector()
+    {
+        if (first)
+        {
+            DAT_1465a34c0(first);
+            first = 0;
+            last = 0;
+            limit = 0;
+        }
+    }
+
+    void* first;
+    void* last;
+    void* limit;
+};
+
+struct SubObject
+{
+    ~SubObject();
+};
+
+struct ManagedObject_142681e90
+{
+    HeapVector block;
+    uint8_t unk18[0x17a0];
+    SubObject subObject;    // +0x17b8
+};
 
 void FUN_142681e90(ManagedObject_142681e90* object, uint64_t first, uint64_t second, uint64_t third)
 {
-    try
-    {
-        FUN_142681d20(&object->subObject, first, second, third);
-    }
-    catch (...)
-    {
-        (void)object->catchFlag;
-        throw;
-    }
-    if (object->data != nullptr)
-    {
-        DAT_1465a34c0(object->data);
-        object->data = nullptr;
-        object->unk08 = nullptr;
-        object->unk10 = nullptr;
-    }
+    object->~ManagedObject_142681e90();
 }
+
 }   // namespace f4m_142681e90
 
 // @f4 0x142681ee0

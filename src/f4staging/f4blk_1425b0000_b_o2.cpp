@@ -197,12 +197,12 @@ BSTArray<BSPlatform::BSEntitlement, BSTArrayHeapAllocator>::BSTArray()
 // @f4 0x1425bb4c0
 namespace f4m_1425bb4c0 {
 extern "C" {
-extern const unsigned char DAT_143045de8[];
 extern const char DAT_1430387b0[];
 extern const char DAT_143038800[];
 extern const char DAT_143038858[];
-extern bool FUN_14259b540(const char* condition, const char* message, const char* file, const char* line);
 }
+
+bool FUN_14259b540(const char* condition, const char* message, const char* file, const char* line);
 
 struct HttpResponseString {
     size_t m_length;
@@ -218,42 +218,49 @@ struct HttpResponseInfo {
     HttpResponseString m_additionalInformation;
 };
 
-struct Callback {
-    const void* vftable;
+struct BaseCallback {
+    BaseCallback() {}
+    virtual ~BaseCallback();
+};
+
+struct ResultPtr {
+    ResultPtr() : ptr(nullptr), deleter(nullptr) {}
+    ~ResultPtr();
+
+    void* ptr;
+    void* deleter;
+};
+
+struct Callback : BaseCallback {
+    __forceinline Callback(const Callback& other);
+    virtual ~Callback();
+
     unsigned __int64 m_operationId;
     bool m_dataSet;
-    char pad0[7];
-    void* m_data_ptr;
-    void* m_data_deleter;
+    ResultPtr m_data;
     __int64 m_error;
     HttpResponseInfo m_status;
 };
 
+Callback::Callback(const Callback& other) : m_operationId(other.m_operationId), m_dataSet(other.m_dataSet), m_error(0)
+{
+    m_status.m_status = -1;
+    m_status.m_code = -1;
+    m_status.m_serverMessage.m_length = 0;
+    m_status.m_serverMessage.m_buffer[0] = 0;
+    m_status.m_additionalInformation.m_length = 0;
+    m_status.m_additionalInformation.m_buffer[0] = 0;
+    bool dataNotSet = (m_dataSet == 0);
+    if (!dataNotSet) {
+        if (FUN_14259b540(DAT_143038858, DAT_143038800, DAT_1430387b0, (const char*)0x48))
+            __debugbreak();
+    }
+}
+
 // bnet::Callback<bnet::UniquePtr<bnet::_impl::FixedVector<bnet::LegalDocument,5,1,bnet::_impl::StdAllocator<bnet::LegalDocument> > >,bnet::HttpResponseInfo>::Callback  // src: PC_PDB_2019 0x1425bb4c0
 Callback* __fastcall FUN_1425bb4c0(Callback* aThis, const Callback& other)
 {
-    aThis->vftable = DAT_143045de8;
-    aThis->m_operationId = other.m_operationId;
-    aThis->m_dataSet = other.m_dataSet;
-    aThis->m_data_ptr = nullptr;
-    aThis->m_data_deleter = nullptr;
-    aThis->m_error = 0;
-    aThis->m_status.m_status = -1;
-    aThis->m_status.m_code = -1;
-    aThis->m_status.m_serverMessage.m_length = 0;
-    aThis->m_status.m_serverMessage.m_buffer[0] = 0;
-    aThis->m_status.m_additionalInformation.m_length = 0;
-    aThis->m_status.m_additionalInformation.m_buffer[0] = 0;
-    bool dataNotSet = (aThis->m_dataSet == 0);
-    if (!dataNotSet) {
-        try {
-            if (FUN_14259b540(DAT_143038858, DAT_143038800, DAT_1430387b0, (const char*)0x48))
-                __debugbreak();
-        } catch (...) {
-            FUN_14259b540((const char*)aThis, nullptr, nullptr, 0);
-            throw;
-        }
-    }
+    aThis->Callback::Callback(other);
     return aThis;
 }
 }   // namespace f4m_1425bb4c0
@@ -412,6 +419,7 @@ class UniquePtr
 {
 public:
     UniquePtr() : m_ptr(nullptr), m_deleter(nullptr) {}
+    ~UniquePtr();
     UniquePtr(UniquePtr&& other) : m_ptr(other.m_ptr), m_deleter(other.m_deleter)
     {
         other.m_ptr = nullptr;
@@ -572,6 +580,7 @@ class UniquePtr
 {
 public:
     UniquePtr() : m_ptr(nullptr), m_deleter(nullptr) {}
+    ~UniquePtr();
 
 private:
     T* m_ptr;

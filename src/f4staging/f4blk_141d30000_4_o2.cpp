@@ -77,39 +77,36 @@ void FUN_141b10d00(BSTArrayBase* apBase);
 typedef BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::RenderTargetProperties> TTargetHandles;
 
 // The engine's dynamic array: the allocator's block first, then the element count of BSTArrayBase.
+template <class Allocator>
+struct ArrayHeapPart
+{
+    __forceinline ArrayHeapPart() { FUN_141b10fd0(&allocator); }
+    ~ArrayHeapPart();
+
+    Allocator allocator;
+};
+
+struct ArrayBasePart
+{
+    __forceinline ArrayBasePart() { FUN_141b10d00(&base); }
+
+    BSTArrayBase base;
+};
+
 template <class T, class Allocator>
 class BSTArray
 {
 public:
     BSTArray();
 
-    Allocator allocator;    // 0x00
-    BSTArrayBase base;      // 0x10
+    ArrayHeapPart<Allocator> heap;  // +0x0
+    ArrayBasePart base;             // +0x10
 };
 
 // Builds both halves; a half that fails is left empty and the failure is passed on.
 template <>
 BSTArray<TTargetHandles*, BSTArrayHeapAllocator>::BSTArray()
 {
-    try
-    {
-        FUN_141b10fd0(&allocator);
-    }
-    catch (...)
-    {
-        allocator.data = 0;
-        throw;
-    }
-
-    try
-    {
-        FUN_141b10d00(&base);
-    }
-    catch (...)
-    {
-        base.size = 0;
-        throw;
-    }
 }
 }   // namespace f4m_141d34040
 
@@ -277,7 +274,7 @@ inline __int64 ehdtor_14001fcf0(__int64 a0)
     *(__int64*)((char*)((__int64)(a0))) = (__int64)(v1001);
     return (__int64)(v1001);
 }
-struct LFrame { __int64 q[3]; ~LFrame() { ehdtor_14001fcf0((__int64)this); } };
+struct LFrame { __int64 q[3]; LFrame(__int64 table, __int64 allocator) { q[0] = table; q[1] = allocator; } ~LFrame() { ehdtor_14001fcf0((__int64)this); } };
 
 __int64 FUN_141d344e0(__int64 a0, __int64 a1)
 {
@@ -298,9 +295,7 @@ __int64 FUN_141d344e0(__int64 a0, __int64 a1)
     v1004 = (__int64)((__int64)(a0));
     v1005 = (__int64)((__int64)g_142c4a948);
     {
-        LFrame lframe;
-        *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1005);
-        *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)((__int64)(a0));
+        LFrame lframe(v1005, (__int64)(a0));
         v1006 = (__int64)((__int64)(a0) + (__int64)16);
         v1007 = (unsigned int)((int)8);
         v1008 = (unsigned int)(*(int*)((char*)(v1004) + 8));
@@ -334,7 +329,7 @@ inline __int64 ehdtor_14001fcf0(__int64 a0)
     *(__int64*)((char*)((__int64)(a0))) = (__int64)(v1001);
     return (__int64)(v1001);
 }
-struct LFrame { __int64 q[3]; ~LFrame() { ehdtor_14001fcf0((__int64)this); } };
+struct LFrame { __int64 q[3]; LFrame(__int64 table, __int64 allocator) { q[0] = table; q[1] = allocator; } ~LFrame() { ehdtor_14001fcf0((__int64)this); } };
 
 __int64 FUN_141d34550(__int64 a0, __int64 a1)
 {
@@ -355,9 +350,7 @@ __int64 FUN_141d34550(__int64 a0, __int64 a1)
     v1004 = (__int64)((__int64)(a0));
     v1005 = (__int64)((__int64)g_142c4a948);
     {
-        LFrame lframe;
-        *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1005);
-        *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)((__int64)(a0));
+        LFrame lframe(v1005, (__int64)(a0));
         v1006 = (__int64)((__int64)(a0) + (__int64)16);
         v1007 = (unsigned int)((int)8);
         v1008 = (unsigned int)(*(int*)((char*)(v1004) + 8));
@@ -391,7 +384,7 @@ inline __int64 ehdtor_14001fcf0(__int64 a0)
     *(__int64*)((char*)((__int64)(a0))) = (__int64)(v1001);
     return (__int64)(v1001);
 }
-struct LFrame { __int64 q[3]; ~LFrame() { ehdtor_14001fcf0((__int64)this); } };
+struct LFrame { __int64 q[3]; LFrame(__int64 table, __int64 allocator) { q[0] = table; q[1] = allocator; } ~LFrame() { ehdtor_14001fcf0((__int64)this); } };
 
 __int64 FUN_141d345c0(__int64 a0, __int64 a1)
 {
@@ -412,9 +405,7 @@ __int64 FUN_141d345c0(__int64 a0, __int64 a1)
     v1004 = (__int64)((__int64)(a0));
     v1005 = (__int64)((__int64)g_142c4a948);
     {
-        LFrame lframe;
-        *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1005);
-        *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)((__int64)(a0));
+        LFrame lframe(v1005, (__int64)(a0));
         v1006 = (__int64)((__int64)(a0) + (__int64)16);
         v1007 = (unsigned int)((int)8);
         v1008 = (unsigned int)(*(int*)((char*)(v1004) + 8));

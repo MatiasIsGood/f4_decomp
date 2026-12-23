@@ -901,15 +901,16 @@ struct Base_FUN_1426a9130
 
 struct MemberBase_1426a1c90
 {
-    MemberBase_1426a1c90() : a(0), b(0), c(0), d(0) {}
+    MemberBase_1426a1c90() : a(0), b(0), c(0) {}
     ~MemberBase_1426a1c90();
-    unsigned long long a, b, c, d;
+    unsigned long long a, b, c;
 };
 
 struct Member_1426a1c90 : MemberBase_1426a1c90
 {
-    Member_1426a1c90(const Member_1426a1c90& o) { FUN_1426aae80(o); }
+    Member_1426a1c90(const Member_1426a1c90& o) : d(0) { FUN_1426aae80(o); }
     void FUN_1426aae80(const Member_1426a1c90& o);
+    unsigned long long d;
 };
 
 struct Elem_1426a1c90 : Base_FUN_1426a9130

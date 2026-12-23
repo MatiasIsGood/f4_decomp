@@ -1189,14 +1189,14 @@ public:
     typedef void (*Deleter)(T*);
 
     UniquePtr() throw() : ptr(0), deleter(0) {}
-    UniquePtr(UniquePtr&& other) throw()
+    __forceinline void Take(UniquePtr& other)
     {
-        Deleter d = other.deleter;
+        auto takenDeleter = other.deleter;
         other.deleter = 0;
-        deleter = d;
-        T* p = other.ptr;
+        deleter = takenDeleter;
+        auto takenPtr = other.ptr;
         other.ptr = 0;
-        ptr = p;
+        ptr = takenPtr;
     }
     void reset()
     {
@@ -1239,7 +1239,8 @@ template <class R, class A>
 template <class T>
 void Callback<R, A>::DefaultData()
 {
-    T old(static_cast<T&&>(m_data));
+    T old;
+    old.Take(m_data);
     old.reset();
 }
 

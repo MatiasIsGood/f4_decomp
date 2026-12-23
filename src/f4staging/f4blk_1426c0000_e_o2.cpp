@@ -773,124 +773,106 @@ Record_1426cec80::Record_1426cec80(Record_1426cec80& other)
 
 // @f4 0x1426cee20
 namespace f4m_1426cee20 {
-// src: reasoned names for the string's storage and its heap state
-struct DynFixedStringStorage
+
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer
 {
-    struct HeapState
-    {
-        char* heapData;
-        char* writePosition;
-        char* bufferEnd;
-        size_t length;
-    };
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
 
-    HeapState heap;
-    char inlineData[1];
+    void Clear() { last = first; }
 
-    DynFixedStringStorage()
-    {
-        memset(&heap, 0, sizeof(heap));
-        inlineData[0] = '\0';
-    }
-
-    ~DynFixedStringStorage();
-
-
+    char* first;
+    char* last;
+    char* end;
 };
 
-// src: symbol for Append
-struct DynFixedString_142673c00 : DynFixedStringStorage
+struct DynFixedString_142673c00
 {
-    DynFixedString_142673c00(const DynFixedString_142673c00& source)
+    __forceinline DynFixedString_142673c00(const DynFixedString_142673c00& other) : m_length(0)
     {
-        heap.writePosition = heap.heapData;
-        const size_t count = source.heap.length;
-        const char* data;
-        if (reinterpret_cast<uintptr_t>(source.heap.bufferEnd) - reinterpret_cast<uintptr_t>(source.heap.heapData) != 0)
-            data = source.heap.heapData;
-        else
-            data = source.inlineData;
-        Append(data, count);
+        m_buffer[0] = 0;
+        m_data.Clear();
+        Append(other.c_str(), other.length());
     }
+    size_t capacity() const { return m_data.end - m_data.first; }
+    const char* c_str() const { return capacity() ? &m_data.first[0] : m_buffer; }
+    uint64_t length() const { return m_length; }
+    void Append(const char* text, uint64_t length);
 
-    void Append(const char* text, size_t count);
+    TextBuffer m_data;      // +0x0
+    uint64_t m_length;      // +0x18
+    char m_buffer[1];       // +0x20
 };
 
 // src: reasoned name for a copy constructor with two scalar fields and a string
 struct StringRecord_1426cee20
 {
+    StringRecord_1426cee20(const StringRecord_1426cee20& source);
+
     uint32_t firstValue;
     uint32_t secondValue;
     DynFixedString_142673c00 text;
-
-    StringRecord_1426cee20(const StringRecord_1426cee20& source);
 };
 
 StringRecord_1426cee20::StringRecord_1426cee20(const StringRecord_1426cee20& source)
     : firstValue(source.firstValue), secondValue(source.secondValue), text(source.text)
 {
 }
+
 }   // namespace f4m_1426cee20
 
 // @f4 0x1426cee90
 namespace f4m_1426cee90 {
-// src: reasoned names for the string's storage and its heap state
-struct DynFixedStringStorage
+
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer
 {
-    struct HeapState
-    {
-        char* heapData;
-        char* writePosition;
-        char* bufferEnd;
-        size_t length;
-    };
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
 
-    HeapState heap;
-    char inlineData[1];
+    void Clear() { last = first; }
 
-    DynFixedStringStorage()
-    {
-        memset(&heap, 0, sizeof(heap));
-        inlineData[0] = '\0';
-    }
-
-    ~DynFixedStringStorage();
-
-
+    char* first;
+    char* last;
+    char* end;
 };
 
-// src: symbol for Append
-struct DynFixedString_142673c00 : DynFixedStringStorage
+struct DynFixedString_142673c00
 {
-    DynFixedString_142673c00(const DynFixedString_142673c00& source)
+    __forceinline DynFixedString_142673c00(const DynFixedString_142673c00& other) : m_length(0)
     {
-        heap.writePosition = heap.heapData;
-        const size_t count = source.heap.length;
-        const char* data;
-        if (reinterpret_cast<uintptr_t>(source.heap.bufferEnd) - reinterpret_cast<uintptr_t>(source.heap.heapData) != 0)
-            data = source.heap.heapData;
-        else
-            data = source.inlineData;
-        Append(data, count);
+        m_buffer[0] = 0;
+        m_data.Clear();
+        Append(other.c_str(), other.length());
     }
+    size_t capacity() const { return m_data.end - m_data.first; }
+    const char* c_str() const { return capacity() ? &m_data.first[0] : m_buffer; }
+    uint64_t length() const { return m_length; }
+    void Append(const char* text, uint64_t length);
 
-    void Append(const char* text, size_t count);
+    TextBuffer m_data;      // +0x0
+    uint64_t m_length;      // +0x18
+    char m_buffer[1];       // +0x20
 };
 
 // src: reasoned name for a copy constructor with two scalar fields and a string
 struct StringRecord_1426cee90
 {
+    StringRecord_1426cee90(const StringRecord_1426cee90& source);
+
     uint32_t firstValue;
     uint32_t secondValue;
     DynFixedString_142673c00 text;
-
-    StringRecord_1426cee90(const StringRecord_1426cee90& source);
 };
 
 StringRecord_1426cee90::StringRecord_1426cee90(const StringRecord_1426cee90& source)
     : firstValue(source.firstValue), secondValue(source.secondValue), text(source.text)
 {
 }
+
 }   // namespace f4m_1426cee90
 
 // @f4 0x1426cef00

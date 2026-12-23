@@ -280,13 +280,23 @@ struct Item {
     Sub* sub;
 };
 
+extern unsigned char DAT_142c49db8[];
+
 struct Frame {
     uintptr_t vt;
     void* alloc;
+
+    __forceinline Frame(void* aAllocator) : vt((uintptr_t)DAT_142c49db8), alloc(aAllocator) {}
+    __forceinline ~Frame() { alloc = 0; }
 };
 
-extern unsigned char DAT_142c49db8[];
 int FUN_141b10d80(void*, void*, int, int);
+
+static __forceinline uint32_t AddUninitialized(void* arr)
+{
+    Frame frame(arr);
+    return (uint32_t)FUN_141b10d80((uint8_t*)arr + 0x18, &frame, *(int*)((uint8_t*)arr + 0x10), 8);
+}
 
 void* FUN_141d2e460(void* aArray, Source* aSource)
 {
@@ -297,15 +307,7 @@ void* FUN_141d2e460(void* aArray, Source* aSource)
     if (sub == 0 || sub->GetKind() != 8)
         return 0;
     void* arr = *(void**)aArray;
-    Frame frame;
-    frame.vt = (uintptr_t)DAT_142c49db8;
-    frame.alloc = arr;
-    uint32_t index;
-    try {
-        index = (uint32_t)FUN_141b10d80((uint8_t*)arr + 0x18, &frame, *(int*)((uint8_t*)arr + 0x10), 8);
-    } catch (...) {
-        throw;
-    }
+    uint32_t index = AddUninitialized(arr);
     if (index == 0xFFFFFFFF)
         return 0;
     Item** slot = (Item**)((uint8_t*)*(void**)((uint8_t*)arr + 8) + (uint64_t)index * 8);

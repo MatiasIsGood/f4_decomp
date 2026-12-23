@@ -7,57 +7,54 @@
 
 // @f4 0x14268b010
 namespace f4m_14268b010 {
-extern "C" void (*DAT_1465a34c0)(void* handle);
 
-void FUN_142612120(void* details);
+extern void (*DAT_1465a34c0)(void* handle);
 
-struct Record_14268b010
-{
-    uint64_t unk00;
-    uint64_t handle;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint8_t unk20[0x18];
-    uint8_t details[0x258];
-    uint8_t flag;
-    uint8_t unk291[7];
+struct Details {
+    ~Details();
+
+    char data[0x250];
 };
 
-// DestroyFulfillmentDetailsRange  // src: reasoned
-void FUN_14268b010(Record_14268b010* first, Record_14268b010* last)
-{
-    if (first == last)
-        return;
-
-    do
+struct HandleBuffer {
+    ~HandleBuffer()
     {
-        if (first != nullptr)
-        {
-            if (first->flag != 0)
-                first->flag = 0;
-
-            try
-            {
-                FUN_142612120(first->details);
-            }
-            catch (...)
-            {
-                if (first != nullptr && first->handle != 0)
-                    DAT_1465a34c0((void*)first->handle);
-                throw;
-            }
-
-            if (first->handle != 0)
-            {
-                DAT_1465a34c0((void*)first->handle);
-                first->handle = 0;
-                first->unk10 = 0;
-                first->unk18 = 0;
-            }
+        if (handle) {
+            DAT_1465a34c0(handle);
+            handle = 0;
+            end = 0;
+            capacity = 0;
         }
-        ++first;
-    } while (first != last);
+    }
+
+    void* handle;
+    void* end;
+    void* capacity;
+};
+
+struct Element {
+    ~Element()
+    {
+        if (active)
+            active = false;
+    }
+
+    uint64_t unk00;
+    HandleBuffer buffer;    // +0x8
+    char unk20[0x18];
+    Details details;        // +0x38
+    char unk288[8];
+    bool active;            // +0x290
+};
+
+void FUN_14268b010(Element* first, Element* last)
+{
+    for (; first != last; ++first) {
+        if (first)
+            first->~Element();
+    }
 }
+
 }   // namespace f4m_14268b010
 
 // @f4 0x14268b0a0
@@ -239,104 +236,106 @@ extern "C" void FUN_14268b1e0(FUN_1426649e0_Struct* self, FUN_1426649e0_Struct* 
 
 // @f4 0x14268b240
 namespace f4m_14268b240 {
-// FUN_14268b240: forwards a request to the object's subobject, then releases
-// the object's held data pointers. // src: reasoned name (cleanup path).
-extern "C" void FUN_142612120(void* subObject, uint64_t arg2, uint64_t arg3, uint64_t arg4);
-extern "C" void (*DAT_1465a34c0)(void*);
 
-struct Object_14268b240
-{
-    volatile uint64_t unk00;
-    void* data;
-    void* unk10;
-    void* unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint8_t unk40[0x250];
-    uint8_t flag290;
+extern void (*DAT_1465a34c0)(void* handle);
+
+struct Details {
+    ~Details();
+
+    char data[0x250];
 };
 
-void FUN_14268b240(void* unused, Object_14268b240* object, uint64_t arg3, uint64_t arg4)
+struct HandleBuffer {
+    ~HandleBuffer()
+    {
+        if (handle) {
+            DAT_1465a34c0(handle);
+            handle = 0;
+            end = 0;
+            capacity = 0;
+        }
+    }
+
+    void* handle;
+    void* end;
+    void* capacity;
+};
+
+struct Element {
+    ~Element()
+    {
+        if (active)
+            active = false;
+    }
+
+    uint64_t unk00;
+    HandleBuffer buffer;    // +0x8
+    char unk20[0x18];
+    Details details;        // +0x38
+    char unk288[8];
+    bool active;            // +0x290
+};
+
+// FUN_14268b240: forwards a request to the object's subobject, then releases
+// the object's held data pointers. // src: reasoned name (cleanup path).
+void FUN_14268b240(void* unused, Element* object, uint64_t arg3, uint64_t arg4)
 {
-    if (object == nullptr)
-        return;
-
-    Object_14268b240* current = object;
-
-    if (object->flag290)
-        object->flag290 = 0;
-
-    try
-    {
-        FUN_142612120((uint8_t*)object + 0x38, (uint64_t)object, arg3, arg4);
-    }
-    catch (...)
-    {
-        (void)object->unk00;
-        throw;
-    }
-
-    if (current->data)
-    {
-        DAT_1465a34c0(current->data);
-        current->data = nullptr;
-        current->unk10 = nullptr;
-        current->unk18 = nullptr;
-    }
+    if (object)
+        object->~Element();
 }
+
 }   // namespace f4m_14268b240
 
 // @f4 0x14268b2a0
 namespace f4m_14268b2a0 {
-// FUN_14268b2a0: forwards a request to the object's subobject, then releases
-// the object's held data pointers. // src: reasoned name (cleanup path).
-extern "C" void FUN_142612120(void* subObject, uint64_t arg2, uint64_t arg3, uint64_t arg4);
-extern "C" void (*DAT_1465a34c0)(void*);
 
-struct Object_14268b2a0
-{
-    volatile uint64_t unk00;
-    void* data;
-    void* unk10;
-    void* unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint8_t unk40[0x250];
-    uint8_t flag290;
+extern void (*DAT_1465a34c0)(void* handle);
+
+struct Details {
+    ~Details();
+
+    char data[0x250];
 };
 
-void FUN_14268b2a0(void* unused, Object_14268b2a0* object, uint64_t arg3, uint64_t arg4)
+struct HandleBuffer {
+    ~HandleBuffer()
+    {
+        if (handle) {
+            DAT_1465a34c0(handle);
+            handle = 0;
+            end = 0;
+            capacity = 0;
+        }
+    }
+
+    void* handle;
+    void* end;
+    void* capacity;
+};
+
+struct Element {
+    ~Element()
+    {
+        if (active)
+            active = false;
+    }
+
+    uint64_t unk00;
+    HandleBuffer buffer;    // +0x8
+    char unk20[0x18];
+    Details details;        // +0x38
+    char unk288[8];
+    bool active;            // +0x290
+};
+
+// FUN_14268b2a0: forwards a request to the object's subobject, then releases
+// the object's held data pointers. // src: reasoned name (cleanup path).
+void FUN_14268b2a0(void* unused, Element* object, uint64_t arg3, uint64_t arg4)
 {
-    if (object == nullptr)
-        return;
-
-    Object_14268b2a0* current = object;
-
-    if (object->flag290)
-        object->flag290 = 0;
-
-    try
-    {
-        FUN_142612120((uint8_t*)object + 0x38, (uint64_t)object, arg3, arg4);
-    }
-    catch (...)
-    {
-        (void)object->unk00;
-        throw;
-    }
-
-    if (current->data)
-    {
-        DAT_1465a34c0(current->data);
-        current->data = nullptr;
-        current->unk10 = nullptr;
-        current->unk18 = nullptr;
-    }
+    if (object)
+        object->~Element();
 }
+
 }   // namespace f4m_14268b2a0
 
 // @f4 0x14268b3b0
@@ -528,81 +527,112 @@ extern "C" TargetStruct* FUN_14268bd40(TargetStruct* self)
 namespace f4m_14268bd60 {
 // FUN_14268bd60: destructor of a bnet HTTP response/context container.
 // src: reasoned from disassembly + PDB RTTI neighborhood (Context_14268bbf0 ctor).
-extern "C" {
-    extern void* const DAT_1465a34c0;
-    void FUN_14268c8c0(void*, void*, void*) throw(...);
-}
-struct _Elem_14268cd80 { char pad[0x198]; };
-void DestroyRange_14268cd80(void*, _Elem_14268cd80*, _Elem_14268cd80*) throw(...);
-struct Target {
-    _Elem_14268cd80* m_begin;
-    _Elem_14268cd80* m_end;
-    _Elem_14268cd80* m_cap;
-    size_t m_count;
-    ~Target();
+
+extern void (*DAT_1465a34c0)(void*);
+
+struct HeapVector;
+struct _Elem_14268cd80;
+void FUN_14268c8c0(HeapVector* self, _Elem_14268cd80* first, _Elem_14268cd80* last);
+void DestroyRange_14268cd80(HeapVector* self, _Elem_14268cd80* first, _Elem_14268cd80* last);
+
+// The heap part of the vector: it destroys what it holds and frees its block when it goes away.
+struct HeapVector
+{
+    ~HeapVector()
+    {
+        if (first)
+        {
+            DestroyRange_14268cd80(this, first, last);
+            DAT_1465a34c0(first);
+            first = 0;
+            last = 0;
+            limit = 0;
+        }
+    }
+
+    _Elem_14268cd80* first;
+    _Elem_14268cd80* last;
+    _Elem_14268cd80* limit;
 };
+
+struct Target
+{
+    ~Target();
+
+    HeapVector heap;
+    uint64_t count;
+};
+
 Target::~Target()
 {
-    try {
-        if (m_begin == m_end)
-            FUN_14268c8c0(this, m_begin, m_end);
-        else {
-            DestroyRange_14268cd80(this, m_begin, m_end);
-            m_end = m_begin;
-        }
-        m_count = 0;
-        if (m_begin) {
-            DestroyRange_14268cd80(this, m_begin, m_end);
-            ((void (*)(void*))DAT_1465a34c0)(m_begin);
-            m_begin = 0; m_end = 0; m_cap = 0;
-        }
-
-    } catch (...) {
-        if (m_begin) DestroyRange_14268cd80(this, m_begin, m_end);
+    _Elem_14268cd80* first = heap.first;
+    _Elem_14268cd80* last = heap.last;
+    if (first == last)
+        FUN_14268c8c0(&heap, first, last);
+    else
+    {
+        DestroyRange_14268cd80(&heap, first, last);
+        heap.last = heap.first;
     }
+    count = 0;
 }
 }   // namespace f4m_14268bd60
 
 // @f4 0x14268bde0
 namespace f4m_14268bde0 {
-// Element type is 0x298 bytes; only the pointers matter here.
-struct Element;
 
-struct ObjList {
-    Element* begin;             // 0x00
-    Element* end;               // 0x08
-    Element* capacityEnd;       // 0x10
-    unsigned long long count;   // 0x18
+extern void (*DAT_1465a34c0)(void*);
+
+struct HeapVector;
+struct Element;
+void FUN_14268c940(HeapVector* self);
+void FUN_14268ce10(HeapVector* self, Element* first, Element* last);
+
+// The heap part of the vector: it destroys what it holds and frees its block when it goes away.
+struct HeapVector
+{
+    ~HeapVector()
+    {
+        if (first)
+        {
+            FUN_14268ce10(this, first, last);
+            DAT_1465a34c0(first);
+            first = 0;
+            last = 0;
+            limit = 0;
+        }
+    }
+
+    Element* first;
+    Element* last;
+    Element* limit;
 };
 
-extern void FUN_14268c940(ObjList* self);
-extern void FUN_14268ce10(ObjList* self, Element* first, Element* last);
-extern void (*DAT_1465a34c0)(void* p);
+struct ObjList
+{
+    __forceinline ~ObjList()
+    {
+        Element* first = heap.first;
+        Element* last = heap.last;
+        if (first == last)
+            FUN_14268c940(&heap);
+        else
+        {
+            FUN_14268ce10(&heap, first, last);
+            heap.last = heap.first;
+        }
+        count = 0;
+    }
+
+    HeapVector heap;
+    uint64_t count;
+};
 
 void FUN_14268bde0(ObjList* self)
 {
-    try {
-        if (self->begin == self->end) {
-            FUN_14268c940(self);
-        }
-        else {
-            FUN_14268ce10(self, self->begin, self->end);
-            self->end = self->begin;
-        }
-        self->count = 0;
-        if (self->begin) {
-            FUN_14268ce10(self, self->begin, self->end);
-            DAT_1465a34c0(self->begin);
-            self->begin = 0;
-            self->end = 0;
-            self->capacityEnd = 0;
-        }
-    }
-    catch (...) {
-        if (self)
-            self->count = 0;
-    }
+    self->~ObjList();
 }
+
 }   // namespace f4m_14268bde0
 
 // @f4 0x14268be60

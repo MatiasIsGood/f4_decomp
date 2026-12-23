@@ -576,6 +576,11 @@ struct VObj {
 struct CG {
     VObj* pObj;
     void (*pFn)(VObj*);
+    ~CG()
+    {
+        if (pFn != 0)
+            pFn(pObj);
+    }
 };
 
 struct Owner {
@@ -590,7 +595,18 @@ extern int DAT_1438b09d8;
 extern void* DAT_1465a22c8;
 
 void FUN_1425ee650(int32_t level, const char* text);
-CG* FUN_142685d60(CG* out, void* extra);
+CG FUN_142685d60(void* extra);
+
+// The callback goes to the owner, or is told off directly when there is none.
+static __forceinline void Dispatch(__int64 a0, const CG& cb)
+{
+    Owner* owner = *(Owner**)((uint8_t*)a0 + 0x148);
+    if (owner != 0) {
+        owner->o3(const_cast<CG*>(&cb));
+    } else {
+        cb.pObj->v1();
+    }
+}
 
 void FUN_142689850(__int64 a0)
 {
@@ -605,20 +621,7 @@ void FUN_142689850(__int64 a0)
     if (*(uint8_t*)((uint8_t*)a0 + 0x2d8) != 0) {
         *(uint64_t*)((uint8_t*)cbptr + 0x28) = 0x3000000000008ULL;
     }
-    CG cb;
-    CG* r = FUN_142685d60(&cb, (void*)((uint8_t*)a0 + 0x150));
-    try {
-        Owner* owner = *(Owner**)((uint8_t*)a0 + 0x148);
-        if (owner != 0) {
-            owner->o3(r);
-        } else {
-            r->pObj->v1();
-        }
-    } catch (...) {
-    }
-    if (cb.pFn != 0) {
-        cb.pFn(cb.pObj);
-    }
+    Dispatch(a0, FUN_142685d60((void*)((uint8_t*)a0 + 0x150)));
 }
 }   // namespace f4m_142689850
 

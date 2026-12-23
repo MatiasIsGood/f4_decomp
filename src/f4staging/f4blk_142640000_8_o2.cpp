@@ -35,41 +35,44 @@ FixedWString_142648020::FixedWString_142648020(const FixedWString_142648020& tha
 
 // @f4 0x1426480b0
 namespace f4m_1426480b0 {
-// src: PDB 1.10.155 0x1426480b0
-// Constructor: zero the fixed header, point the write cursor at the start,
-// then append the initial text.
 
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer
+{
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
 
-extern void FUN_1426487b0(void* self, const wchar_t* text);
+    void Clear() { last = first; }
 
-template <typename T>
-class StdAllocator {
-public:
-    ~StdAllocator() { m_empty = 0; }
-
-private:
-    int m_empty;
+    wchar_t* first;
+    wchar_t* last;
+    wchar_t* end;
 };
 
-class FUN_1426480b0 {
+class FUN_1426480b0;
+void FUN_1426487b0(FUN_1426480b0* self, const wchar_t* text);
+
+class FUN_1426480b0
+{
 public:
     FUN_1426480b0(const wchar_t* text);
 
-private:
-    wchar_t* m_data;                   // 0x00
-    wchar_t* m_end;                    // 0x08
-    wchar_t* m_limit;                  // 0x10
-    wchar_t* m_capacity;               // 0x18
-    unsigned short m_length;           // 0x20
-    StdAllocator<wchar_t> m_allocator; // 0x22
+    TextBuffer m_data;      // +0x0
+    uint64_t m_length;      // +0x18
+    wchar_t m_buffer[1];    // +0x20
 };
 
-FUN_1426480b0::FUN_1426480b0(const wchar_t* text)
+// src: PDB 1.10.155 0x1426480b0
+// Constructor: zero the fixed header, point the write cursor at the start,
+// then append the initial text.
+FUN_1426480b0::FUN_1426480b0(const wchar_t* text) : m_length(0)
 {
-    memset(this, 0, 0x22);
-    m_end = m_data;
+    m_buffer[0] = 0;
+    m_data.Clear();
     FUN_1426487b0(this, text);
 }
+
 }   // namespace f4m_1426480b0
 
 // @f4 0x142648100
@@ -130,59 +133,61 @@ FixedWString_142648190::FixedWString_142648190(const FixedWString_142648190& tha
 
 // @f4 0x142648220
 namespace f4m_142648220 {
-struct FieldRegion
+
+struct Key
 {
-    volatile uint64_t f0; // +0x00
-    volatile uint64_t f8; // +0x08
-    volatile uint64_t f10; // +0x10
-    volatile uint64_t f18; // +0x18
-    volatile uint16_t f20; // +0x20
+    Key();
+    ~Key();
+
+    uint64_t value;
 };
 
-void FUN_1425e6d40(__int64);
-void FUN_142648820(__int64, __int64, __int64);
-
-__int64 FUN_142648220(__int64 a0, __int64 a1, __int64 a2)
+// The growing part of the string; it frees itself when the rest of the constructor fails.
+struct TextBuffer
 {
-    __int64 dest = a0;
-    __int64 source = a1;
-    FieldRegion* field;
-    try
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
+
+    uint16_t* first;
+    uint16_t* last;
+    uint16_t* end;
+};
+
+struct Text
+{
+    __forceinline Text(const Text& other) : length(0)
     {
-        try
-        {
-            FUN_1425e6d40(a0);
-        }
-        catch (...)
-        {
-            throw;
-        }
-        *(uint64_t*)((uint8_t*)dest + 8) = 0;
-        *(uint64_t*)((uint8_t*)dest + 0x10) = 0;
-        *((uint8_t*)dest + 0x18) = 0;
-        field = (FieldRegion*)((uint8_t*)dest + 0x20);
-        field->f0 = 0;
-        field->f8 = 0;
-        field->f10 = 0;
-        field->f18 = 0;
-        field->f20 = 0;
-        field->f8 = field->f0;
-        uint64_t third = *(uint64_t*)((uint8_t*)source + 0x38);
-        uint64_t begin = *(uint64_t*)((uint8_t*)source + 0x20);
-        int64_t end = *(int64_t*)((uint8_t*)source + 0x30);
-        int64_t half = (end - (int64_t)begin) >> 1;
-        uint64_t data = (half != 0) ? begin : (uint64_t)((uint8_t*)source + 0x40);
-        FUN_142648820((__int64)field, (__int64)data, (__int64)third);
+        fixed[0] = 0;
+        buffer.last = buffer.first;
+        const uint64_t count = other.length;
+        const uint16_t* first = other.buffer.first;
+        const int64_t size = (reinterpret_cast<int64_t>(other.buffer.end) - reinterpret_cast<int64_t>(first)) >> 1;
+        FUN_142648820(size != 0 ? first : other.fixed, count);
     }
-    catch (...)
-    {
-        FUN_1425e6d40((__int64)dest);
-        field->f0 = 0;
-        (void)a2;
-        throw;
-    }
-    return dest;
+    void FUN_142648820(const uint16_t* text, uint64_t length);
+
+    TextBuffer buffer;
+    uint64_t length;
+    uint16_t fixed[1];
+};
+
+struct Entry
+{
+    __forceinline Entry(const Entry& source) : unk08(0), unk10(0), unk18(0), text(source.text) {}
+
+    Key key;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint8_t unk18;
+    Text text;          // +0x20
+};
+
+__int64 FUN_142648220(Entry* dest, const Entry& source, __int64 a2)
+{
+    dest->Entry::Entry(source);
+    return reinterpret_cast<__int64>(dest);
 }
+
 }   // namespace f4m_142648220
 
 // @f4 0x142648370

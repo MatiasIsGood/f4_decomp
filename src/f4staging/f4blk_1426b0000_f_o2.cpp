@@ -855,13 +855,15 @@ namespace f4m_1426bfb60 {
 struct UniquePtr_1426bfb60 {
     void* ptr;
     void (*deleter)(void*);
-    __forceinline UniquePtr_1426bfb60(UniquePtr_1426bfb60& other) {
-        void (*d)(void*) = other.deleter;
+    UniquePtr_1426bfb60() : ptr(0), deleter(0) {}
+    __forceinline void Take(UniquePtr_1426bfb60& other)
+    {
+        auto takenDeleter = other.deleter;
         other.deleter = 0;
-        deleter = d;
-        void* p = other.ptr;
+        deleter = takenDeleter;
+        auto takenPtr = other.ptr;
         other.ptr = 0;
-        ptr = p;
+        ptr = takenPtr;
     }
     void Reset() {
         if (deleter) {
@@ -901,7 +903,8 @@ void CallbackBind_1426bfb60::Call()
 {
     void* a2 = arg2;
     if (!called) {
-        UniquePtr_1426bfb60 tmp(up);
+        UniquePtr_1426bfb60 tmp;
+        tmp.Take(up);
         tmp.Reset();
     }
     (obj->*fn)(arg0, up, a2, arg3);
@@ -915,13 +918,15 @@ namespace f4m_1426bfbf0 {
 struct UniquePtr_1426bfbf0 {
     void* ptr;
     void (*deleter)(void*);
-    __forceinline UniquePtr_1426bfbf0(UniquePtr_1426bfbf0& other) {
-        void (*d)(void*) = other.deleter;
+    UniquePtr_1426bfbf0() : ptr(0), deleter(0) {}
+    __forceinline void Take(UniquePtr_1426bfbf0& other)
+    {
+        auto takenDeleter = other.deleter;
         other.deleter = 0;
-        deleter = d;
-        void* p = other.ptr;
+        deleter = takenDeleter;
+        auto takenPtr = other.ptr;
         other.ptr = 0;
-        ptr = p;
+        ptr = takenPtr;
     }
     void Reset() {
         if (deleter) {
@@ -961,7 +966,8 @@ void CallbackBind_1426bfbf0::Call()
 {
     void* a2 = arg2;
     if (!called) {
-        UniquePtr_1426bfbf0 tmp(up);
+        UniquePtr_1426bfbf0 tmp;
+        tmp.Take(up);
         tmp.Reset();
     }
     (obj->*fn)(arg0, up, a2, arg3);

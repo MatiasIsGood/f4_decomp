@@ -880,7 +880,12 @@ public:
 };
 }
 void FreeDefaultAlignedAllocation(void*);
-struct JobWorker : FUN_1425ec3a0::WorkerBase {
+// the worker with nothing of its own to destroy
+struct WorkerThread : FUN_1425ec3a0::WorkerBase {
+    ~WorkerThread() {}
+};
+
+struct JobWorker : WorkerThread {
     JobQueue queue;
     JobWorker* FUN_14269e820(unsigned flags);
 };

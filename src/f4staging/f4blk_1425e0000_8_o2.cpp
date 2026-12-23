@@ -603,12 +603,10 @@ bnet::ConfigurationEntryPool<bnet::ConfigurationEntryString, const char*>::Confi
 
 // @f4 0x1425e8c30
 namespace f4m_1425e8c30 {
-extern "C" {
-extern const unsigned char DAT_14304b938[];
-void FUN_1425a7e40(void* allocator, void* source);
-}
 
 struct PoolAllocator {
+    PoolAllocator(PoolAllocator& source);
+
     unsigned char storage[0x10];
 };
 
@@ -616,36 +614,34 @@ struct PoolEntry {
     unsigned char storage[0x98];
 };
 
-struct FixedPool {
-    const void* vftable;
+struct PoolBase {
+    PoolBase() {}
+    virtual ~PoolBase();
+};
+
+struct FixedPool : PoolBase {
     PoolAllocator allocator;
     PoolEntry entries[50];
     PoolEntry* freeList[50];
     PoolEntry* firstFree;
 
     FixedPool(PoolAllocator& source);
+    virtual ~FixedPool();
 };
 
-// bnet::_impl::FixedPool<152,50>::FixedPool<152,50>  // src: PDB 1.10.155
-FixedPool::FixedPool(PoolAllocator& source)
+FixedPool::FixedPool(PoolAllocator& source) : allocator(source)
 {
-    try {
-        vftable = DAT_14304b938;
-        FUN_1425a7e40(&allocator, &source);
-        std::memset(&firstFree, 0, sizeof(firstFree));
-        PoolEntry** link = freeList;
-        PoolEntry* entry = entries;
-        __int64 count = 50;
-        do {
-            *link = entry;
-            ++entry;
-            ++link;
-        } while (--count != 0);
-    } catch (...) {
-        firstFree = nullptr;
-        throw;
-    }
+    memset(&firstFree, 0, sizeof(firstFree));
+    PoolEntry** link = freeList;
+    PoolEntry* entry = entries;
+    __int64 count = 50;
+    do {
+        *link = entry;
+        ++entry;
+        ++link;
+    } while (--count != 0);
 }
+
 }   // namespace f4m_1425e8c30
 
 // @f4 0x1425e8ca0

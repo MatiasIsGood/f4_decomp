@@ -153,7 +153,13 @@ public:
     ~_FUN_1425ec3a0();
 };
 
-class JobQueueHolder_142616b50 : public _FUN_1425ec3a0 {
+// the worker with nothing of its own to destroy
+class JobWorker : public _FUN_1425ec3a0 {
+public:
+    ~JobWorker() {}
+};
+
+class JobQueueHolder_142616b50 : public JobWorker {
 public:
     JobQueueImpl m_queue;
 

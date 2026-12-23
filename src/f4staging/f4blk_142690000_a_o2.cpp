@@ -848,66 +848,81 @@ HttpRequest_14269ab40::~HttpRequest_14269ab40() {
 
 // @f4 0x14269aba0
 namespace f4m_14269aba0 {
-extern "C" {
-extern unsigned __int64 DAT_1465a34c0;
-void FUN_14269b340(void* chunks);
-void FUN_14269c350(void* chunks);
-void FUN_14269c0f0(void* chunks);
-}
 
-struct CdpChunkVector {
+extern void (*DAT_1465a34c0)(void*);
+
+// The elements: the storage part has its own cleanup, which also runs when clearing them fails.
+struct ElementStorage;
+void FUN_14269b340(ElementStorage* range);
+void FUN_14269c350(ElementStorage* range);
+void FUN_14269c0f0(ElementStorage* range);
+
+struct ElementStorage
+{
+    ~ElementStorage() { FUN_14269c0f0(this); }
+
     void* first;
     void* last;
-    void* reserved;
-    void* storage;
+    void* limit;
 };
 
-struct CdpFileInfoResult {
-    char gap0[0x10];
-    CdpChunkVector field10;
-    char gap30[0x60];
-    CdpChunkVector field90;
-    char gapB0[0x80];
-    CdpChunkVector field130;
-    char gap150[0x40];
-    CdpChunkVector chunks;
-};
-
-void FUN_14269aba0(CdpFileInfoResult* self)
+struct CdpChunkVector
 {
-    CdpChunkVector* chunks = &self->chunks;
-    try {
-        if (chunks->first == chunks->last)
-            FUN_14269b340(chunks);
+    __forceinline ~CdpChunkVector()
+    {
+        if (storage.first == storage.last)
+            FUN_14269b340(&storage);
         else
-            FUN_14269c350(chunks);
-        chunks->storage = nullptr;
-        FUN_14269c0f0(chunks);
-        __nop();
-
-        if (self->field130.first != nullptr) {
-            ((void (*)(void*))DAT_1465a34c0)(self->field130.first);
-            self->field130.first = nullptr;
-            self->field130.last = nullptr;
-            self->field130.reserved = nullptr;
-        }
-        if (self->field90.first != nullptr) {
-            ((void (*)(void*))DAT_1465a34c0)(self->field90.first);
-            self->field90.first = nullptr;
-            self->field90.last = nullptr;
-            self->field90.reserved = nullptr;
-        }
-        if (self->field10.first != nullptr) {
-            ((void (*)(void*))DAT_1465a34c0)(self->field10.first);
-            self->field10.first = nullptr;
-            self->field10.last = nullptr;
-            self->field10.reserved = nullptr;
-        }
-    } catch (...) {
-        FUN_14269c0f0(chunks);
-        ((void (*)(void*))DAT_1465a34c0)(self);
+            FUN_14269c350(&storage);
+        size = 0;
     }
+
+    ElementStorage storage;
+    uint64_t size;
+};
+
+// The heap part of the vector: it destroys what it holds and frees its block when it goes away.
+template <class T>
+struct HeapVector
+{
+    ~HeapVector()
+    {
+        if (first)
+        {
+            DAT_1465a34c0(first);
+            first = 0;
+            last = 0;
+            limit = 0;
+        }
+    }
+
+    T* first;
+    T* last;
+    T* limit;
+};
+
+struct Url;
+struct Hash;
+struct Name;
+
+struct CdpFileInfoResult
+{
+    ~CdpFileInfoResult();
+
+    char gap0[0x10];
+    HeapVector<Name> field10;
+    char gap28[0x68];
+    HeapVector<Hash> field90;
+    char gapA8[0x88];
+    HeapVector<Url> field130;
+    char gap148[0x48];
+    CdpChunkVector chunks;      // +0x190
+};
+
+CdpFileInfoResult::~CdpFileInfoResult()
+{
 }
+
 }   // namespace f4m_14269aba0
 
 // @f4 0x14269ac70

@@ -157,22 +157,27 @@ void FUN_14264edc0(OwnerSlot58A* self)
 
 // @f4 0x14264ee00
 namespace f4m_14264ee00 {
-extern char DAT_1430599b8[],DAT_143059a08[],DAT_143059a18[],DAT_14304dc58[],DAT_14304dad0[];
-extern void FUN_1425ec3a0(void*);
 extern void FUN_1425fc630(void*);
 extern void FUN_1425fc150(void*);
 extern void FUN_1429372a8(void*,unsigned __int64,int,void(*)(void*));
 namespace bnet { class Job; template<class T> class UniquePtr; template<class T> class IProducerConsumerQueue { public: virtual ~IProducerConsumerQueue(){} unsigned __int64 field08; }; }
-struct CompositeStorage { void* jobVtable; __int64 field08; unsigned __int64 field10; void* collectionVtable;  unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78; unsigned __int64 field80; unsigned __int64 field88; unsigned __int64 field90; unsigned __int64 field98; unsigned __int64 fielda0; unsigned __int64 fielda8; unsigned __int64 fieldb0; unsigned __int64 fieldb8; unsigned __int64 fieldc0; unsigned __int64 fieldc8; unsigned __int64 fieldd0; unsigned __int64 fieldd8; ~CompositeStorage(){FUN_1425ec3a0(this);} };
+struct JobStorage { virtual ~JobStorage(); __int64 field08; unsigned __int64 field10; };
+struct JobCollectionStorage { virtual ~JobCollectionStorage(); unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78; unsigned __int64 field80; unsigned __int64 field88; unsigned __int64 field90; unsigned __int64 field98; unsigned __int64 fielda0; unsigned __int64 fielda8; unsigned __int64 fieldb0; unsigned __int64 fieldb8; unsigned __int64 fieldc0; unsigned __int64 fieldc8; unsigned __int64 fieldd0; unsigned __int64 fieldd8; };
+struct JobBase_FUN_1425ec3a0 : JobStorage, JobCollectionStorage { virtual ~JobBase_FUN_1425ec3a0(); };
 struct QueueEntry { unsigned __int64 field00,field08,field10; };
 struct Queue { bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job> > interface; QueueEntry entries[2]; ~Queue(){FUN_1429372a8(entries,sizeof(QueueEntry),2,FUN_1425fc150);} };
-struct ImplStorage { CompositeStorage base; Queue queue; };
-struct AsyncOperationStorage { void* vtable; ~AsyncOperationStorage(){vtable=DAT_14304dad0;} };
-struct ObservableStorage:public AsyncOperationStorage { unsigned __int64 field08,field10,field18,field20; ~ObservableStorage(){vtable=DAT_14304dc58;FUN_1425fc630(this);} };
+// Never final classes, so they have no tables of their own.
+struct __declspec(novtable) FlowStorage : JobBase_FUN_1425ec3a0 { virtual ~FlowStorage() {} };
+struct __declspec(novtable) ImplStorage : FlowStorage { Queue queue; virtual ~ImplStorage() {} };
+struct AsyncOperationStorage { virtual ~AsyncOperationStorage() {} };
+struct ObservableStorage : public AsyncOperationStorage {
+    unsigned __int64 field08, field10, field18, field20;
+    virtual ~ObservableStorage() { FUN_1425fc630(this); }
+};
 struct CallbackHandle { void* pointer; void(*destroy)(void*); ~CallbackHandle(){if(destroy)destroy(pointer);pointer=0;} };
-class FUN_14264ee00:public ImplStorage { public: ObservableStorage operation; unsigned __int64 field148; CallbackHandle callback; ~FUN_14264ee00(); };
+class FUN_14264ee00 : public ImplStorage, public ObservableStorage { public: unsigned __int64 field148; CallbackHandle callback; virtual ~FUN_14264ee00(); };
 // src: RTTI ListLegalDocumentsFlow destructor and its Job, IJobCollection and operation vtables, 0x14264ee00
-FUN_14264ee00::~FUN_14264ee00(){base.jobVtable=DAT_1430599b8;base.collectionVtable=DAT_143059a08;operation.vtable=DAT_143059a18;operation.field20=static_cast<unsigned __int64>(_InterlockedOr64(&base.field08,0));FUN_1425fc630(&operation);}
+FUN_14264ee00::~FUN_14264ee00(){ObservableStorage::field20=static_cast<unsigned __int64>(_InterlockedOr64(&this->JobStorage::field08,0));FUN_1425fc630(static_cast<ObservableStorage*>(this));}
 }   // namespace f4m_14264ee00
 
 // @f4 0x14264ef50

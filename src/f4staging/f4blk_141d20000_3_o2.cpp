@@ -578,7 +578,7 @@ inline __int64 ehdtor_14001fcf0(__int64 a0)
     *(__int64*)((char*)((__int64)(a0))) = (__int64)(v1001);
     return (__int64)(v1001);
 }
-struct LFrame { __int64 q[3]; ~LFrame() { ehdtor_14001fcf0((__int64)this); } };
+struct LFrame { __int64 q[3]; LFrame(__int64 table, __int64 allocator) { q[0] = table; q[1] = allocator; } ~LFrame() { ehdtor_14001fcf0((__int64)this); } };
 
 int FUN_141d23770(__int64 a0)
 {
@@ -599,9 +599,7 @@ int FUN_141d23770(__int64 a0)
     v1002 = (__int64)((__int64)(a0));
     v1003 = (__int64)((__int64)g_142c4a948);
     {
-        LFrame lframe;
-        *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1003);
-        *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)((__int64)(a0));
+        LFrame lframe(v1003, (__int64)(a0));
         v1004 = (__int64)((__int64)(a0) + (__int64)16);
         v1005 = (unsigned int)((int)592);
         v1006 = (unsigned int)(*(int*)((char*)(v1002) + 8));

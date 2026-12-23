@@ -845,14 +845,15 @@ struct FileChunkPtr
     void* chunk;
     ChunkDeleter deleter;
 
-    FileChunkPtr(FileChunkPtr& other)
+    FileChunkPtr() : chunk(0), deleter(0) {}
+    __forceinline void Take(FileChunkPtr& other)
     {
-        ChunkDeleter movedDeleter = other.deleter;
+        auto takenDeleter = other.deleter;
         other.deleter = 0;
-        deleter = movedDeleter;
-        void* movedChunk = other.chunk;
+        deleter = takenDeleter;
+        auto takenPtr = other.chunk;
         other.chunk = 0;
-        chunk = movedChunk;
+        chunk = takenPtr;
     }
     ~FileChunkPtr()
     {
@@ -888,7 +889,8 @@ void LegalDocumentCallbackBind::FUN_1426bae60()
     void* info = responseInfo;
     if (!cancelled)
     {
-        FileChunkPtr discarded(chunk);
+        FileChunkPtr discarded;
+        discarded.Take(chunk);
         discarded.Reset();
     }
     handler(handlerContext, request, &chunk, info, document);

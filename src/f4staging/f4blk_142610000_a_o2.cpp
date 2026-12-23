@@ -238,80 +238,49 @@ void* UninitializedCopy_14261a310(void* first, void* last, void* dest, void* all
 
 // @f4 0x14261ad70
 namespace f4m_14261ad70 {
+
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer
+{
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
+
+    void Clear() { last = first; }
+
+    char* first;
+    char* last;
+    char* end;
+};
+
 namespace bnet {
 namespace _impl {
-
-template <class T>
-class StdAllocator
-{
-public:
-    typedef T value_type;
-    typedef T* pointer;
-    typedef const T* const_pointer;
-    typedef T& reference;
-    typedef const T& const_reference;
-    typedef size_t size_type;
-    typedef ptrdiff_t difference_type;
-
-    template <class U> struct rebind { typedef StdAllocator<U> other; };
-
-    StdAllocator() {}
-    template <class U> StdAllocator(const StdAllocator<U>&) {}
-
-    pointer allocate(size_type n);
-    void deallocate(pointer p, size_type n);
-    void construct(pointer p, const T& v) { ::new ((void*)p) T(v); }
-    template <class U> void destroy(U* p) { p->~U(); }
-    size_type max_size() const { return (size_t)-1 / sizeof(T); }
-};
-
-template <class T, class U> bool operator==(const StdAllocator<T>&, const StdAllocator<U>&) { return true; }
-template <class T, class U> bool operator!=(const StdAllocator<T>&, const StdAllocator<U>&) { return false; }
-
-template <int N, int A, int B, class Alloc> class FixedString;
-
-namespace _detail {
-
-template <class C, int N, int A, int B, class Alloc>
-class FixedString
-{
-    friend class bnet::_impl::FixedString<N, A, B, Alloc>;
-
-    FixedString() : m_length(0)
-    {
-        m_buffer[0] = 0;
-        m_data.clear();
-    }
-
-    void Append(const C* ptr, size_t len);
-    const C* c_str() const { return m_data.capacity() ? &m_data[0] : m_buffer; }
-    size_t length() const { return m_length; }
-
-    std::vector<C, Alloc> m_data;   // 0x00
-    size_t m_length;                // 0x18
-    C m_buffer[N];                  // 0x20
-};
-
-}
+template <class T> class StdAllocator {};
 
 template <int N, int A, int B, class Alloc>
-class FixedString : public _detail::FixedString<char, N, A, B, Alloc>
+class FixedString
 {
 public:
-    FixedString() {}
-    FixedString(const FixedString& that)
+    FixedString(const FixedString& other) : m_length(0)
     {
-        this->Append(that.c_str(), that.length());
+        m_buffer[0] = 0;
+        m_data.Clear();
+        Append(other.c_str(), other.length());
     }
+    size_t capacity() const { return m_data.end - m_data.first; }
+    const char* c_str() const { return capacity() ? &m_data.first[0] : m_buffer; }
+    uint64_t length() const { return m_length; }
+    void Append(const char* text, uint64_t length);
+
+    TextBuffer m_data;      // +0x0
+    uint64_t m_length;      // +0x18
+    char m_buffer[N];       // +0x20
 };
 
-}
+template FixedString<10, 1, 1, StdAllocator<char>>::FixedString(const FixedString<10, 1, 1, StdAllocator<char>>&);
+}  // namespace _impl
+}  // namespace bnet
 
-// name: callee_names (_detail::FixedString<char,10,1,1,StdAllocator<char> >::Append);
-// class shape: sibling copy ctor // src: PC_PDB_2019 0x1425dc310 (N = 50)
-template _impl::FixedString<10, 1, 1, _impl::StdAllocator<char> >::FixedString(const _impl::FixedString<10, 1, 1, _impl::StdAllocator<char> >&);
-
-}
 }   // namespace f4m_14261ad70
 
 // @f4 0x14261add0

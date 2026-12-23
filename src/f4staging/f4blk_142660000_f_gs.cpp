@@ -44,6 +44,16 @@ public:
   char state[0x18];
 };
 } // namespace _impl
+struct OwnedRequest {
+  void *job;
+  void (*destroy)(void *);
+  ~OwnedRequest() {
+    if (destroy)
+      destroy(job);
+    job = 0;
+  }
+};
+
 struct OwnedJob {
   void *job;
   void (*destroy)(void *);
@@ -101,8 +111,8 @@ public:
   char requestStorage[0x23628];
   static void *operator new(size_t, void *storage) { return storage; }
 };
-extern OwnedJob FUN_1425e0700(NewGameSessionRequest_FUN_142676b30 *);
-extern OwnedJob FUN_142647d80(OwnedJob &&, JobOptions);
+extern OwnedRequest FUN_1425e0700(NewGameSessionRequest_FUN_142676b30 *);
+extern OwnedJob FUN_142647d80(OwnedRequest &&, JobOptions);
 extern ServiceInfo *FUN_14264bc40(const RequestContext *);
 extern Globals *DAT_1466a3978;
 extern void FUN_1425fb360(Globals *, const void *);

@@ -241,42 +241,59 @@ void FUN_1425af320(void* context, CleanupObject* object)
 
 // @f4 0x1425af5e0
 namespace f4m_1425af5e0 {
+
 struct CallbackOwnedPointer {
+    CallbackOwnedPointer() : pointer(0), release(0) {}
+    ~CallbackOwnedPointer()
+    {
+        if (release)
+            release(pointer);
+    }
+
+    // takes the other pointer and lets go of the old one through it
+    void Take(CallbackOwnedPointer&& r)
+    {
+        void (*f)(void*) = release;
+        release = r.release;
+        r.release = f;
+        void* p = pointer;
+        pointer = r.pointer;
+        r.pointer = p;
+        if (r.release)
+            r.release(r.pointer);
+        r.pointer = 0;
+    }
+
     void* pointer;
-    void* release;
-    ~CallbackOwnedPointer() throw(...) { if (release) ((void (*)(void*))release)(pointer); }
+    void (*release)(void*);
 };
+
 struct Owner {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
     virtual void slot2() = 0;
     virtual void slot3() = 0;
-    virtual CallbackOwnedPointer* take(CallbackOwnedPointer* out) = 0;
+    virtual CallbackOwnedPointer take() = 0;
 };
-// src: PC_PDB_2019 neighbourhood of MoveCallbackOwnedPointer
-CallbackOwnedPointer* FUN_1425af5e0(CallbackOwnedPointer* dst, Owner* src) {
-    dst->pointer = 0;
-    dst->release = 0;
-    if (!src)
-        return dst;
-    try {
-        {
-            CallbackOwnedPointer local;
-            CallbackOwnedPointer* tmp = src->take(&local);
-            void* p = dst->release;
-            dst->release = tmp->release;
-            tmp->release = p;
-            p = dst->pointer;
-            dst->pointer = tmp->pointer;
-            tmp->pointer = p;
-            if (tmp->release)
-                ((void (*)(void*))tmp->release)(tmp->pointer);
-            tmp->pointer = 0;
+
+struct Holder {
+    __forceinline Holder(Owner* src)
+    {
+        if (src) {
+            owned.Take(src->take());
+            static_cast<int64_t*>(owned.pointer)[1] = -2;
         }
-        ((CallbackOwnedPointer*)dst->pointer)->release = (void*)-2;
-    } catch (...) { dst->pointer = 0; throw; }
+    }
+
+    CallbackOwnedPointer owned;
+};
+
+Holder* FUN_1425af5e0(Holder* dst, Owner* src)
+{
+    dst->Holder::Holder(src);
     return dst;
 }
+
 }   // namespace f4m_1425af5e0
 
 // @f4 0x1425af690
@@ -316,7 +333,13 @@ public:
     ~_FUN_1425ec3a0();
 };
 
-class JobQueueHolder_1425af690 : public _FUN_1425ec3a0 {
+// the worker with nothing of its own to destroy
+class JobWorker : public _FUN_1425ec3a0 {
+public:
+    ~JobWorker() {}
+};
+
+class JobQueueHolder_1425af690 : public JobWorker {
 public:
     JobQueueImpl m_queue;
 
@@ -543,7 +566,13 @@ public:
     ~_FUN_1425ec3a0();
 };
 
-class JobQueueHolder_1425af850 : public _FUN_1425ec3a0 {
+// the worker with nothing of its own to destroy
+class JobWorker : public _FUN_1425ec3a0 {
+public:
+    ~JobWorker() {}
+};
+
+class JobQueueHolder_1425af850 : public JobWorker {
 public:
     JobQueueImpl m_queue;
 
@@ -817,7 +846,13 @@ public:
     ~_FUN_1425ec3a0();
 };
 
-class JobQueueHolder_1425afbb0 : public _FUN_1425ec3a0 {
+// the worker with nothing of its own to destroy
+class JobWorker : public _FUN_1425ec3a0 {
+public:
+    ~JobWorker() {}
+};
+
+class JobQueueHolder_1425afbb0 : public JobWorker {
 public:
     JobQueueImpl m_queue;
 
@@ -898,7 +933,13 @@ public:
     ~_FUN_1425ec3a0();
 };
 
-class JobQueueHolder_1425afc90 : public _FUN_1425ec3a0 {
+// the worker with nothing of its own to destroy
+class JobWorker : public _FUN_1425ec3a0 {
+public:
+    ~JobWorker() {}
+};
+
+class JobQueueHolder_1425afc90 : public JobWorker {
 public:
     JobQueueImpl m_queue;
 

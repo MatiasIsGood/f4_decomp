@@ -105,18 +105,20 @@ namespace f4m_1425f0630 {
 extern void* FUN_1425f5320(void*,void*);
 extern "C" void FUN_1425f1a20(void*,const void*);
 struct MemberStore {  unsigned __int64 field00; unsigned __int64 field08; unsigned __int64 field10; unsigned __int64 field18; unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; ~MemberStore(); };
-struct EntryBase { unsigned __int64 field00,field08; MemberStore member; unsigned __int64 field80; };
-class FUN_1425f0630 : public EntryBase { public: void* owner; void* field90;
- FUN_1425f0630(void* owner,const FUN_1425f0630& other);
+struct EntryBase { unsigned __int64 field00,field08; MemberStore member; unsigned __int64 field80;
+    EntryBase(const EntryBase& other) : field00(other.field00), field08(other.field08)
+    {
+        FUN_1425f1a20(&member, &other.member);
+        field80 = other.field80;
+    }
+    ~EntryBase();
 };
-FUN_1425f0630::FUN_1425f0630(void* sourceOwner,const FUN_1425f0630& other)
+class FUN_1425f0630 : public EntryBase { public: void* owner; void* field90;
+    FUN_1425f0630(void* owner, const FUN_1425f0630& other);
+};
+FUN_1425f0630::FUN_1425f0630(void* sourceOwner, const FUN_1425f0630& other) : EntryBase(other), owner(sourceOwner)
 {
-    field00 = other.field00;
-    field08 = other.field08;
-    FUN_1425f1a20(&member,&other.member);
-    field80 = other.field80;
-    owner = sourceOwner;
-    field90 = FUN_1425f5320(this,sourceOwner);
+    field90 = FUN_1425f5320(this, sourceOwner);
 }
 }   // namespace f4m_1425f0630
 

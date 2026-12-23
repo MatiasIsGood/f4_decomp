@@ -123,11 +123,12 @@ uint64_t Platform_142575200::PurchaseCreationAsync(const void* apArg, Fn_t cb) {
 // @f4 0x142575310
 #pragma push_macro("_VARIADIC_MAX")
 namespace f4m_142575310 {
+enum BNetResult {};
 #define _VARIADIC_MAX 10
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142575310;
+typedef std::function<void(BNetResult, uint64_t)> Fn_142575310;
 
 } // namespace BSPlatform
 
@@ -342,11 +343,12 @@ unsigned __int64 BSBethesdaPlatform::GetPurchasedCreationsListAsync(const BSSear
 // @f4 0x142575840
 #pragma push_macro("_VARIADIC_MAX")
 namespace f4m_142575840 {
+enum BNetResult {};
 #define _VARIADIC_MAX 10
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142575840;
+typedef std::function<void(BNetResult, uint64_t)> Fn_142575840;
 
 } // namespace BSPlatform
 
@@ -385,11 +387,12 @@ uint64_t Platform_142575840::GetFeaturedCreationsListAsync(Fn_t cb) {
 // @f4 0x142575940
 #pragma push_macro("_VARIADIC_MAX")
 namespace f4m_142575940 {
+enum BNetResult {};
 #define _VARIADIC_MAX 10
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142575940;
+typedef std::function<void(BNetResult, uint64_t)> Fn_142575940;
 
 } // namespace BSPlatform
 
@@ -604,11 +607,12 @@ namespace BSPlatform
 // @f4 0x142575cb0
 #pragma push_macro("_VARIADIC_MAX")
 namespace f4m_142575cb0 {
+enum BNetResult {};
 #define _VARIADIC_MAX 10
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142575cb0;
+typedef std::function<void(BNetResult, uint64_t)> Fn_142575cb0;
 
 } // namespace BSPlatform
 
@@ -647,11 +651,12 @@ uint64_t Platform_142575cb0::GetVccsCatalogItemEntitlementListAsync(const void* 
 // @f4 0x142575dc0
 #pragma push_macro("_VARIADIC_MAX")
 namespace f4m_142575dc0 {
+enum BNetResult {};
 #define _VARIADIC_MAX 10
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142575dc0;
+typedef std::function<void(BNetResult, uint64_t)> Fn_142575dc0;
 
 } // namespace BSPlatform
 
@@ -690,11 +695,12 @@ uint64_t Platform_142575dc0::GetBundleChildCreationsAsync(const void* apArg, Fn_
 // @f4 0x142575ed0
 #pragma push_macro("_VARIADIC_MAX")
 namespace f4m_142575ed0 {
+enum BNetResult {};
 #define _VARIADIC_MAX 10
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142575ed0;
+typedef std::function<void(BNetResult, uint64_t)> Fn_142575ed0;
 
 } // namespace BSPlatform
 

@@ -610,24 +610,26 @@ namespace std { __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc(); }
 
 extern uint32_t DAT_1438cce00;
 extern uint8_t DAT_1438cc980[];
-extern "C" void FUN_141b0f450(void* cbuffer, uint32_t* fence);
-extern "C" void* FUN_141b0efd0(void* cbuffer, uint64_t size, uint32_t align, bool zero);
+void FUN_141b0f450(void* cbuffer, uint32_t* fence);
+void* FUN_141b0efd0(void* cbuffer, uint64_t size, uint32_t align, bool zero);
 extern "C" uint8_t DAT_143049698[];
 
 struct FuncImpl { void* vtable; uint64_t a, b, c; };
-struct Func { uint8_t pad[0x18]; FuncImpl* impl; };
+struct FuncBase { ~FuncBase(); uint8_t pad[0x18]; FuncImpl* impl; };
+struct Func : FuncBase { __forceinline Func(const void* lambda); };
 
-Func* Construct_1425dad40(Func* self, const void* lambda) {
-    FuncImpl* p;
-    try {
-        if (DAT_1438cce00 != 2) FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
-        p = (FuncImpl*)FUN_141b0efd0(DAT_1438cc980, 0x20, 0, false);
-    } catch (...) { self->impl = 0; throw; }
+Func::Func(const void* lambda) {
+    if (DAT_1438cce00 != 2) FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
+    FuncImpl* p = (FuncImpl*)FUN_141b0efd0(DAT_1438cc980, 0x20, 0, false);
     if (!p) std::_Xbad_alloc();
     p->vtable = DAT_143049698;
     p->a = *(const uint64_t*)lambda;
     p->b = *(const uint64_t*)((const uint8_t*)lambda + 8);
-    self->impl = p;
+    impl = p;
+}
+
+Func* Construct_1425dad40(Func* self, const void* lambda) {
+    self->Func::Func(lambda);
     return self;
 }
 }   // namespace f4m_1425dad40
@@ -644,24 +646,26 @@ namespace std { __declspec(noreturn) __declspec(dllimport) void _Xbad_alloc(); }
 
 extern uint32_t DAT_1438cce00;
 extern uint8_t DAT_1438cc980[];
-extern "C" void FUN_141b0f450(void* cbuffer, uint32_t* fence);
-extern "C" void* FUN_141b0efd0(void* cbuffer, uint64_t size, uint32_t align, bool zero);
+void FUN_141b0f450(void* cbuffer, uint32_t* fence);
+void* FUN_141b0efd0(void* cbuffer, uint64_t size, uint32_t align, bool zero);
 extern "C" uint8_t DAT_1430496d8[];
 
 struct FuncImpl { void* vtable; uint64_t a, b, c; };
-struct Func { uint8_t pad[0x18]; FuncImpl* impl; };
+struct FuncBase { ~FuncBase(); uint8_t pad[0x18]; FuncImpl* impl; };
+struct Func : FuncBase { __forceinline Func(const void* lambda); };
 
-Func* Construct_1425dae10(Func* self, const void* lambda) {
-    FuncImpl* p;
-    try {
-        if (DAT_1438cce00 != 2) FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
-        p = (FuncImpl*)FUN_141b0efd0(DAT_1438cc980, 0x20, 0, false);
-    } catch (...) { self->impl = 0; throw; }
+Func::Func(const void* lambda) {
+    if (DAT_1438cce00 != 2) FUN_141b0f450(DAT_1438cc980, &DAT_1438cce00);
+    FuncImpl* p = (FuncImpl*)FUN_141b0efd0(DAT_1438cc980, 0x20, 0, false);
     if (!p) std::_Xbad_alloc();
     p->vtable = DAT_1430496d8;
     p->a = *(const uint64_t*)lambda;
     p->b = *(const uint64_t*)((const uint8_t*)lambda + 8);
-    self->impl = p;
+    impl = p;
+}
+
+Func* Construct_1425dae10(Func* self, const void* lambda) {
+    self->Func::Func(lambda);
     return self;
 }
 }   // namespace f4m_1425dae10

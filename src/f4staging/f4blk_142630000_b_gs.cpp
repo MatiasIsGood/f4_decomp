@@ -167,9 +167,7 @@ namespace bnet
     QueryString FUN_14263bc40(const Session* apSession, int aePlatform);
 
     class BaseHttpRequest;
-    class HttpRequestBlacklist;
-    void FUN_14263b280(HttpRequestBlacklist* apThis, int aeKind, const Session* apSession, const char* apUrl,
-        int aiFlags, const BlacklistCallback& akCallback, bool abFlag);
+    class HttpRequestBlacklist_FUN_14263b280;
     void FUN_14267e800(BaseHttpRequest* apThis);
     void FUN_14267e8f0(BaseHttpRequest* apThis);
 
@@ -180,17 +178,14 @@ namespace bnet
     };
 
     // HttpRequest<Callback<UniquePtr<const FixedVector<FixedString<10>,16>>, HttpResponseInfo>>
-    class __declspec(novtable) HttpRequestBlacklist : public BaseHttpRequest
+    class __declspec(novtable) HttpRequestBlacklist_FUN_14263b280 : public BaseHttpRequest
     {
     public:
-        HttpRequestBlacklist(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
-            const BlacklistCallback& akCallback, bool abFlag)
-        {
-            FUN_14263b280(this, aeKind, apSession, apUrl, aiFlags, akCallback, abFlag);
-        }
+        HttpRequestBlacklist_FUN_14263b280(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
+            const BlacklistCallback& akCallback, bool abFlag);
     };
 
-    class UgcListBlacklistedRequest : public HttpRequestBlacklist
+    class UgcListBlacklistedRequest : public HttpRequestBlacklist_FUN_14263b280
     {
     public:
         UgcListBlacklistedRequest(const Session* apSession, const BlacklistCallback& akCallback);
@@ -198,7 +193,7 @@ namespace bnet
     };
 
     UgcListBlacklistedRequest::UgcListBlacklistedRequest(const Session* apSession, const BlacklistCallback& akCallback) :
-        HttpRequestBlacklist(6, apSession, FUN_14263bc40(apSession, FUN_1425de000()).c_str(), 0, akCallback, false)
+        HttpRequestBlacklist_FUN_14263b280(6, apSession, FUN_14263bc40(apSession, FUN_1425de000()).c_str(), 0, akCallback, false)
     {
         FUN_14267e800(this);
         FUN_14267e8f0(this);

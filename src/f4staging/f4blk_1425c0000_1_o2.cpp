@@ -216,14 +216,15 @@ class UniquePtr
 public:
     typedef void (*Deleter)(T*);
 
-    UniquePtr(UniquePtr&& other)
+    UniquePtr() : m_ptr(0), m_deleter(0) {}
+    __forceinline void Take(UniquePtr& other)
     {
-        Deleter deleter = other.m_deleter;
+        auto takenDeleter = other.m_deleter;
         other.m_deleter = 0;
-        m_deleter = deleter;
-        T* ptr = other.m_ptr;
+        m_deleter = takenDeleter;
+        auto takenPtr = other.m_ptr;
         other.m_ptr = 0;
-        m_ptr = ptr;
+        m_ptr = takenPtr;
     }
     ~UniquePtr()
     {
@@ -264,7 +265,8 @@ UniquePtr<const Vec>&& Callback<UniquePtr<const Vec>, HttpResponseInfo>::MoveDat
 {
     if (!m_dataSet)
     {
-        UniquePtr<const Vec> old(Move(m_data));
+        UniquePtr<const Vec> old;
+        old.Take(m_data);
         old.Reset();
     }
     return Move(m_data);

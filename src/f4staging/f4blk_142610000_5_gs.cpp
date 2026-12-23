@@ -60,6 +60,16 @@ class SessionLogoutRequest_FUN_1426972a0 {
     SessionLogoutRequest_FUN_1426972a0(const Session &, const RequestContext *, unsigned, const char *,
                                        const LogoutCallback &);
 };
+struct OwnedRequest {
+    void *job;
+    void (*destroy)(void *);
+    ~OwnedRequest() {
+        if (destroy)
+            destroy(job);
+        job = 0;
+    }
+};
+
 struct OwnedJob {
     void *job;
     void (*destroy)(void *);
@@ -113,12 +123,12 @@ extern const float DAT_142c48d60;
 extern ServiceInfo *FUN_14264bc40(const RequestContext *);
 extern unsigned FUN_1425de000();
 extern WrappedCallback FUN_142614620(const Completion &);
-extern OwnedJob FUN_1425e0700(SessionLogoutRequest_FUN_1426972a0 *);
+extern OwnedRequest FUN_1425e0700(SessionLogoutRequest_FUN_1426972a0 *);
 struct JobOptions {
     void *context;
     JobOptions() : context(0) {}
 };
-extern OwnedJob FUN_142647d80(OwnedJob &&, JobOptions);
+extern OwnedJob FUN_142647d80(OwnedRequest &&, JobOptions);
 extern const char *FUN_1425df8e0(const Session &);
 extern void *DAT_1466a3978;
 extern void FUN_1425faa90(void *, const char *);

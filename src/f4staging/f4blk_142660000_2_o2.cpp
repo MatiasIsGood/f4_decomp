@@ -26,12 +26,14 @@ void* FUN_142662030(void* apArg1, int apArg2)
 
 // @f4 0x142662060
 namespace f4m_142662060 {
-extern char DAT_14304dc58[],DAT_14304dad0[];
 extern void FUN_1425fc630(void*);
 extern void FUN_142661be0(void*);
 struct RootStorage {  unsigned __int64 field000; unsigned __int64 field008; unsigned __int64 field010; unsigned __int64 field018; unsigned __int64 field020; unsigned __int64 field028; unsigned __int64 field030; unsigned __int64 field038; unsigned __int64 field040; unsigned __int64 field048; unsigned __int64 field050; unsigned __int64 field058; unsigned __int64 field060; unsigned __int64 field068; unsigned __int64 field070; unsigned __int64 field078; unsigned __int64 field080; unsigned __int64 field088; unsigned __int64 field090; unsigned __int64 field098; unsigned __int64 field0a0; unsigned __int64 field0a8; unsigned __int64 field0b0; unsigned __int64 field0b8; unsigned __int64 field0c0; unsigned __int64 field0c8; unsigned __int64 field0d0; unsigned __int64 field0d8; unsigned __int64 field0e0; unsigned __int64 field0e8; unsigned __int64 field0f0; unsigned __int64 field0f8; unsigned __int64 field100; unsigned __int64 field108; unsigned __int64 field110; unsigned __int64 field118; unsigned __int64 field120; unsigned __int64 field128; unsigned __int64 field130; unsigned __int64 field138; unsigned __int64 field140; unsigned __int64 field148; unsigned __int64 field150; unsigned __int64 field158; unsigned __int64 field160; unsigned __int64 field168; unsigned __int64 field170; unsigned __int64 field178; unsigned __int64 field180; unsigned __int64 field188; unsigned __int64 field190; ~RootStorage(){FUN_142661be0(this);} };
-struct AsyncOperationStorage { void* vtable; ~AsyncOperationStorage(){vtable=DAT_14304dad0;} };
-struct ObservableStorage:public AsyncOperationStorage { unsigned __int64 field08,field10,field18,field20; ~ObservableStorage(){vtable=DAT_14304dc58;FUN_1425fc630(this);} };
+struct AsyncOperationStorage { virtual ~AsyncOperationStorage() {} };
+struct ObservableStorage : public AsyncOperationStorage {
+    unsigned __int64 field08, field10, field18, field20;
+    virtual ~ObservableStorage() { FUN_1425fc630(this); }
+};
 struct Record:public RootStorage { ObservableStorage operation; };
 extern void FreeDefaultAlignedAllocation(void*);
 // src: RTTI RetrieveExternalAccountJob deleting destructor, 0x142662060
@@ -96,13 +98,15 @@ namespace f4m_142662150 {
 struct UniquePtr_142662150 {
     void* ptr;
     void (*deleter)(void*);
-    __forceinline UniquePtr_142662150(UniquePtr_142662150& other) {
-        void (*d)(void*) = other.deleter;
+    UniquePtr_142662150() : ptr(0), deleter(0) {}
+    __forceinline void Take(UniquePtr_142662150& other)
+    {
+        auto takenDeleter = other.deleter;
         other.deleter = 0;
-        deleter = d;
-        void* p = other.ptr;
+        deleter = takenDeleter;
+        auto takenPtr = other.ptr;
         other.ptr = 0;
-        ptr = p;
+        ptr = takenPtr;
     }
     void Reset() {
         if (deleter) {
@@ -142,7 +146,8 @@ void CallbackBind_142662150::Call()
 {
     void* a2 = arg2;
     if (!called) {
-        UniquePtr_142662150 tmp(up);
+        UniquePtr_142662150 tmp;
+        tmp.Take(up);
         tmp.Reset();
     }
     (obj->*fn)(arg0, up, a2, arg3);
@@ -307,6 +312,11 @@ struct Cleanup_142662330
     CallbackSink_142662330* context;
     void (*callback)(void*);
 
+    Cleanup_142662330(CallbackSink_142662330*& aContext, void (*&aCallback)(void*)) : context(aContext), callback(aCallback)
+    {
+        aContext = nullptr;
+        aCallback = nullptr;
+    }
     ~Cleanup_142662330()
     {
         if (callback != nullptr)
@@ -372,11 +382,7 @@ void BaseCallbackJob::FUN_142662330()
     }
 
     {
-      Cleanup_142662330 cleanup;
-      (&cleanup.context)[0] = this->pendingSink;
-      (&cleanup.callback)[0] = this->pendingCallback;
-      (&this->pendingSink)[0] = nullptr;
-      (&this->pendingCallback)[0] = nullptr;
+      Cleanup_142662330 cleanup(this->pendingSink, this->pendingCallback);
 
       DispatchResult(this->sink, cleanup);
     }
@@ -1199,12 +1205,18 @@ struct Wrapper
     void* data;
 };
 
-struct Node
+struct NodeStorage
 {
-    Node(void* src) : f0(0), f1(0), f2(0), f3(0) { FUN_142667220(this, src); }
+    NodeStorage() : f0(0), f1(0), f2(0) {}
+    ~NodeStorage();
+
     void* f0;
     void* f1;
     void* f2;
+};
+struct Node : NodeStorage
+{
+    Node(void* src) : f3(0) { FUN_142667220(this, src); }
     void* f3;
     char remainder[0x2a0];
 };

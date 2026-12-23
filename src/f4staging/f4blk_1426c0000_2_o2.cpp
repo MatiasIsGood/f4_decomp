@@ -317,9 +317,7 @@ namespace bnet
     const char* FUN_1425acaf0(int aeLanguage);                       // the language id's code
 
     class BaseHttpRequest;
-    class HttpRequestAnonymousAuth;
-    void FUN_1426d9f70(HttpRequestAnonymousAuth* apThis, const Session* apSession, const char* apPath,
-        const AnonymousAuthCallback& akCallback);
+    class HttpRequestAnonymousAuth_FUN_1426d9f70;
     void FUN_14267e9b0(BaseHttpRequest* apThis);
     bool FUN_14267f810(BaseHttpRequest* apThis);
 
@@ -329,18 +327,15 @@ namespace bnet
         virtual ~BaseHttpRequest();
     };
 
-    class __declspec(novtable) HttpRequestAnonymousAuth : public BaseHttpRequest
+    class __declspec(novtable) HttpRequestAnonymousAuth_FUN_1426d9f70 : public BaseHttpRequest
     {
     public:
-        HttpRequestAnonymousAuth(const Session* apSession, const char* apPath, const AnonymousAuthCallback& akCallback)
-        {
-            FUN_1426d9f70(this, apSession, apPath, akCallback);
-        }
+        HttpRequestAnonymousAuth_FUN_1426d9f70(const Session* apSession, const char* apPath, const AnonymousAuthCallback& akCallback);
 
         char m_acRequest[0x215d8 - 0x8];
     };
 
-    class AnonymousAuthRequest : public HttpRequestAnonymousAuth
+    class AnonymousAuthRequest : public HttpRequestAnonymousAuth_FUN_1426d9f70
     {
     public:
         AnonymousAuthRequest(const Session* apSession, const char* apAccountId, const char* apClientId,
@@ -368,7 +363,7 @@ namespace bnet
 
     AnonymousAuthRequest::AnonymousAuthRequest(const Session* apSession, const char* apAccountId,
         const char* apClientId, const char* apUnused, const AnonymousAuthCallback& akCallback) :
-        HttpRequestAnonymousAuth(apSession, "/login/anonymous", akCallback)
+        HttpRequestAnonymousAuth_FUN_1426d9f70(apSession, "/login/anonymous", akCallback)
     {
         if (!FUN_14267f810(this) && !*apClientId)
         {
@@ -481,9 +476,7 @@ namespace bnet
     const SessionConfig* FUN_14264bc40(const Session* apSession);    // the session's configuration
 
     class BaseHttpRequest;
-    class HttpRequestAnonymousAccount;
-    void FUN_1426d9f70(HttpRequestAnonymousAccount* apThis, const Session* apSession, const char* apPath,
-        const AnonymousAccountCallback& akCallback);
+    class HttpRequestAnonymousAccount_FUN_1426d9f70;
     void FUN_14267e9b0(BaseHttpRequest* apThis);
 
     class __declspec(novtable) BaseHttpRequest
@@ -492,18 +485,15 @@ namespace bnet
         virtual ~BaseHttpRequest();
     };
 
-    class __declspec(novtable) HttpRequestAnonymousAccount : public BaseHttpRequest
+    class __declspec(novtable) HttpRequestAnonymousAccount_FUN_1426d9f70 : public BaseHttpRequest
     {
     public:
-        HttpRequestAnonymousAccount(const Session* apSession, const char* apPath, const AnonymousAccountCallback& akCallback)
-        {
-            FUN_1426d9f70(this, apSession, apPath, akCallback);
-        }
+        HttpRequestAnonymousAccount_FUN_1426d9f70(const Session* apSession, const char* apPath, const AnonymousAccountCallback& akCallback);
 
         char m_acRequest[0x215d8 - 0x8];
     };
 
-    class SessionAnonymousAccountCreateRequest : public HttpRequestAnonymousAccount
+    class SessionAnonymousAccountCreateRequest : public HttpRequestAnonymousAccount_FUN_1426d9f70
     {
     public:
         SessionAnonymousAccountCreateRequest(const Session* apSession, const AnonymousAccountCallback& akCallback);
@@ -516,7 +506,7 @@ namespace bnet
 
     SessionAnonymousAccountCreateRequest::SessionAnonymousAccountCreateRequest(const Session* apSession,
         const AnonymousAccountCallback& akCallback) :
-        HttpRequestAnonymousAccount(apSession, "/create-anonymous-account", akCallback)
+        HttpRequestAnonymousAccount_FUN_1426d9f70(apSession, "/create-anonymous-account", akCallback)
     {
         FUN_14267e9b0(this);
         FUN_142675f20(&Body());

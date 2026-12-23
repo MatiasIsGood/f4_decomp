@@ -20,6 +20,7 @@ struct BSTArrayAllocatorFunctor_14256c130
     const void* const* vtable;
     BSTArrayHeapAllocator* allocator;
 
+    BSTArrayAllocatorFunctor_14256c130(BSTArrayHeapAllocator* apAllocator) : vtable(DAT_142c4a948), allocator(apAllocator) {}
     ~BSTArrayAllocatorFunctor_14256c130()
     {
         vtable = DAT_142c4a948;
@@ -35,9 +36,7 @@ public:
 // src: PC_PDB_2019 0x14256c130
 bool BSTArrayIntHeapAllocatorReserve::InitialReserve(unsigned int aiReserveSize)
 {
-    BSTArrayAllocatorFunctor_14256c130 functor;
-    functor.vtable = DAT_142c4a948;
-    functor.allocator = this;
+    BSTArrayAllocatorFunctor_14256c130 functor(this);
     return FUN_141b10d50(*(BSTArrayBase*)((uint8_t*)this + 0x10), *(const BSTArrayBase::IAllocatorFunctor*)&functor, aiReserveSize, 4u);
 }
 }   // namespace f4m_14256c130

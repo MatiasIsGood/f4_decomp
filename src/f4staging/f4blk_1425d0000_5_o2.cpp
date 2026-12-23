@@ -505,7 +505,17 @@ namespace BSPlatform {
     };
 }
 
-extern uint8_t DAT_142c496c8;
+extern const void* DAT_142c4a948[];
+extern const void* DAT_142c496c8[];
+
+// Hands the array's allocator to the untyped base for the length of one call.
+struct HeapFunctor {
+    HeapFunctor(BSTArrayHeapAllocator* apAllocator) : vtable(DAT_142c4a948), allocator(apAllocator) {}
+    ~HeapFunctor() { vtable = DAT_142c496c8; }
+
+    const void* const* vtable;
+    BSTArrayHeapAllocator* allocator;
+};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -515,9 +525,11 @@ public:
 
 unsigned int FUN_1425d5510(BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator>* array, BSPlatform::BSCreation&& amValue)
 {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> f(array);
-    unsigned int index = array->AddUninitialized(f, array->capacity, sizeof(BSPlatform::BSCreation));
-    *(void**)&f = &DAT_142c496c8;
+    unsigned int index;
+    {
+        HeapFunctor functor(array);
+        index = array->AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), array->capacity, sizeof(BSPlatform::BSCreation));
+    }
     BSPlatform::BSCreation* ploc = static_cast<BSPlatform::BSCreation*>(array->data) + index;
     new (ploc) BSPlatform::BSCreation(amValue);
     return index;

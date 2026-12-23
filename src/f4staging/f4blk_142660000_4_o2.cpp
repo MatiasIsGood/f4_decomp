@@ -571,6 +571,9 @@ struct DynFixedString_142665bb0 : Storage_142664da0
 
 DynFixedString_142665bb0::DynFixedString_142665bb0(const DynFixedString_142665bb0& other)
 {
+    length = 0;
+    local[0] = 0;
+    current = begin;
     Append(other.c_str(), other.size());
 }
 }   // namespace f4m_142664da0

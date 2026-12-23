@@ -27,22 +27,27 @@ void FUN_14265c020(OwnerSlot58A* self)
 
 // @f4 0x14265c060
 namespace f4m_14265c060 {
-extern char DAT_14305c158[],DAT_14305c1a8[],DAT_14305c1b8[],DAT_14304dc58[],DAT_14304dad0[];
-extern void FUN_1425ec3a0(void*);
 extern void FUN_1425fc630(void*);
 extern void FUN_1425fc150(void*);
 extern void FUN_1429372a8(void*,unsigned __int64,int,void(*)(void*));
 namespace bnet { class Job; template<class T> class UniquePtr; template<class T> class IProducerConsumerQueue { public: virtual ~IProducerConsumerQueue(){} unsigned __int64 field08; }; }
-struct CompositeStorage { void* jobVtable; __int64 field08; unsigned __int64 field10; void* collectionVtable;  unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78; unsigned __int64 field80; unsigned __int64 field88; unsigned __int64 field90; unsigned __int64 field98; unsigned __int64 fielda0; unsigned __int64 fielda8; unsigned __int64 fieldb0; unsigned __int64 fieldb8; unsigned __int64 fieldc0; unsigned __int64 fieldc8; unsigned __int64 fieldd0; unsigned __int64 fieldd8; ~CompositeStorage(){FUN_1425ec3a0(this);} };
+struct JobStorage { virtual ~JobStorage(); __int64 field08; unsigned __int64 field10; };
+struct JobCollectionStorage { virtual ~JobCollectionStorage(); unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78; unsigned __int64 field80; unsigned __int64 field88; unsigned __int64 field90; unsigned __int64 field98; unsigned __int64 fielda0; unsigned __int64 fielda8; unsigned __int64 fieldb0; unsigned __int64 fieldb8; unsigned __int64 fieldc0; unsigned __int64 fieldc8; unsigned __int64 fieldd0; unsigned __int64 fieldd8; };
+struct JobBase_FUN_1425ec3a0 : JobStorage, JobCollectionStorage { virtual ~JobBase_FUN_1425ec3a0(); };
 struct QueueEntry { unsigned __int64 field00,field08,field10; };
 struct Queue { bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job> > interface; QueueEntry entries[2]; ~Queue(){FUN_1429372a8(entries,sizeof(QueueEntry),2,FUN_1425fc150);} };
-struct ImplStorage { CompositeStorage base; Queue queue; };
-struct AsyncOperationStorage { void* vtable; ~AsyncOperationStorage(){vtable=DAT_14304dad0;} };
-struct ObservableStorage:public AsyncOperationStorage { unsigned __int64 field08,field10,field18,field20; ~ObservableStorage(){vtable=DAT_14304dc58;FUN_1425fc630(this);} };
+// Never final classes, so they have no tables of their own.
+struct __declspec(novtable) FlowStorage : JobBase_FUN_1425ec3a0 { virtual ~FlowStorage() {} };
+struct __declspec(novtable) ImplStorage : FlowStorage { Queue queue; virtual ~ImplStorage() {} };
+struct AsyncOperationStorage { virtual ~AsyncOperationStorage() {} };
+struct ObservableStorage : public AsyncOperationStorage {
+    unsigned __int64 field08, field10, field18, field20;
+    virtual ~ObservableStorage() { FUN_1425fc630(this); }
+};
 struct CallbackHandle { void* pointer; void(*destroy)(void*); ~CallbackHandle(){if(destroy)destroy(pointer);pointer=0;} };
-class FUN_14265c060:public ImplStorage { public: ObservableStorage operation; unsigned __int64 field148; CallbackHandle callback; ~FUN_14265c060(); };
+class FUN_14265c060 : public ImplStorage, public ObservableStorage { public: unsigned __int64 field148; CallbackHandle callback; virtual ~FUN_14265c060(); };
 // src: RTTI UnlinkAccountFlow destructor and its Job, IJobCollection and operation vtables, 0x14265c060
-FUN_14265c060::~FUN_14265c060(){base.jobVtable=DAT_14305c158;base.collectionVtable=DAT_14305c1a8;operation.vtable=DAT_14305c1b8;operation.field20=static_cast<unsigned __int64>(_InterlockedOr64(&base.field08,0));FUN_1425fc630(&operation);}
+FUN_14265c060::~FUN_14265c060(){ObservableStorage::field20=static_cast<unsigned __int64>(_InterlockedOr64(&this->JobStorage::field08,0));FUN_1425fc630(static_cast<ObservableStorage*>(this));}
 }   // namespace f4m_14265c060
 
 // @f4 0x14265c150
@@ -269,13 +274,15 @@ namespace f4m_14265c3c0 {
 struct UniquePtr_14265c3c0 {
     void* ptr;
     void (*deleter)(void*);
-    __forceinline UniquePtr_14265c3c0(UniquePtr_14265c3c0& other) {
-        void (*d)(void*) = other.deleter;
+    UniquePtr_14265c3c0() : ptr(0), deleter(0) {}
+    __forceinline void Take(UniquePtr_14265c3c0& other)
+    {
+        auto takenDeleter = other.deleter;
         other.deleter = 0;
-        deleter = d;
-        void* p = other.ptr;
+        deleter = takenDeleter;
+        auto takenPtr = other.ptr;
         other.ptr = 0;
-        ptr = p;
+        ptr = takenPtr;
     }
     void Reset() {
         if (deleter) {
@@ -315,7 +322,8 @@ void CallbackBind_14265c3c0::Call()
 {
     void* a2 = arg2;
     if (!called) {
-        UniquePtr_14265c3c0 tmp(up);
+        UniquePtr_14265c3c0 tmp;
+        tmp.Take(up);
         tmp.Reset();
     }
     (obj->*fn)(arg0, up, a2, arg3);
@@ -751,7 +759,6 @@ void FUN_14265c710(Object_14265c710* object, void* arg2, void* arg3, void* arg4,
 namespace f4m_14265c7b0 {
 // src: reasoned from the bnet HttpRequest/CallbackBind symbols in the same
 // translation unit (f4blk_142650000); the target itself has no PDB name.
-extern "C" void* FUN_1425fbba0(void* out, void* src) throw(...);
 namespace bnet {
 struct HeldObject { char pad[0x18]; unsigned long long flags; };
 struct VT3 { void (*s[4])(void*, void*); };
@@ -760,15 +767,20 @@ struct VT1 { void (*s[2])(void*); };
 struct VO1 { void* vtable; };
 struct Target { char pad0[0x148]; VO3* receiver; HeldObject* obj; char pad158[9]; char flag161; };
 struct ScopedPtr { void* obj; void (*release)(void*); ~ScopedPtr(){if(release)release(obj);} };
+ScopedPtr FUN_1425fbba0(void* src);
+
+// The held object goes to the receiver, or straight back when there is none.
+static __forceinline void Dispatch(Target* self, const ScopedPtr& held)
+{
+    VO3* receiver = self->receiver;
+    if (receiver) { VT3* vt = (VT3*)receiver->vtable; vt->s[3](receiver, (void*)&held); }
+    else { VO1* o = (VO1*)held.obj; VT1* vt = (VT1*)o->vtable; vt->s[1](o); }
+}
+
 void FUN_14265c7b0(Target* self)
 {
-    ScopedPtr holder;
     if (self->flag161) self->obj->flags = 0x3000000000008ull;
-    ScopedPtr* p = (ScopedPtr*)FUN_1425fbba0(&holder, &self->obj);
-    try {
-        if (self->receiver) { VT3* vt = (VT3*)self->receiver->vtable; vt->s[3](self->receiver, p); }
-        else { VO1* o = (VO1*)p->obj; VT1* vt = (VT1*)o->vtable; vt->s[1](o); }
-    } catch (...) { throw; }
+    Dispatch(self, FUN_1425fbba0(&self->obj));
 }
 }
 }   // namespace f4m_14265c7b0

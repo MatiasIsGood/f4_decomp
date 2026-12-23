@@ -50,9 +50,7 @@ namespace bnet
     QueryString FUN_14263da00(EntitlementIdList akIds, const char* apEndpoint);
 
     class BaseHttpRequest;
-    class HttpRequestUgcContentList;
-    void FUN_14262e470(HttpRequestUgcContentList* apThis, int aeKind, const Session* apSession, const char* apUrl,
-        int aiFlags, const UgcContentListCallback& akCallback, bool abFlag);
+    class HttpRequestUgcContentList_FUN_14262e470;
     void FUN_14267e800(BaseHttpRequest* apThis);
     void FUN_14267e8f0(BaseHttpRequest* apThis);
     void FUN_14267e950(BaseHttpRequest* apThis);
@@ -64,17 +62,14 @@ namespace bnet
     };
 
     // HttpRequest<Callback<UniquePtr<FixedVector<UgcContent,25>>, HttpResponseInfo>>
-    class __declspec(novtable) HttpRequestUgcContentList : public BaseHttpRequest
+    class __declspec(novtable) HttpRequestUgcContentList_FUN_14262e470 : public BaseHttpRequest
     {
     public:
-        HttpRequestUgcContentList(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
-            const UgcContentListCallback& akCallback, bool abFlag)
-        {
-            FUN_14262e470(this, aeKind, apSession, apUrl, aiFlags, akCallback, abFlag);
-        }
+        HttpRequestUgcContentList_FUN_14262e470(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
+            const UgcContentListCallback& akCallback, bool abFlag);
     };
 
-    class UgcListByEntitlementIdsRequest : public HttpRequestUgcContentList
+    class UgcListByEntitlementIdsRequest : public HttpRequestUgcContentList_FUN_14262e470
     {
     public:
         UgcListByEntitlementIdsRequest(const Session* apSession, EntitlementIdList akIds, const char* apEndpoint,
@@ -84,7 +79,7 @@ namespace bnet
 
     UgcListByEntitlementIdsRequest::UgcListByEntitlementIdsRequest(const Session* apSession, EntitlementIdList akIds,
         const char* apEndpoint, const UgcContentListCallback& akCallback) :
-        HttpRequestUgcContentList(6, apSession, FUN_14263da00(akIds, apEndpoint).c_str(), 0, akCallback, false)
+        HttpRequestUgcContentList_FUN_14262e470(6, apSession, FUN_14263da00(akIds, apEndpoint).c_str(), 0, akCallback, false)
     {
         FUN_14267e800(this);
         FUN_14267e8f0(this);

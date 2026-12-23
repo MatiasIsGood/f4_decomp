@@ -523,7 +523,8 @@ template<class T> class UniquePtr {
     void (*m_deleter)(T*);
 public:
     UniquePtr() : m_ptr(nullptr), m_deleter(nullptr) {}
-    UniquePtr(UniquePtr&& p) : m_ptr(p.Release()), m_deleter(p.m_deleter) { p.m_deleter = nullptr; }
+    UniquePtr(T* p, void (*d)(T*)) : m_ptr(p), m_deleter(d) {}
+    UniquePtr(UniquePtr&& p) : m_ptr(p.m_ptr), m_deleter(p.m_deleter) { p.m_ptr = nullptr; }
     ~UniquePtr() {
         if (m_deleter) m_deleter(m_ptr);
         m_ptr = nullptr;
@@ -532,6 +533,7 @@ public:
     T* Release() {
         T* p = m_ptr;
         m_ptr = nullptr;
+        m_deleter = nullptr;
         return p;
     }
     void Reset(T* p, void (*d)(T*)) {
@@ -542,10 +544,8 @@ public:
 protected:
     template<class U, class V>
     static UniquePtr<U> StaticCast(UniquePtr<V>&& ptr, void (*newDeleter)(U*)) {
-        U* object = static_cast<U*>(ptr.Release());
-        UniquePtr<U> result;
-        result.Reset(object, newDeleter);
-        return result;
+        UniquePtr<V> owner(static_cast<UniquePtr<V>&&>(ptr));
+        return UniquePtr<U>(static_cast<U*>(owner.Release()), newDeleter);
     }
 };
 template UniquePtr<ResponseCallback> UniquePtr<BoundCallback>::StaticCast<ResponseCallback, BoundCallback>(
@@ -699,7 +699,8 @@ template<class T> class UniquePtr {
     void (*m_deleter)(T*);
 public:
     UniquePtr() : m_ptr(nullptr), m_deleter(nullptr) {}
-    UniquePtr(UniquePtr&& p) : m_ptr(p.Release()), m_deleter(p.m_deleter) { p.m_deleter = nullptr; }
+    UniquePtr(T* p, void (*d)(T*)) : m_ptr(p), m_deleter(d) {}
+    UniquePtr(UniquePtr&& p) : m_ptr(p.m_ptr), m_deleter(p.m_deleter) { p.m_ptr = nullptr; }
     ~UniquePtr() {
         if (m_deleter) m_deleter(m_ptr);
         m_ptr = nullptr;
@@ -708,6 +709,7 @@ public:
     T* Release() {
         T* p = m_ptr;
         m_ptr = nullptr;
+        m_deleter = nullptr;
         return p;
     }
     void Reset(T* p, void (*d)(T*)) {
@@ -718,10 +720,8 @@ public:
 protected:
     template<class U, class V>
     static UniquePtr<U> StaticCast(UniquePtr<V>&& ptr, void (*newDeleter)(U*)) {
-        U* object = static_cast<U*>(ptr.Release());
-        UniquePtr<U> result;
-        result.Reset(object, newDeleter);
-        return result;
+        UniquePtr<V> owner(static_cast<UniquePtr<V>&&>(ptr));
+        return UniquePtr<U>(static_cast<U*>(owner.Release()), newDeleter);
     }
 };
 template UniquePtr<ResponseCallback> UniquePtr<BoundCallback>::StaticCast<ResponseCallback, BoundCallback>(

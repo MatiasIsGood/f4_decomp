@@ -371,13 +371,15 @@ namespace f4m_14261c3b0 {
 struct UniquePtr_14261c3b0 {
     void* ptr;
     void (*deleter)(void*);
-    __forceinline UniquePtr_14261c3b0(UniquePtr_14261c3b0& other) {
-        void (*d)(void*) = other.deleter;
+    UniquePtr_14261c3b0() : ptr(0), deleter(0) {}
+    __forceinline void Take(UniquePtr_14261c3b0& other)
+    {
+        auto takenDeleter = other.deleter;
         other.deleter = 0;
-        deleter = d;
-        void* p = other.ptr;
+        deleter = takenDeleter;
+        auto takenPtr = other.ptr;
         other.ptr = 0;
-        ptr = p;
+        ptr = takenPtr;
     }
     void Reset() {
         if (deleter) {
@@ -417,7 +419,8 @@ void CallbackBind_14261c3b0::Call()
 {
     void* a2 = arg2;
     if (!called) {
-        UniquePtr_14261c3b0 tmp(up);
+        UniquePtr_14261c3b0 tmp;
+        tmp.Take(up);
         tmp.Reset();
     }
     (obj->*fn)(arg0, up, a2, arg3);
@@ -431,13 +434,15 @@ namespace f4m_14261c440 {
 struct UniquePtr_14261c440 {
     void* ptr;
     void (*deleter)(void*);
-    __forceinline UniquePtr_14261c440(UniquePtr_14261c440& other) {
-        void (*d)(void*) = other.deleter;
+    UniquePtr_14261c440() : ptr(0), deleter(0) {}
+    __forceinline void Take(UniquePtr_14261c440& other)
+    {
+        auto takenDeleter = other.deleter;
         other.deleter = 0;
-        deleter = d;
-        void* p = other.ptr;
+        deleter = takenDeleter;
+        auto takenPtr = other.ptr;
         other.ptr = 0;
-        ptr = p;
+        ptr = takenPtr;
     }
     void Reset() {
         if (deleter) {
@@ -477,7 +482,8 @@ void CallbackBind_14261c440::Call()
 {
     void* a2 = arg2;
     if (!called) {
-        UniquePtr_14261c440 tmp(up);
+        UniquePtr_14261c440 tmp;
+        tmp.Take(up);
         tmp.Reset();
     }
     (obj->*fn)(arg0, up, a2, arg3);
@@ -491,13 +497,15 @@ namespace f4m_14261c4d0 {
 struct UniquePtr_14261c4d0 {
     void* ptr;
     void (*deleter)(void*);
-    __forceinline UniquePtr_14261c4d0(UniquePtr_14261c4d0& other) {
-        void (*d)(void*) = other.deleter;
+    UniquePtr_14261c4d0() : ptr(0), deleter(0) {}
+    __forceinline void Take(UniquePtr_14261c4d0& other)
+    {
+        auto takenDeleter = other.deleter;
         other.deleter = 0;
-        deleter = d;
-        void* p = other.ptr;
+        deleter = takenDeleter;
+        auto takenPtr = other.ptr;
         other.ptr = 0;
-        ptr = p;
+        ptr = takenPtr;
     }
     void Reset() {
         if (deleter) {
@@ -537,7 +545,8 @@ void CallbackBind_14261c4d0::Call()
 {
     void* a2 = arg2;
     if (!called) {
-        UniquePtr_14261c4d0 tmp(up);
+        UniquePtr_14261c4d0 tmp;
+        tmp.Take(up);
         tmp.Reset();
     }
     (obj->*fn)(arg0, up, a2, arg3);
@@ -778,14 +787,23 @@ struct Owned {
 };
 
 void FUN_1425fc510(FixedString* target, const char* source, uint64_t count);
-Owned* FUN_142619fe0(Owned* target, Owned* source);
+// The same handle, seen through its base type.
+struct OwnedBase {
+    void* object;
+    void (*destroy)(void*);
+    ~OwnedBase() {
+        if (destroy)
+            destroy(object);
+    }
+};
+OwnedBase FUN_142619fe0(Owned& source);
 
 struct Provider {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
     virtual void slot2() = 0;
     virtual void slot3() = 0;
-    virtual void Create(Owned* out) = 0;
+    virtual Owned Create() = 0;
 };
 
 struct Created {
@@ -804,9 +822,15 @@ struct Hook {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
     virtual void slot2() = 0;
-    virtual void Invoke(Owned* owned) = 0;
+    virtual void Invoke(const OwnedBase& owned) = 0;
 };
 
+inline void Deliver(Hook* const& hook, const OwnedBase& owned) {
+    if (hook)
+        hook->Invoke(owned);
+    else
+        static_cast<Created*>(owned.object)->Complete();
+}
 struct Source {
     int firstValue;
     int secondValue;
@@ -831,9 +855,7 @@ struct Context {
 };
 
 void Context::FUN_14261c780(void* key, const Source* source) {
-        Owned owned;
-        provider->Create(&owned);
-        __nop();
+        Owned owned = provider->Create();
 
         static_cast<Created*>(owned.object)->key = key;
         Created* record = static_cast<Created*>(owned.object);
@@ -849,15 +871,7 @@ void Context::FUN_14261c780(void* key, const Source* source) {
         Register(key);
         state = 3;
 
-        Owned moved;
-        Owned* result = FUN_142619fe0(&moved, &owned);
-        __nop();
-        Hook* hook = this->hook;
-        if (hook) {
-            hook->Invoke(result);
-        } else {
-            static_cast<Created*>(result->object)->Complete();
-        }
+        Deliver(hook, FUN_142619fe0(owned));
 }
 }   // namespace f4m_14261c780
 

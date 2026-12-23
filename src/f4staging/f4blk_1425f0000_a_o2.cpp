@@ -696,9 +696,9 @@ int64_t FUN_1425fab50_Object::FUN_1425fab50()
 
 // @f4 0x1425fab80
 namespace f4m_1425fab80 {
-extern "C" __declspec(noalias) void FUN_1425faee0(void* self, void* __restrict out);
-extern "C" void FUN_1425ecbc0(void* self);
-extern "C" void FUN_142649b50(void* lock);
+__declspec(noalias) void FUN_1425faee0(void* self, void* __restrict out);
+void FUN_1425ecbc0(void* self);
+void FUN_142649b50(void* lock);
 
 struct Guard {
     void* state;
@@ -709,10 +709,7 @@ struct Guard {
 void FUN_1425fab80(void* self)
 {
     Guard guard(self);
-    try {
-        FUN_1425ecbc0(self);
-    } catch (...) {
-    }
+    FUN_1425ecbc0(self);
 }
 }   // namespace f4m_1425fab80
 
@@ -802,9 +799,9 @@ void FUN_1425fac70(Record* object) {
 
 // @f4 0x1425fad00
 namespace f4m_1425fad00 {
-extern "C" __declspec(noalias) void FUN_1425faee0(void* self, void* __restrict out);
-extern "C" unsigned int FUN_1425ecc80(void* self);
-extern "C" void FUN_142649b50(void* lock);
+__declspec(noalias) void FUN_1425faee0(void* self, void* __restrict out);
+unsigned int FUN_1425ecc80(void* self);
+void FUN_142649b50(void* lock);
 
 struct Guard {
     void* state;
@@ -815,10 +812,7 @@ struct Guard {
 void FUN_1425fad00(void* self)
 {
     Guard guard(self);
-    try {
-        FUN_1425ecc80(self);
-    } catch (...) {
-    }
+    FUN_1425ecc80(self);
 }
 }   // namespace f4m_1425fad00
 

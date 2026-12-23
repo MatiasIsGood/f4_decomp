@@ -375,10 +375,15 @@ public:
 extern const void* DAT_142c4a948[];
 extern const void* DAT_142c496c8[];
 
+// Hands the array's allocator to the untyped base for the length of one call.
 struct Functor {
+    Functor(BSTArrayHeapAllocator* apAllocator) : vtable(DAT_142c4a948), allocator(apAllocator) {}
+    ~Functor() { vtable = DAT_142c496c8; }
+
     const void* const* vtable;
     BSTArrayHeapAllocator* allocator;
 };
+
 
 class Arr {
 public:
@@ -393,11 +398,11 @@ public:
 
 unsigned int Arr::Add(const BSPlatform::BSEntitlement& amValue)
 {
-    Functor functor;
-    functor.vtable = DAT_142c4a948;
-    functor.allocator = &allocator;
-    unsigned int index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, 0x30u);
-    functor.vtable = DAT_142c496c8;
+    unsigned int index;
+    {
+        Functor functor(&allocator);
+        index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, 0x30u);
+    }
     new (&Data()[index]) BSPlatform::BSEntitlement(amValue);
     return index;
 }
@@ -455,12 +460,17 @@ public:
     T* pString;
     unsigned short sLen,sMaxLen;
 };
+extern const void* DAT_142c4a948[];
+extern const void* DAT_142c496c8[];
+
+// Hands the array's allocator to the untyped base for the length of one call.
 struct HeapAllocatorFunctorABI {
+    HeapAllocatorFunctorABI(BSTArrayHeapAllocator* apAllocator) : vtable(DAT_142c4a948), allocator(apAllocator) {}
+    ~HeapAllocatorFunctorABI() { vtable = DAT_142c496c8; }
+
     const void* const* vtable;
     BSTArrayHeapAllocator* allocator;
 };
-extern const void* DAT_142c4a948[];
-extern const void* DAT_142c496c8[];
 namespace BSPlatform {
 class BSLegalDocument {
 public:
@@ -479,11 +489,11 @@ public:
 // src: PC_PDB_2019 0x1425bf600
 template<>
 unsigned int BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator>::Add(BSPlatform::BSLegalDocument&& amValue) {
-    HeapAllocatorFunctorABI allocator;
-    allocator.vtable=DAT_142c4a948;
-    allocator.allocator=this;
-    unsigned int index=AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(allocator),capacity,sizeof(BSPlatform::BSLegalDocument));
-    allocator.vtable=DAT_142c496c8;
+    unsigned int index;
+    {
+        HeapAllocatorFunctorABI allocator(this);
+        index = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(allocator),capacity,sizeof(BSPlatform::BSLegalDocument));
+    }
     BSPlatform::BSLegalDocument* ploc=static_cast<BSPlatform::BSLegalDocument*>(data)+index;
     new(ploc)
         BSPlatform::BSLegalDocument(static_cast<BSPlatform::BSLegalDocument&&>(amValue));

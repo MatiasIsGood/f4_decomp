@@ -53,6 +53,16 @@ public:
   CallbackBind(Flow *owner, Method target) : flow(owner), method(target) {}
   virtual ~CallbackBind() {}
 };
+struct OwnedRequest {
+  void *job;
+  void (*destroy)(void *);
+  ~OwnedRequest() {
+    if (destroy)
+      destroy(job);
+    job = 0;
+  }
+};
+
 struct OwnedJob {
   void *job;
   void (*destroy)(void *);
@@ -126,8 +136,8 @@ extern OwnedMetadata* FUN_14261bcc0(OwnedMetadata*, OwnedMetadata*);
 extern void FUN_14261e1c0(DownloadFlow*);
 extern void FUN_14261dfa0(DownloadFlow*);
 extern void* FUN_142619b10(void*, Session*, DownloadContext&, const unsigned*, const KeyCallback&);
-extern OwnedJob FUN_1425e0700(void*);
-extern OwnedJob FUN_142647d80(OwnedJob&&, JobOptions);
+extern OwnedRequest FUN_1425e0700(void*);
+extern OwnedJob FUN_142647d80(OwnedRequest&&, JobOptions);
 
 // src: RTTI bnet::DownloadFlow
 void DownloadFlow::FUN_14261dbc0(void*, OwnedMetadata& metadata, unsigned long long error, const HttpResponseInfo& info)

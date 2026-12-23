@@ -416,128 +416,30 @@ void FUN_14266f970(OwnerSlot58A* self)
 
 // @f4 0x14266f9b0
 namespace f4m_14266f9b0 {
+extern void FUN_1425fc630(void*);
+extern void FUN_1425fc150(void*);
+extern void FUN_1429372a8(void*,unsigned __int64,int,void(*)(void*));
+namespace bnet { class Job; template<class T> class UniquePtr; template<class T> class IProducerConsumerQueue { public: virtual ~IProducerConsumerQueue(){} unsigned __int64 field08; }; }
+struct JobStorage { virtual ~JobStorage(); unsigned __int64 field08,field10; };
+struct JobCollectionStorage { virtual ~JobCollectionStorage(); unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78; unsigned __int64 field80; unsigned __int64 field88; unsigned __int64 field90; unsigned __int64 field98; unsigned __int64 fielda0; unsigned __int64 fielda8; unsigned __int64 fieldb0; unsigned __int64 fieldb8; unsigned __int64 fieldc0; unsigned __int64 fieldc8; unsigned __int64 fieldd0; unsigned __int64 fieldd8; };
+struct JobBase_FUN_1425ec3a0 : JobStorage, JobCollectionStorage { virtual ~JobBase_FUN_1425ec3a0(); };
+struct QueueEntry { unsigned __int64 field00,field08,field10; };
+struct Queue { bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job> > interface; QueueEntry entries[2]; ~Queue(){FUN_1429372a8(entries,sizeof(QueueEntry),2,FUN_1425fc150);} };
+// Never final classes, so they have no tables of their own.
+struct __declspec(novtable) FlowStorage : JobBase_FUN_1425ec3a0 { virtual ~FlowStorage() {} };
+struct __declspec(novtable) ImplStorage : FlowStorage { Queue queue; virtual ~ImplStorage() {} };
+struct AsyncOperationStorage { virtual ~AsyncOperationStorage() {} };
+struct ObservableStorage : public AsyncOperationStorage {
+    unsigned __int64 field08, field10, field18, field20;
+    virtual ~ObservableStorage() { FUN_1425fc630(this); }
+};
+struct CallbackHandle { void* pointer; void(*destroy)(void*); ~CallbackHandle(){if(destroy)destroy(pointer);pointer=0;} };
+class FUN_14266f9b0 : public ImplStorage, public ObservableStorage { public: CallbackHandle callback; virtual ~FUN_14266f9b0(); };
+// src: RTTI SuspendFlow destructor and its Job, IJobCollection and operation vtables, 0x14266f9b0
 // src: RTTI 0x14266f9b0 (vtables in the code)
 // The destructor of bnet::NewGameSessionFlow: removes its observers, releases its result, destroys the
 // Observable<AsyncOperation, BNetError> base and the job queue, then runs the base destructor.
-
-// bnet::NewGameSessionFlow vftables (for its Job, IJobCollection and Observable bases)
-extern const void* const DAT_14305f7b8[];
-extern const void* const DAT_14305f808[];
-extern const void* const DAT_14305f818[];
-// bnet::_impl::Observable<bnet::_impl::AsyncOperation, bnet::BNetError> vftable
-extern const void* const DAT_14304dc58[];
-// bnet::_impl::AsyncOperation vftable
-extern const void* const DAT_14304dad0[];
-// bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job>> vftable
-extern const void* const DAT_143043068[];
-
-// `eh vector destructor iterator'
-void FUN_1429372a8(void* apArray, unsigned __int64 auiSize, int aiCount, void (*apDtor)(void*));
-// the destructor of one queue slot (a UniquePtr<Job>)
-void FUN_1425fc150(void* apSlot);
-// the base destructor
-void FUN_1425ec3a0(void* apThis);
-
-namespace bnet {
-
-// src: RTTI (bnet::UniquePtr<T>)
-template <class T>
-class UniquePtr {
-public:
-    ~UniquePtr()
-    {
-        if (pDeleter)
-            pDeleter(pObject);
-        pObject = 0;
-    }
-
-    T* pObject;               // 00
-    void (*pDeleter)(T*);     // 08
-};
-
-// src: RTTI (the job base part, destroyed out of line)
-struct FlowJobBase {
-    ~FlowJobBase() { FUN_1425ec3a0(this); }
-
-    const void* const* pJobVftable;             // 000
-    char unk008[0x18 - 0x08];
-    const void* const* pJobCollectionVftable;   // 018
-    char unk020[0xe0 - 0x20];
-};
-
-// src: RTTI (bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job>>, vftable only)
-struct IProducerConsumerQueueJob {
-    ~IProducerConsumerQueueJob() { pVftable = DAT_143043068; }
-
-    const void* const* pVftable;   // 00
-};
-
-// One slot of the queue (a UniquePtr<Job>, 0x18 bytes).
-struct JobQueueSlot {
-    char Storage[0x18];
-};
-
-// src: RTTI (the fixed two-slot producer/consumer job queue)
-struct JobQueue : public IProducerConsumerQueueJob {
-    ~JobQueue() { FUN_1429372a8(Slots, sizeof(JobQueueSlot), 2, FUN_1425fc150); }
-
-    void* pHead;              // 08
-    JobQueueSlot Slots[2];    // 10
-};
-
-namespace _impl {
-
-// src: RTTI (bnet::_impl::AsyncOperation, vftable only)
-struct AsyncOperation {
-    ~AsyncOperation() { pVftable = DAT_14304dad0; }
-
-    const void* const* pVftable;   // 00
-};
-
-struct Observable;
-void FUN_1425fc630(Observable* apThis);   // Observable::RemoveObservers
-
-// src: RTTI (bnet::_impl::Observable<bnet::_impl::AsyncOperation, bnet::BNetError>)
-struct Observable : public AsyncOperation {
-    ~Observable()
-    {
-        pVftable = DAT_14304dc58;
-        FUN_1425fc630(this);
-    }
-
-    void* pObservers;   // 08
-    void* pUnk10;       // 10
-    void* pUnk18;       // 18
-    void* pUnk20;       // 20
-};
-
-}
-
-class NewGameSessionResult;
-
-// src: RTTI (bnet::NewGameSessionFlow)
-class NewGameSessionFlow : public FlowJobBase, public JobQueue, public _impl::Observable {
-public:
-    __forceinline ~NewGameSessionFlow()
-    {
-        pJobVftable = DAT_14305f7b8;
-        pJobCollectionVftable = DAT_14305f808;
-        _impl::Observable::pVftable = DAT_14305f818;
-        _impl::FUN_1425fc630(this);
-    }
-
-    void FUN_14266f9b0();
-
-    UniquePtr<NewGameSessionResult> Result;   // 148
-};
-
-// The destructor body (the target has no symbol of its own).
-void NewGameSessionFlow::FUN_14266f9b0()
-{
-    this->NewGameSessionFlow::~NewGameSessionFlow();
-}
-
-}
+FUN_14266f9b0::~FUN_14266f9b0(){FUN_1425fc630(static_cast<ObservableStorage*>(this));}
 }   // namespace f4m_14266f9b0
 
 // @f4 0x14266fab0

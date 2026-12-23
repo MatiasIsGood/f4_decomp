@@ -47,13 +47,14 @@ struct UniquePtr {
 
     UniquePtr() : ptr(nullptr), deleter(nullptr) {}
 
-    UniquePtr(UniquePtr& other) {
-        void (*d)(void*) = other.deleter;
-        other.deleter = nullptr;
-        deleter = d;
-        void* p = other.ptr;
-        other.ptr = nullptr;
-        ptr = p;
+    __forceinline void Take(UniquePtr& other)
+    {
+        auto takenDeleter = other.deleter;
+        other.deleter = 0;
+        deleter = takenDeleter;
+        auto takenPtr = other.ptr;
+        other.ptr = 0;
+        ptr = takenPtr;
     }
 
     ~UniquePtr() {
@@ -102,7 +103,8 @@ struct CallbackBind {
 void FUN_14264f060(CallbackBind* self) {
     uint64_t arg3 = self->arg3;
     if (!self->hasResult) {
-        UniquePtr tmp(self->result);
+        UniquePtr tmp;
+        tmp.Take(self->result);
         tmp.Reset();
     }
     UniquePtr& res = self->result;

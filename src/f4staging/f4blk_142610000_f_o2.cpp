@@ -77,61 +77,74 @@ Buffer_14261f140::Buffer_14261f140(const char* string)
 
 // @f4 0x14261f1a0
 namespace f4m_14261f1a0 {
-struct Base_14261f1a0
+
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer
 {
-    Base_14261f1a0() : a(0), b(0), c(0), d(0), e(0) {}
-    ~Base_14261f1a0();
-    void* volatile a;
-    void* volatile b;
-    void* c;
-    void* d;
-    uint16_t e;
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
+
+    void Clear() { last = first; }
+
+    wchar_t* first;
+    wchar_t* last;
+    wchar_t* end;
 };
 
-struct Obj_14261f1a0 : Base_14261f1a0
+struct Obj_14261f1a0
 {
     Obj_14261f1a0();
     void FUN_14261f610();
+
+    TextBuffer m_data;      // +0x0
+    uint64_t m_length;      // +0x18
+    wchar_t m_buffer[1];    // +0x20
 };
 
-Obj_14261f1a0::Obj_14261f1a0()
+Obj_14261f1a0::Obj_14261f1a0() : m_length(0)
 {
-    b = a;
+    m_buffer[0] = 0;
+    m_data.Clear();
     FUN_14261f610();
 }
+
 }   // namespace f4m_14261f1a0
 
 // @f4 0x14261f1f0
 namespace f4m_14261f1f0 {
-struct Range_14261f1f0
+
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer
 {
-    Range_14261f1f0() : a(0), b(0) {}
-    void Rewind() { b = a; }
-    void* a;
-    void* b;
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
+
+    void Clear() { last = first; }
+
+    wchar_t* first;
+    wchar_t* last;
+    wchar_t* end;
 };
 
-struct Base_14261f1f0
-{
-    Base_14261f1f0() : c(0), d(0), e(0) {}
-    ~Base_14261f1f0();
-    Range_14261f1f0 range;
-    void* c;
-    void* d;
-    uint16_t e;
-};
-
-struct Obj_14261f1f0 : Base_14261f1f0
+struct Obj_14261f1f0
 {
     Obj_14261f1f0();
     void FUN_14261f610();
+
+    TextBuffer m_data;      // +0x0
+    uint64_t m_length;      // +0x18
+    wchar_t m_buffer[1];    // +0x20
 };
 
-Obj_14261f1f0::Obj_14261f1f0()
+Obj_14261f1f0::Obj_14261f1f0() : m_length(0)
 {
-    range.Rewind();
+    m_buffer[0] = 0;
+    m_data.Clear();
     FUN_14261f610();
 }
+
 }   // namespace f4m_14261f1f0
 
 // @f4 0x14261f260

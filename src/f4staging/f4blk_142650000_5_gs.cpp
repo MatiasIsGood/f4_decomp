@@ -213,7 +213,6 @@ AccountDeletionRequest::AccountDeletionRequest(const void* host, const void* acc
 // @f4 0x142655e30
 namespace f4m_142655e30 {
 extern const char DAT_1430501f8[];                 // "application/json"
-extern const unsigned char DAT_14305af28[];
 extern unsigned __int64 DAT_1438b98c8;
 extern void (__cdecl *DAT_1465a34c0)(void* pBuffer);
 
@@ -230,57 +229,50 @@ struct FixedString
     DynamicBuffer m_dynamicBuffer;
     unsigned __int64 m_length;
     char m_buffer[N];
+
+    const char* c_str() const { return m_dynamicBuffer.m_pCapacityEnd == m_dynamicBuffer.m_pData ? m_buffer : m_dynamicBuffer.m_pData; }
 };
 
 struct Url
 {
+    ~Url()
+    {
+        if (m_url.m_dynamicBuffer.m_pData) {
+            DAT_1465a34c0(m_url.m_dynamicBuffer.m_pData);
+            m_url.m_dynamicBuffer.m_pData = 0;
+            m_url.m_dynamicBuffer.m_pEnd = 0;
+            m_url.m_dynamicBuffer.m_pCapacityEnd = 0;
+        }
+    }
+
     FixedString<4000> m_url;
     bool m_queryStarted;
     char m_querySeparator;
 };
 
 extern "C" unsigned __int64 FUN_1425df8e0(void* user);
-void* FUN_1426bc5b0(Url* out, const char* path, unsigned __int64 id);
-void FUN_14260aed0(void* self, int a2, void* a3, const char* url, int a5, void* a6, bool a7);
+Url FUN_1426bc5b0(const char* path, unsigned __int64 id);
 void FUN_14267e850(void* self);
 void FUN_14267e8d0(void* self, const char* contentType);
 void FUN_14267e8f0(void* self);
 
-void BaseHttpRequestDestructor(void* self);
 
-struct HttpRequestBase
+struct HttpRequest_FUN_14260aed0
 {
-    ~HttpRequestBase() { BaseHttpRequestDestructor(this); }
+    HttpRequest_FUN_14260aed0(int kind, void* session, const char* url, int flags, void* callback, bool flag);
+    virtual ~HttpRequest_FUN_14260aed0();
 };
 
-// bnet::AddFingerprintRequest  // src: PDB 1.10.155
-struct AddFingerprintRequest : HttpRequestBase
+struct AddFingerprintRequest : HttpRequest_FUN_14260aed0
 {
     // bnet::AddFingerprintRequest::AddFingerprintRequest  // src: PDB 1.10.155
     AddFingerprintRequest(void* arg2, void* user, void* callback);
+    virtual ~AddFingerprintRequest();
 };
 
 AddFingerprintRequest::AddFingerprintRequest(void* arg2, void* user, void* callback)
+    : HttpRequest_FUN_14260aed0(1, arg2, FUN_1426bc5b0((const char*)DAT_1438b98c8, FUN_1425df8e0(user)).m_url.c_str(), 1, callback, false)
 {
-    unsigned __int64 id = FUN_1425df8e0(user);
-    Url url;
-    Url* result = (Url*)FUN_1426bc5b0(&url, (const char*)DAT_1438b98c8, id);
-    __nop();
-    const char* requestUrl = result->m_url.m_dynamicBuffer.m_pData;
-    if (result->m_url.m_dynamicBuffer.m_pCapacityEnd == result->m_url.m_dynamicBuffer.m_pData)
-        requestUrl = result->m_url.m_buffer;
-    FUN_14260aed0(this, 1, arg2, requestUrl, 1, callback, false);
-    __nop();
-
-    if (url.m_url.m_dynamicBuffer.m_pData != nullptr)
-    {
-        DAT_1465a34c0(url.m_url.m_dynamicBuffer.m_pData);
-        url.m_url.m_dynamicBuffer.m_pData = nullptr;
-        url.m_url.m_dynamicBuffer.m_pEnd = nullptr;
-        url.m_url.m_dynamicBuffer.m_pCapacityEnd = nullptr;
-    }
-
-    *(const unsigned char**)this = DAT_14305af28;
     FUN_14267e850(this);
     FUN_14267e8f0(this);
     FUN_14267e8d0(this, DAT_1430501f8);

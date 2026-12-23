@@ -362,11 +362,12 @@ namespace BSPlatform
 // @f4 0x142576830
 #pragma push_macro("_VARIADIC_MAX")
 namespace f4m_142576830 {
+enum BNetResult {};
 #define _VARIADIC_MAX 10
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142576830;
+typedef std::function<void(BNetResult, uint64_t)> Fn_142576830;
 
 } // namespace BSPlatform
 

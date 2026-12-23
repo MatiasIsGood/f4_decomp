@@ -503,22 +503,21 @@ struct NestedBase_1426a97e0
         value00 = 0;
         value08 = 0;
         value10 = 0;
-        value18 = 0;
     }
     ~NestedBase_1426a97e0();
 
     uint64_t value00;
     uint64_t value08;
     uint64_t value10;
-    uint64_t value18;
 };
 
 struct Nested_1426a97e0 : NestedBase_1426a97e0
 {
-    Nested_1426a97e0(const Nested_1426a97e0& source)
+    Nested_1426a97e0(const Nested_1426a97e0& source) : value18(0)
     {
         FUN_1426aae80(this, &source);
     }
+    uint64_t value18;
 };
 
 struct Object_1426a97e0

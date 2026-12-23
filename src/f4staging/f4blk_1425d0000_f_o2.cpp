@@ -434,12 +434,19 @@ struct SharedPtr_1425df630
 class Object_FUN_1425df630;
 void FUN_1425dfd90(Object_FUN_1425df630* self);
 
-class Object_FUN_1425df630
+class ObjectState_1425df630
 {
 public:
+    ~ObjectState_1425df630() {}
+
     void* m_field0;
-    ~Object_FUN_1425df630();
     SharedPtr_1425df630 m_ptr;
+};
+
+class Object_FUN_1425df630 : public ObjectState_1425df630
+{
+public:
+    ~Object_FUN_1425df630();
 };
 
 Object_FUN_1425df630::~Object_FUN_1425df630()

@@ -221,41 +221,40 @@ void FUN_1428f6b20(Reader_1428f6b20* reader, uint8_t* out)
 
 // @f4 0x1428f6bd0
 namespace f4m_1428f6bd0 {
-extern "C" void* FUN_1428e39d0();
+// src: PC_PDB_2019 0x1428f6bd0
+
+extern const unsigned char DAT_1430a0c98[];
+void* FUN_1428e39d0();
 
 namespace Umbra
 {
 class OutputStream
 {
 public:
+    OutputStream() {}
     virtual ~OutputStream();
+};
+
+class __declspec(novtable) MemOutputStream : public OutputStream
+{
+public:
+    MemOutputStream(OutputStream* s);
+
     void* stream;
     unsigned __int64 field10;
     unsigned __int64 field18;
-    OutputStream(void* s) : stream(s)
-    {
-        if (!stream)
-            stream = (void*)FUN_1428e39d0();
-    }
-};
-class MemOutputStream : public OutputStream
-{
-public:
-    virtual ~MemOutputStream();
-    MemOutputStream(OutputStream* s);
 };
 }
 
-// src: PC_PDB_2019 0x1428f6bd0
-Umbra::MemOutputStream::MemOutputStream(OutputStream* s) try : OutputStream(s)
+Umbra::MemOutputStream::MemOutputStream(OutputStream* s) : stream(s)
 {
+    if (!stream)
+        stream = FUN_1428e39d0();
+    *reinterpret_cast<const void**>(this) = DAT_1430a0c98; // the table is only set once the stream is known
     field10 = 0;
     field18 = 0;
 }
-catch (...)
-{
-    stream = 0;
-}
+
 }   // namespace f4m_1428f6bd0
 
 // @f4 0x1428f6c30

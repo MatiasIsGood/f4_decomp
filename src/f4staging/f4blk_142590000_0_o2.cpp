@@ -1298,42 +1298,63 @@ FixedStringVector::~FixedStringVector()
 
 // @f4 0x142590c70
 namespace f4m_142590c70 {
-struct Container_142590c70 {
-    void* begin;     
-    void* end;       
-    void* capacity;  
-    void* unk18;     
+
+namespace std {
+class __declspec(dllimport) _Container_base0
+{
+public:
+    void _Orphan_all();
+};
+}
+
+extern void (*DAT_1465a34c0)(void*);
+
+struct HeapVector;
+void FUN_142595c90(HeapVector* container);
+void FUN_142599b00(HeapVector* container);
+void FUN_142597da0(HeapVector* container, void* begin, void* end);
+
+// The heap part of the vector: it frees its block when it goes away.
+struct HeapVector : std::_Container_base0
+{
+    ~HeapVector()
+    {
+        if (m_begin)
+        {
+            _Orphan_all();
+            FUN_142597da0(this, m_begin, m_end);
+            DAT_1465a34c0(m_begin);
+            m_begin = 0;
+            m_end = 0;
+            m_limit = 0;
+        }
+    }
+
+    void* m_begin;
+    void* m_end;
+    void* m_limit;
 };
 
-extern "C" void FUN_142595c90(Container_142590c70* container);
-extern "C" void FUN_142599b00(Container_142590c70* container);
-extern "C" void FUN_142597da0(Container_142590c70* container, void* begin, void* end);
-
-extern "C" __declspec(dllimport) void DAT_142c176f8(void* container);
-extern "C" __declspec(dllimport) void DAT_1465a34c0(void* ptr);
-
-void FUN_142590c70(Container_142590c70* container) try
+struct Container_142590c70
 {
-    if (container->begin == container->end)
-        FUN_142595c90(container);
-    else
-        FUN_142599b00(container);
-
-    container->unk18 = 0;
-
-    if (container->begin != 0) {
-        DAT_142c176f8(container);
-        FUN_142597da0(container, container->begin, container->end);
-        DAT_1465a34c0(container->begin);
-        container->begin = 0;
-        container->end = 0;
-        container->capacity = 0;
+    __forceinline ~Container_142590c70()
+    {
+        if (heap.m_begin == heap.m_end)
+            FUN_142595c90(&heap);
+        else
+            FUN_142599b00(&heap);
+        size = 0;
     }
-}
-catch (...)
+
+    HeapVector heap;
+    unsigned __int64 size;
+};
+
+void FUN_142590c70(Container_142590c70* container)
 {
-    container->unk18 = 0;
+    container->~Container_142590c70();
 }
+
 }   // namespace f4m_142590c70
 
 // @f4 0x142590cf0
@@ -1421,48 +1442,77 @@ FixedVector<
 
 // @f4 0x142590d70
 namespace f4m_142590d70 {
-struct Container_142590d70 {
-    void* begin;     
-    void* end;       
-    void* capacity;  
-    void* unk18;     
+
+namespace std {
+class __declspec(dllimport) _Container_base0
+{
+public:
+    void _Orphan_all();
+};
+}
+
+extern void (*DAT_1465a34c0)(void*);
+
+struct HeapVector;
+void FUN_142595d70(HeapVector* container);
+void FUN_142599c20(HeapVector* container);
+void FUN_142597e80(HeapVector* container, void* begin, void* end);
+
+// The heap part of the vector: it frees its block when it goes away.
+struct HeapVector : std::_Container_base0
+{
+    ~HeapVector()
+    {
+        if (m_begin)
+        {
+            _Orphan_all();
+            FUN_142597e80(this, m_begin, m_end);
+            DAT_1465a34c0(m_begin);
+            m_begin = 0;
+            m_end = 0;
+            m_limit = 0;
+        }
+    }
+
+    void* m_begin;
+    void* m_end;
+    void* m_limit;
 };
 
-extern "C" void FUN_142595d70(Container_142590d70* container);
-extern "C" void FUN_142599c20(Container_142590d70* container);
-extern "C" void FUN_142597e80(Container_142590d70* container, void* begin, void* end);
-
-extern "C" __declspec(dllimport) void DAT_142c176f8(void* container);
-extern "C" __declspec(dllimport) void DAT_1465a34c0(void* ptr);
-
-void FUN_142590d70(Container_142590d70* container) try
+struct Container_142590d70
 {
-    if (container->begin == container->end)
-        FUN_142595d70(container);
-    else
-        FUN_142599c20(container);
-
-    container->unk18 = 0;
-
-    if (container->begin != 0) {
-        DAT_142c176f8(container);
-        FUN_142597e80(container, container->begin, container->end);
-        DAT_1465a34c0(container->begin);
-        container->begin = 0;
-        container->end = 0;
-        container->capacity = 0;
+    __forceinline ~Container_142590d70()
+    {
+        if (heap.m_begin == heap.m_end)
+            FUN_142595d70(&heap);
+        else
+            FUN_142599c20(&heap);
+        size = 0;
     }
-}
-catch (...)
+
+    HeapVector heap;
+    unsigned __int64 size;
+};
+
+void FUN_142590d70(Container_142590d70* container)
 {
-    container->unk18 = 0;
+    container->~Container_142590d70();
 }
+
 }   // namespace f4m_142590d70
 
 // @f4 0x142590df0
 namespace f4m_142590df0 {
-extern "C" char DAT_142c176f8[];
-extern "C" char DAT_1465a34c0[];
+
+namespace std {
+class __declspec(dllimport) _Container_base0
+{
+public:
+    void _Orphan_all();
+};
+}
+
+extern void (*DAT_1465a34c0)(void*);
 
 namespace bnet
 {
@@ -1472,14 +1522,34 @@ namespace _impl
 {
 template <class T> struct StdAllocator { };
 
-template <class T, int N, int InlineCapacity, class Allocator>
-struct FixedVector
+// The heap part of the vector: it frees its block when it goes away.
+template <class T>
+struct HeapVector : std::_Container_base0
 {
+    ~HeapVector()
+    {
+        if (m_begin)
+        {
+            _Orphan_all();
+            DAT_1465a34c0(m_begin);
+            m_begin = 0;
+            m_end = 0;
+            m_limit = 0;
+        }
+    }
+
     T* m_begin;
     T* m_end;
     T* m_limit;
+};
+
+template <class T, int N, int InlineCapacity, class Allocator>
+struct FixedVector
+{
+    HeapVector<T> m_heap;
     unsigned __int64 m_size;
     unsigned char m_buffer[N * sizeof(T)];
+
     ~FixedVector();
 };
 } // namespace _impl
@@ -1488,28 +1558,14 @@ struct FixedVector
 // src: PC_PDB_2019 0x142590df0
 bnet::_impl::FixedVector<bnet::Platform, 10, 1, bnet::_impl::StdAllocator<bnet::Platform> >::~FixedVector()
 {
-    try
+    if (m_heap.m_begin != m_heap.m_end)
     {
-        if (m_begin != m_end)
-        {
-            ((void (*)(void*))(*(void**)DAT_142c176f8))(this);
-            m_end = m_begin;
-        }
-        m_size = 0;
-        if (m_begin)
-        {
-            ((void (*)(void*))(*(void**)DAT_142c176f8))(this);
-            ((void (*)(void*))(*(void**)DAT_1465a34c0))(m_begin);
-            m_begin = 0;
-            m_end = 0;
-            m_limit = 0;
-        }
+        m_heap._Orphan_all();
+        m_heap.m_end = m_heap.m_begin;
     }
-    catch (...)
-    {
-        m_size = 0;
-    }
+    m_size = 0;
 }
+
 }   // namespace f4m_142590df0
 
 // @f4 0x142590e60

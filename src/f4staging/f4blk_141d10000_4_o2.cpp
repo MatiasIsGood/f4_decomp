@@ -678,6 +678,16 @@ namespace f4m_141d149c0 {
 extern __declspec(thread) unsigned int DAT_146a8c9c0;
 extern __declspec(thread) unsigned char DAT_146a8d534;
 
+// Sets the thread's memory context and puts the old one back.
+class MemoryContextScope
+{
+public:
+    MemoryContextScope(unsigned int auiContext) : uiPrevious(DAT_146a8c9c0) { DAT_146a8c9c0 = auiContext; }
+    ~MemoryContextScope() { DAT_146a8c9c0 = uiPrevious; }
+
+    unsigned int uiPrevious;
+};
+
 struct BufferCreationRequest
 {
     unsigned char pad[8];
@@ -686,7 +696,7 @@ struct BufferCreationRequest
     unsigned char field3;
 };
 
-extern "C" void* FUN_141d49010(void* creator, const BufferCreationRequest& request, void* data);
+void* FUN_141d49010(void* creator, const BufferCreationRequest& request, void* data);
 
 namespace BSGraphics
 {
@@ -697,30 +707,19 @@ namespace BSGraphics
 // src: PC_PDB_2019 0x141d149c0
 void FUN_141d149c0(BSGraphics::Renderer* self, BSGraphics::DynamicTriShapeData& arDynTriShapeData, unsigned int aDynamicDataSize)
 {
-    unsigned int oldContext;
-    unsigned int* pOld = &oldContext;
-    try
-    {
-        *pOld = DAT_146a8c9c0;
-        DAT_146a8c9c0 = 0x28;
+    MemoryContextScope context(0x28);
 
-        unsigned int stride = (aDynamicDataSize + 15) & ~15u;
-        arDynTriShapeData.DataStride = stride;
+    unsigned int stride = (aDynamicDataSize + 15) & ~15u;
+    arDynTriShapeData.DataStride = stride;
 
-        unsigned int scaled = stride * 5;
-        BufferCreationRequest request;
-        request.field1 = 4;
-        request.field2 = scaled;
-        request.field3 = DAT_146a8d534;
+    unsigned int scaled = stride * 5;
+    BufferCreationRequest request;
+    request.field1 = 4;
+    request.field2 = scaled;
+    request.field3 = DAT_146a8d534;
 
-        arDynTriShapeData.pVB = FUN_141d49010(*(void**)((char*)self + 0x18), request, nullptr);
+    arDynTriShapeData.pVB = FUN_141d49010(*(void**)((char*)self + 0x18), request, nullptr);
 
-        DAT_146a8c9c0 = *pOld;
-    }
-    catch (...)
-    {
-        DAT_146a8c9c0 = *pOld;
-    }
 }
 }   // namespace f4m_141d149c0
 

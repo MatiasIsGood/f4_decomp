@@ -454,10 +454,15 @@ struct Base_FUN_1425f25c0
     ~Base_FUN_1425f25c0();
 };
 
-struct Holder_1425f1c60
+struct EntryBase_1425f1c60
 {
     char pad00[0x10];
     Base_FUN_1425f25c0 base;        // 0x10
+    ~EntryBase_1425f1c60() {}
+};
+
+struct Holder_1425f1c60 : EntryBase_1425f1c60
+{
     uint64_t count;                 // 0x88
     Elem_FUN_1425ed7e0* items;      // 0x90
 

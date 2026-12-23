@@ -461,11 +461,12 @@ namespace BSPlatform
 // @f4 0x142573ab0
 #pragma push_macro("_VARIADIC_MAX")
 namespace f4m_142573ab0 {
+enum BNetResult {};
 #define _VARIADIC_MAX 10
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142573ab0;
+typedef std::function<void(BNetResult, uint64_t)> Fn_142573ab0;
 
 } // namespace BSPlatform
 
@@ -504,11 +505,12 @@ uint64_t Platform_142573ab0::GetLegalDocumentsListAsync(bool bArg, Fn_t cb) {
 // @f4 0x142573bc0
 #pragma push_macro("_VARIADIC_MAX")
 namespace f4m_142573bc0 {
+enum BNetResult {};
 #define _VARIADIC_MAX 10
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142573bc0;
+typedef std::function<void(BNetResult, uint64_t)> Fn_142573bc0;
 
 } // namespace BSPlatform
 
@@ -622,11 +624,12 @@ namespace BSPlatform
 // @f4 0x142573ec0
 #pragma push_macro("_VARIADIC_MAX")
 namespace f4m_142573ec0 {
+enum BNetResult {};
 #define _VARIADIC_MAX 10
 
 namespace BSPlatform {
 
-typedef std::function<void(int32_t, uint64_t)> Fn_142573ec0;
+typedef std::function<void(BNetResult, uint64_t)> Fn_142573ec0;
 
 } // namespace BSPlatform
 

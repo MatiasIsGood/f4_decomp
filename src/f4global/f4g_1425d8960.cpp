@@ -57,7 +57,6 @@ struct Lambda
     InnerFunction kCallback;
 };
 
-extern const void* const DAT_143048cb8;
 
 template <class T>
 struct Alloc
@@ -75,12 +74,18 @@ struct Alloc
     }
 };
 
-struct FuncImpl
+struct ImplBase
 {
-    __forceinline FuncImpl(const Lambda& val, const Alloc<FuncImpl>& ax = Alloc<FuncImpl>()) : vtbl(&DAT_143048cb8), _Callee(val), _Myal(ax) {}
+    __forceinline ImplBase() {}
+    virtual ~ImplBase();
+};
+
+struct FuncImpl : ImplBase
+{
+    virtual ~FuncImpl();
+    __forceinline FuncImpl(const Lambda& val, const Alloc<FuncImpl>& ax = Alloc<FuncImpl>()) : _Callee(val), _Myal(ax) {}
     FuncBase* FUN_1425d8960(void* _Where);
 
-    const void* const* vtbl;
     Lambda _Callee;
     Alloc<FuncImpl> _Myal;
 };

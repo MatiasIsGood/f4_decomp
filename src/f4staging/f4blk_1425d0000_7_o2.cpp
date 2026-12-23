@@ -144,19 +144,22 @@ class BSTArray;
 typedef BSTArray<BSPlatform::BSCreation, BSTArrayHeapAllocator> CreationList;
 typedef std::function<void(BSPlatform::BNetResult, uint64_t, const CreationList&)> CreationListCallback;
 
-// src: RTTI, Creation Club callback vtable.
-extern const void* const DAT_143048cb8;
-
 // src: reasoned name, the type-erased callable and its captures.
-struct CreationClubCallbackImpl {
-    const void* vtable;
+struct CallbackImplBase {
+    CallbackImplBase() {}
+    virtual ~CallbackImplBase();
+};
+
+struct CreationClubCallbackImpl : CallbackImplBase {
+    virtual ~CreationClubCallbackImpl();
+
     BSPlatform::BSCreationClubManager* receiver;
     CreationListCallback continuation;
     std::allocator<CreationClubCallbackImpl> allocator;
 
     inline CreationClubCallbackImpl(const CreationClubCallbackImpl& source,
         const std::allocator<CreationClubCallbackImpl>& allocator)
-        : vtable(&DAT_143048cb8), receiver(source.receiver), continuation(source.continuation),
+        : receiver(source.receiver), continuation(source.continuation),
           allocator(allocator)
     {
     }

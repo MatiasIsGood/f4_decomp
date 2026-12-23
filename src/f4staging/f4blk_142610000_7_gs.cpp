@@ -311,6 +311,37 @@ public:
 };
 typedef CallbackBind<Callback<unsigned long long, HttpResponseInfo>, ChunkedUploadFlow> Completion;
 
+struct OwnedRequest {
+    UploadJob *job;
+    void (*destroy)(void *);
+    UploadJob *Release() {
+        UploadJob *p = job;
+        job = 0;
+        return p;
+    }
+    OwnedRequest() : job(0), destroy(0) {}
+    void Reset() {
+        if (destroy)
+            destroy(job);
+        job = 0;
+        destroy = 0;
+    }
+    // Release the previous request before taking ownership of the new one.
+    OwnedRequest &operator=(OwnedRequest &&other) {
+        Reset();
+        destroy = other.destroy;
+        other.destroy = 0;
+        job = other.job;
+        other.job = 0;
+        return *this;
+    }
+    ~OwnedRequest() {
+        if (destroy)
+            destroy(job);
+        job = 0;
+    }
+};
+
 struct OwnedJob {
     UploadJob *job;
     void (*destroy)(void *);
@@ -420,8 +451,8 @@ struct Link {
 
 extern void FUN_1425ddfd0(Lock *);
 extern void FUN_1425ddfe0(Lock *);
-extern OwnedJob FUN_1425e0700(UploadRequest *);
-extern OwnedJob FUN_142647d80(OwnedJob &&, JobOptions);
+extern OwnedRequest FUN_1425e0700(UploadRequest *);
+extern OwnedJob FUN_142647d80(OwnedRequest &&, JobOptions);
 extern UploadRequest *FUN_142615b00(UploadSession *, const UploadDestination &, const char *const &, const unsigned long long &,
                                     const unsigned long long &, const unsigned char *const &, const unsigned long long &,
                                     const CbBase_142697a10 &);

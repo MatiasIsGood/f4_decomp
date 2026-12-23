@@ -1368,14 +1368,14 @@ public:
     typedef void (*Deleter)(T*);
 
     UniquePtr() : m_ptr(0), m_deleter(0) {}
-    UniquePtr(UniquePtr& rhs) : m_ptr(0), m_deleter(0)
+    __forceinline void Take(UniquePtr& rhs)
     {
-        Deleter d = rhs.m_deleter;
+        auto takenDeleter = rhs.m_deleter;
         rhs.m_deleter = 0;
-        m_deleter = d;
-        T* p = rhs.m_ptr;
+        m_deleter = takenDeleter;
+        auto takenPtr = rhs.m_ptr;
         rhs.m_ptr = 0;
-        m_ptr = p;
+        m_ptr = takenPtr;
     }
     ~UniquePtr()
     {
@@ -1418,7 +1418,8 @@ template <>
 template <>
 void Callback<UniquePtr<AccountResult>, AccountAuthenticationStatus>::DefaultData<UniquePtr<AccountResult> >()
 {
-    UniquePtr<AccountResult> old(m_data);
+    UniquePtr<AccountResult> old;
+    old.Take(m_data);
     old.reset();
 }
 

@@ -396,6 +396,24 @@ struct TaskPtr142620370
     TaskDeleter142620370 pDeleter;
 };
 
+// The same handle, seen through its base type.
+struct TaskBasePtr142620370
+{
+    TaskBasePtr142620370(TaskPtr142620370& other) : pTask(other.pTask), pDeleter(other.pDeleter)
+    {
+        other.pTask = 0;
+        other.pDeleter = 0;
+    }
+    ~TaskBasePtr142620370()
+    {
+        if (pDeleter)
+            pDeleter(pTask);
+    }
+
+    Task142620370* pTask;
+    TaskDeleter142620370 pDeleter;
+};
+
 class TaskFactory142620370
 {
 public:
@@ -412,7 +430,7 @@ public:
     virtual void v00();
     virtual void v08();
     virtual void v10();
-    virtual void Submit(TaskPtr142620370& arTask);
+    virtual void Submit(TaskBasePtr142620370& arTask);
 };
 
 class Job142620370
@@ -441,7 +459,7 @@ void Job142620370::FUN_142620370(void* apArg)
         TaskPtr142620370 task = pFactory->Create();
         task.pTask->pArg = apArg;
         OnStart(apArg);
-        TaskPtr142620370 moved(task);
+        TaskBasePtr142620370 moved(task);
         if (pExecutor)
             pExecutor->Submit(moved);
         else

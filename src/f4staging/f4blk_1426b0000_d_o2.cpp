@@ -1477,8 +1477,7 @@ UniquePtr<BaseCallback> UniquePtr<AccountCallback>::StaticCast<BaseCallback, Acc
     UniquePtr<AccountCallback>&& src, void (*deleter)(BaseCallback*))
 {
     UniquePtr<AccountCallback> owner(static_cast<UniquePtr<AccountCallback>&&>(src));
-    UniquePtr<BaseCallback> result(static_cast<BaseCallback*>(owner.Release()), deleter);
-    return result;
+    return UniquePtr<BaseCallback>(static_cast<BaseCallback*>(owner.Release()), deleter);
 }
 }
 }   // namespace f4m_1426bdcf0

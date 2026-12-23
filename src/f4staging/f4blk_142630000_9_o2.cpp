@@ -619,6 +619,7 @@ struct Guard
 {
     Callback first;
     Callback second;
+    Guard() : first(NULL), second(NULL) {}
 
     ~Guard()
     {
@@ -644,12 +645,12 @@ struct Entry
 
 void FUN_142639900(Object* object, Entry* entry)
 {
-    Guard guard;
     object->flag010 = 1;
     Callback newFirst = entry->unknown000;
     Callback newSecond = entry->unknown008;
     entry->unknown000 = NULL;
     entry->unknown008 = NULL;
+    Guard guard;
     Callback oldSecond = object->unknown020;
     object->unknown020 = newSecond;
     guard.second = oldSecond;

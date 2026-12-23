@@ -13,21 +13,35 @@ struct Base
     virtual Base *clone(Base *outer);
 };
 
-struct Inner
+struct InnerBase
 {
+    ~InnerBase();
+
     char pad0[0x18];
     Base *member;     // +0x18
 };
 
-struct Guard
+struct Inner : InnerBase
 {
-    void *p;
-    Guard(void *v) { p = v; }
-    ~Guard() { p = 0; }
+    __forceinline Inner(const Inner &src)
+    {
+        Base *m = src.member;
+        if (!m)
+            member = 0;
+        else
+        {
+            if (m == (Base *)&src)
+                member = m->clone((Base *)this);
+            else
+                member = m->clone(0);
+        }
+    }
 };
 
 struct Outer
 {
+    __forceinline Outer(void *aHeader, const Inner &src) : header(aHeader), inner(src) {}
+
     void *header;     // +0
     Inner inner;      // +8
 };
@@ -35,77 +49,61 @@ struct Outer
 // src: reasoned (copy constructor of a derived object holding a cloned pointer)
 Outer *FUN_1425ca250(Outer *dst, void *header, Inner *src)
 {
-    dst->header = header;
-
-    Inner *d = &dst->inner;
-    Guard guard(d);
-
-    Base *m = src->member;
-
-    if (!m)
-    {
-        d->member = 0;
-    }
-    else
-    {
-        if (m == (Base *)src)
-            d->member = m->clone((Base *)d);
-        else
-            d->member = m->clone(0);
-    }
-
+    dst->Outer::Outer(header, *src);
     return dst;
 }
 }   // namespace f4m_1425ca250
 
 // @f4 0x1425ca430
 namespace f4m_1425ca430 {
-struct Base
+
+struct FunctionImpl
 {
-    virtual Base *clone(Base *outer);
+    virtual FunctionImpl* Clone(void* space);
+};
+
+// The stored call; its base is what gets destroyed when a clone throws.
+struct FunctionBase
+{
+    FunctionBase() {}
+    ~FunctionBase();
+
+    char space[0x18];
+    FunctionImpl* impl;
+};
+
+struct Function : FunctionBase
+{
+    __forceinline Function(const Function& other)
+    {
+        if (!other.impl)
+            impl = 0;
+        else if (other.impl == (FunctionImpl*)&other)
+            impl = other.impl->Clone(this);
+        else
+            impl = other.impl->Clone(0);
+    }
 };
 
 struct Holder
 {
-    char pad0[0x18];
-    Base *member;     // +0x18
-    void *tail;       // +0x20
-};
+    Function function;
+    void* tail;
 
-struct Guard
-{
-    void *p;
-    Guard(void *v) { p = v; }
-    ~Guard() { p = 0; }
+    __forceinline Holder(const Function& aFunction, void* const& aTail) : function(aFunction), tail(aTail) {}
 };
 
 // src: reasoned (copy constructor of an object holding a cloned pointer member)
-Holder *FUN_1425ca430(Holder *dst, Holder *src, void *const *tail)
+Holder* FUN_1425ca430(Holder* dst, Holder* src, void* const* tail)
 {
-    Guard guard(dst);
-    Base *m = src->member;
-
-    if (!m)
-    {
-        dst->member = 0;
-    }
-    else
-    {
-        if (m == (Base *)src)
-            dst->member = m->clone((Base *)dst);
-        else
-            dst->member = m->clone(0);
-    }
-
-    dst->tail = *tail;
-
+    dst->Holder::Holder(src->function, *tail);
     return dst;
 }
+
 }   // namespace f4m_1425ca430
 
 // @f4 0x1425ca730
 namespace f4m_1425ca730 {
-extern "C" void* DAT_143048cf8[];
 
 namespace BSPlatform {
 enum BNetResult {
@@ -115,9 +113,8 @@ struct BSCreation;
 }
 
 struct CreationCallbackBase {
-    void* vftable;
-    CreationCallbackBase() : vftable(DAT_143048cf8) {}
-    ~CreationCallbackBase();
+    CreationCallbackBase() {}
+    virtual ~CreationCallbackBase();
 };
 
 struct CreationCallbackCapture {
@@ -139,6 +136,7 @@ struct FUN_1425d2b00 : public CreationCallbackBase {
     CallableWrapper<CreationCallbackCapture> callee;
 
     FUN_1425d2b00(CreationCallbackCapture&& val, const void* alloc);
+    virtual ~FUN_1425d2b00();
 };
 
 FUN_1425d2b00::FUN_1425d2b00(CreationCallbackCapture&& val, const void* alloc)
@@ -224,21 +222,35 @@ struct Base
     virtual Base *clone(Base *outer);
 };
 
-struct Inner
+struct InnerBase
 {
+    ~InnerBase();
+
     char pad0[0x18];
     Base *member;     // +0x18
 };
 
-struct Guard
+struct Inner : InnerBase
 {
-    void *p;
-    Guard(void *v) { p = v; }
-    ~Guard() { p = 0; }
+    __forceinline Inner(const Inner &src)
+    {
+        Base *m = src.member;
+        if (!m)
+            member = 0;
+        else
+        {
+            if (m == (Base *)&src)
+                member = m->clone((Base *)this);
+            else
+                member = m->clone(0);
+        }
+    }
 };
 
 struct Outer
 {
+    __forceinline Outer(const Outer &src) : header(src.header), inner(src.inner) {}
+
     void *header;     // +0
     Inner inner;      // +8
 };
@@ -246,34 +258,13 @@ struct Outer
 // src: reasoned (copy constructor of a derived object holding a cloned pointer)
 Outer *FUN_1425cac00(Outer *dst, Outer *src)
 {
-    dst->header = src->header;
-
-    Inner *s = &src->inner;
-    Inner *d = &dst->inner;
-
-    Guard guard(d);
-
-    Base *m = s->member;
-
-    if (!m)
-    {
-        d->member = 0;
-    }
-    else
-    {
-        if (m == (Base *)s)
-            d->member = m->clone((Base *)d);
-        else
-            d->member = m->clone(0);
-    }
-
+    dst->Outer::Outer(*src);
     return dst;
 }
 }   // namespace f4m_1425cac00
 
 // @f4 0x1425cace0
 namespace f4m_1425cace0 {
-extern "C" void* DAT_143048cf8[];
 
 namespace BSPlatform {
 enum BNetResult {
@@ -283,9 +274,8 @@ struct BSCreation;
 }
 
 struct CreationCallbackBase {
-    void* vftable;
-    CreationCallbackBase() : vftable(DAT_143048cf8) {}
-    ~CreationCallbackBase();
+    CreationCallbackBase() {}
+    virtual ~CreationCallbackBase();
 };
 
 struct CreationCallbackCapture {
@@ -307,6 +297,7 @@ struct FUN_1425cace0 : public CreationCallbackBase {
     CallableWrapper<CreationCallbackCapture> callee;
 
     FUN_1425cace0(CreationCallbackCapture&& val, const void* alloc);
+    virtual ~FUN_1425cace0();
 };
 
 FUN_1425cace0::FUN_1425cace0(CreationCallbackCapture&& val, const void* alloc)

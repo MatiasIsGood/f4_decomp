@@ -626,6 +626,21 @@ void* FUN_14256bd30()
 
 // @f4 0x14256be00
 namespace f4m_14256be00 {
+// The array's allocator functor for the length of one call.
+template <class A> struct FunctorScope_14256be00
+{
+    FunctorScope_14256be00(A* apAllocator) : functor(apAllocator) {}
+    ~FunctorScope_14256be00() { functor.allocator = 0; }
+    BSTArrayAllocatorFunctor<A> functor;
+};
+
+// The element store is reserved while the functor lives; the item is written after it is gone.
+static __forceinline uint32_t Reserve(BSTArrayHeapAllocator* apAllocator, BSTArrayBase* apBase)
+{
+    FunctorScope_14256be00<BSTArrayHeapAllocator> scope(apAllocator);
+    return apBase->AddUninitialized(scope.functor, apAllocator->capacity, 4);
+}
+
 namespace BSPlatform {
 class BSBNetAccountInfo {
 public:
@@ -652,10 +667,7 @@ void BSPlatform::BSBNetAccountInfo::AcceptLegalDocument(int aiDocumentId)
     }
     BSPlatform::BSBNetAccountInfo::Array* a = &AcceptedLegalDocuments;
     BSTArrayHeapAllocator* alloc = (BSTArrayHeapAllocator*)a;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(alloc);
-    uint32_t index;
-    try { index = a->base.AddUninitialized(functor, a->capacity, 4); }
-    catch (...) { throw; }
+    uint32_t index = Reserve(alloc, &a->base);
     if (index == 0xffffffff) return;
     int* item = (int*)a->data + index;
     if (item) *item = aiDocumentId;

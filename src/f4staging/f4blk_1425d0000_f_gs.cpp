@@ -66,40 +66,41 @@ void __cdecl FUN_1425dfcd0(bnet::InternalUser* pthis, const bnet::User& user)
 namespace f4m_1425dfd90 {
 extern uint8_t* DAT_1466a3978;
 extern uint64_t FUN_14259b740(const char*);
-extern void FUN_142597100(void*);
-extern uint64_t FUN_1425de6b0(void*, void*);
-extern void FUN_142607d90(void*, void*, int, uint64_t);
+
+// The text the request is made from. Its destructor has nothing to do.
+struct RequestText
+{
+    virtual ~RequestText() {}
+
+    uint8_t data[1096];
+};
+
+extern RequestText FUN_1425de6b0(void*);
+
+struct Request;
+extern void FUN_142597100(Request*);
+
+// Sent as soon as it is made.
+struct Request
+{
+    Request(int64_t* a1, int kind, const RequestText& text);
+    ~Request() { FUN_142597100(this); }
+
+    uint8_t data[32];
+};
+
 extern void FUN_1425dfcd0(void*, void*);
 
 void FUN_1425dfd90(int64_t* a1)
 {
     uint64_t s498;
-    try
+    long n = _InterlockedOr((long*)((uint8_t*)(uintptr_t)a1[0] + 0x15d0), 0);
+    if (n == 0 &&
+        DAT_1466a3978 != 0 &&
+        *(char*)(DAT_1466a3978 + 0x1b11c) != 0 &&
+        FUN_14259b740((const char*)(DAT_1466a3978 + 0x1b090)) != 0)
     {
-        long n = _InterlockedOr((long*)((uint8_t*)(uintptr_t)a1[0] + 0x15d0), 0);
-        if (n == 0 &&
-            DAT_1466a3978 != 0 &&
-            *(char*)(DAT_1466a3978 + 0x1b11c) != 0 &&
-            FUN_14259b740((const char*)(DAT_1466a3978 + 0x1b090)) != 0)
-        {
-            uint8_t s488[32];
-            uint8_t s468[1104];
-            uint64_t u6 = 0;
-            try
-            {
-                u6 = FUN_1425de6b0(s468, &s498);
-            }
-            catch (...)
-            {
-                throw;
-            }
-            FUN_142607d90(s488, a1, 0, u6);
-            FUN_142597100(s488);
-        }
-    }
-    catch (...)
-    {
-        throw;
+        Request(a1, 0, FUN_1425de6b0(&s498));
     }
     FUN_1425dfcd0((void*)(uintptr_t)a1[0], (void*)a1);
 }

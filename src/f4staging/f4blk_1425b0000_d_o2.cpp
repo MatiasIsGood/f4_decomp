@@ -846,43 +846,51 @@ Callback_1425bd900::~Callback_1425bd900() {
 
 // @f4 0x1425bd950
 namespace f4m_1425bd950 {
-extern const unsigned char DAT_143045ae8[];
-extern const unsigned char DAT_143038348[];
-
-extern "C" void FUN_1429372a8(void* base, unsigned __int64 size, int count, void (*dtor)(void*)) throw();
-extern "C" void FUN_1425be470(void* status) throw();
 
 class AccountResult;
 
-class CallbackState
+class BaseCallback
 {
 public:
-    void* vftable;
+    virtual ~BaseCallback() {}
+
     unsigned __int64 m_operationId;
     bool m_dataSet;
+};
+
+class CallbackStatus
+{
+public:
+    char m_data[0x258];
+};
+
+// destroys the elements of an array, last one first
+void FUN_1429372a8(void* base, unsigned __int64 size, int count, void (*dtor)(void*));
+void FUN_1425be470(void* status);
+
+class CallbackState : public BaseCallback
+{
+public:
+    virtual ~CallbackState()
+    {
+        FUN_1429372a8(m_status, sizeof(CallbackStatus), 5, FUN_1425be470);
+        if (m_deleter)
+            m_deleter(m_ptr);
+        m_ptr = nullptr;
+    }
+
     AccountResult* m_ptr;
     void (*m_deleter)(AccountResult*);
     unsigned __int64 m_error;
-    char m_status[5 * 0x258];
+    CallbackStatus m_status[5];
 };
 
 // src: PC_PDB_2019 0x1425bd950
 void FUN_1425bd950(CallbackState* self)
 {
-    self->vftable = (void*)DAT_143045ae8;
-    try
-    {
-        FUN_1429372a8(&self->m_status, 0x258, 5, FUN_1425be470);
-        if (self->m_deleter)
-            self->m_deleter(self->m_ptr);
-        self->m_ptr = nullptr;
-        self->vftable = (void*)DAT_143038348;
-    }
-    catch (...)
-    {
-        self->vftable = (void*)DAT_143038348;
-    }
+    self->CallbackState::~CallbackState();
 }
+
 }   // namespace f4m_1425bd950
 
 // @f4 0x1425bd9d0
@@ -1177,11 +1185,13 @@ void FUN_1425bdb90(Vector3P* apThis)
 
 // @f4 0x1425bdbd0
 namespace f4m_1425bdbd0 {
+// src: PC_PDB_2019 0x1425bdbd0
+
 namespace std {
-class _Container_base0
+class __declspec(dllimport) _Container_base0
 {
 public:
-    __declspec(dllimport) void _Orphan_all();
+    void _Orphan_all();
 };
 }
 
@@ -1189,58 +1199,57 @@ extern void (*DAT_1465a34c0)(void*);
 
 namespace bnet {
 namespace _impl {
-
 template <class T> class StdAllocator;
-
 template <class T, size_t N, bool B, class A> class FixedVector;
 
+// The heap part of the vector: it frees its block when it goes away.
+template <class T>
+struct HeapVector : std::_Container_base0
+{
+    ~HeapVector()
+    {
+        if (m_begin)
+        {
+            _Orphan_all();
+            DAT_1465a34c0(m_begin);
+            m_begin = 0;
+            m_end = 0;
+            m_limit = 0;
+        }
+    }
+
+    T* m_begin;
+    T* m_end;
+    T* m_limit;
+};
+
 template <class T, size_t N, bool B>
-class FixedVector<T, N, B, StdAllocator<T> > : public std::_Container_base0
+class FixedVector<T, N, B, StdAllocator<T> >
 {
 public:
     ~FixedVector();
 
 private:
-    T* m_begin;
-    T* m_end;
-    T* m_capacity;
+    HeapVector<T> m_heap;
     unsigned __int64 m_size;
     unsigned char m_buffer[N * sizeof(T)];
-    volatile unsigned char m_catchFlag;
 };
 
-// src: PC_PDB_2019 0x1425bdbd0
 template <class T, size_t N, bool B>
 FixedVector<T, N, B, StdAllocator<T> >::~FixedVector()
 {
-    try
+    if (m_heap.m_begin != m_heap.m_end)
     {
-        if (m_begin != m_end)
-        {
-            _Orphan_all();
-            m_end = m_begin;
-        }
-        m_size = 0;
-        if (m_begin != nullptr)
-        {
-            _Orphan_all();
-            DAT_1465a34c0(m_begin);
-            m_begin = nullptr;
-            m_end = nullptr;
-            m_capacity = nullptr;
-        }
+        m_heap._Orphan_all();
+        m_heap.m_end = m_heap.m_begin;
     }
-    catch (...)
-    {
-        (void)m_catchFlag;
-        throw;
-    }
+    m_size = 0;
 }
 
 template class FixedVector<int, 16, 1, StdAllocator<int> >;
+}
+}
 
-}
-}
 }   // namespace f4m_1425bdbd0
 
 // @f4 0x1425bdc40

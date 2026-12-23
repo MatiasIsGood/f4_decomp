@@ -80,69 +80,56 @@ extern "C" void FUN_14268d080(FUN_1426649e0_Struct* self, FUN_1426649e0_Struct* 
 
 // @f4 0x14268d0e0
 namespace f4m_14268d0e0 {
+
+extern void (*DAT_1465a34c0)(void* handle);
+
+struct Details {
+    ~Details();
+
+    char data[0x250];
+};
+
+struct HandleBuffer {
+    ~HandleBuffer()
+    {
+        if (handle) {
+            DAT_1465a34c0(handle);
+            handle = 0;
+            end = 0;
+            capacity = 0;
+        }
+    }
+
+    void* handle;
+    void* end;
+    void* capacity;
+};
+
+struct Element {
+    ~Element()
+    {
+        if (active)
+            active = false;
+    }
+
+    uint64_t unk00;
+    HandleBuffer buffer;    // +0x8
+    char unk20[0x18];
+    Details details;        // +0x38
+    char unk288[8];
+    bool active;            // +0x290
+};
+
 // src: PC_PDB_2019 0x14268d0e0
 // Drops the owning flag of the block, releases the counted handle it carries and then hands the
 // block's own allocation back to the allocator slot and clears the three bookkeeping pointers.
 // If releasing the handle throws, the block's allocation is given back before the throw continues.
-
-struct CountedHandle;
-
-void FUN_142612120(CountedHandle* handle);
-
-extern "C" void (*DAT_1465a34c0)(void*);
-
-// A handle holding one counted object; the reference count sits at +0x238.
-struct CountedHandle
+void FUN_14268d0e0(void* pContext, Element* pBlock)
 {
-	unsigned char abReserved[0x238];
-	unsigned int uiRefCount;
-};
-
-// Text block with its allocation, plus the handle and the flag guarding reentrant release.
-struct OwnedTextBlock
-{
-	void* pText;
-	void* pAlloc;
-	void* pItem;
-	void* pEnd;
-	unsigned char abReserved0x20[0x18];
-	CountedHandle handle;
-	unsigned char abReserved0x274[0x1c];
-	unsigned char bReleasing;
-};
-
-void FUN_14268d0e0(void* pContext, OwnedTextBlock* pBlock)
-{
-	if (!pBlock)
-	{
-		return;
-	}
-	try
-	{
-		if (pBlock->bReleasing)
-		{
-			pBlock->bReleasing = 0;
-		}
-		FUN_142612120(&pBlock->handle);
-	}
-	catch (...)
-	{
-		if (pBlock->pAlloc)
-		{
-			DAT_1465a34c0(pBlock->pAlloc);
-			pBlock->pAlloc = 0;
-		}
-		throw;
-	}
-	void* pAlloc = pBlock->pAlloc;
-	if (pAlloc)
-	{
-		DAT_1465a34c0(pAlloc);
-		pBlock->pAlloc = 0;
-		pBlock->pItem = 0;
-		pBlock->pEnd = 0;
-	}
+    if (pBlock)
+        pBlock->~Element();
 }
+
 }   // namespace f4m_14268d0e0
 
 // @f4 0x14268d510

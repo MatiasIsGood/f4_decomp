@@ -592,20 +592,19 @@ struct _Func_impl {
     virtual _Func_impl *_Copy(void *where) const = 0;
 };
 
-struct _Func_allocator {
-    _Func_allocator() {}
-    ~_Func_allocator();
-};
-
-template <class Signature>
-class function {
-public:
-    function(const function &other);
-    ~function() {}
+// what a function holds: the target, in place or on the heap
+struct _Func_class {
+    ~_Func_class();
 
     char space[0x18];
     _Func_impl *_Impl;
-    _Func_allocator _Alloc;
+};
+
+template <class Signature>
+class function : public _Func_class {
+public:
+    function(const function &other);
+    ~function() {}
 };
 
 template <class Signature>
@@ -647,20 +646,19 @@ struct _Func_impl {
     virtual _Func_impl *_Copy(void *where) const = 0;
 };
 
-struct _Func_allocator {
-    _Func_allocator() {}
-    ~_Func_allocator();
-};
-
-template <class Signature>
-class function {
-public:
-    function(const function &other);
-    ~function() {}
+// what a function holds: the target, in place or on the heap
+struct _Func_class {
+    ~_Func_class();
 
     char space[0x18];
     _Func_impl *_Impl;
-    _Func_allocator _Alloc;
+};
+
+template <class Signature>
+class function : public _Func_class {
+public:
+    function(const function &other);
+    ~function() {}
 };
 
 template <class Signature>
@@ -702,20 +700,19 @@ struct _Func_impl {
     virtual _Func_impl *_Copy(void *where) const = 0;
 };
 
-struct _Func_allocator {
-    _Func_allocator() {}
-    ~_Func_allocator();
-};
-
-template <class Signature>
-class function {
-public:
-    function(const function &other);
-    ~function() {}
+// what a function holds: the target, in place or on the heap
+struct _Func_class {
+    ~_Func_class();
 
     char space[0x18];
     _Func_impl *_Impl;
-    _Func_allocator _Alloc;
+};
+
+template <class Signature>
+class function : public _Func_class {
+public:
+    function(const function &other);
+    ~function() {}
 };
 
 template <class Signature>
@@ -789,20 +786,19 @@ struct _Func_impl {
     virtual _Func_impl *_Copy(void *where) const = 0;
 };
 
-struct _Func_allocator {
-    _Func_allocator() {}
-    ~_Func_allocator();
-};
-
-template <class Signature>
-class function {
-public:
-    function(const function &other);
-    ~function() {}
+// what a function holds: the target, in place or on the heap
+struct _Func_class {
+    ~_Func_class();
 
     char space[0x18];
     _Func_impl *_Impl;
-    _Func_allocator _Alloc;
+};
+
+template <class Signature>
+class function : public _Func_class {
+public:
+    function(const function &other);
+    ~function() {}
 };
 
 template <class Signature>
@@ -844,20 +840,19 @@ struct _Func_impl {
     virtual _Func_impl *_Copy(void *where) const = 0;
 };
 
-struct _Func_allocator {
-    _Func_allocator() {}
-    ~_Func_allocator();
-};
-
-template <class Signature>
-class function {
-public:
-    function(const function &other);
-    ~function() {}
+// what a function holds: the target, in place or on the heap
+struct _Func_class {
+    ~_Func_class();
 
     char space[0x18];
     _Func_impl *_Impl;
-    _Func_allocator _Alloc;
+};
+
+template <class Signature>
+class function : public _Func_class {
+public:
+    function(const function &other);
+    ~function() {}
 };
 
 template <class Signature>
@@ -899,20 +894,19 @@ struct _Func_impl {
     virtual _Func_impl *_Copy(void *where) const = 0;
 };
 
-struct _Func_allocator {
-    _Func_allocator() {}
-    ~_Func_allocator();
-};
-
-template <class Signature>
-class function {
-public:
-    function(const function &other);
-    ~function() {}
+// what a function holds: the target, in place or on the heap
+struct _Func_class {
+    ~_Func_class();
 
     char space[0x18];
     _Func_impl *_Impl;
-    _Func_allocator _Alloc;
+};
+
+template <class Signature>
+class function : public _Func_class {
+public:
+    function(const function &other);
+    ~function() {}
 };
 
 template <class Signature>
@@ -954,20 +948,19 @@ struct _Func_impl {
     virtual _Func_impl *_Copy(void *where) const = 0;
 };
 
-struct _Func_allocator {
-    _Func_allocator() {}
-    ~_Func_allocator();
-};
-
-template <class Signature>
-class function {
-public:
-    function(const function &other);
-    ~function() {}
+// what a function holds: the target, in place or on the heap
+struct _Func_class {
+    ~_Func_class();
 
     char space[0x18];
     _Func_impl *_Impl;
-    _Func_allocator _Alloc;
+};
+
+template <class Signature>
+class function : public _Func_class {
+public:
+    function(const function &other);
+    ~function() {}
 };
 
 template <class Signature>
@@ -1009,20 +1002,19 @@ struct _Func_impl {
     virtual _Func_impl *_Copy(void *where) const = 0;
 };
 
-struct _Func_allocator {
-    _Func_allocator() {}
-    ~_Func_allocator();
-};
-
-template <class Signature>
-class function {
-public:
-    function(const function &other);
-    ~function() {}
+// what a function holds: the target, in place or on the heap
+struct _Func_class {
+    ~_Func_class();
 
     char space[0x18];
     _Func_impl *_Impl;
-    _Func_allocator _Alloc;
+};
+
+template <class Signature>
+class function : public _Func_class {
+public:
+    function(const function &other);
+    ~function() {}
 };
 
 template <class Signature>

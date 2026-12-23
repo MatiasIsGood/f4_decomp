@@ -315,38 +315,37 @@ void FUN_142651550(void* apArg1)
 
 // @f4 0x142651580
 namespace f4m_142651580 {
-struct CallbackHolder_142651580
-{
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-};
 
 extern void (*DAT_1465a34c0)(void*);
+
+struct OwnedPointer
+{
+    ~OwnedPointer()
+    {
+        if (release)
+            release(pointer);
+        pointer = 0;
+    }
+
+    void* pointer;
+    void (*release)(void*);
+};
+
+struct CallbackHolder_142651580
+{
+    OwnedPointer owner;
+    OwnedPointer callback;
+};
 
 void FUN_142651580(CallbackHolder_142651580* holder)
 {
     if (holder == 0) {
         return;
     }
-
-    try {
-        if (holder->unk18 != 0) {
-            ((void (*)(void*))holder->unk18)(holder->unk10);
-        }
-        holder->unk10 = 0;
-        if (holder->unk08 != 0) {
-            ((void (*)(void*))holder->unk08)(holder->unk00);
-        }
-        holder->unk00 = 0;
-    } catch (...) {
-        DAT_1465a34c0(holder);
-        throw;
-    }
-
+    holder->~CallbackHolder_142651580();
     DAT_1465a34c0(holder);
 }
+
 }   // namespace f4m_142651580
 
 // @f4 0x1426515e0

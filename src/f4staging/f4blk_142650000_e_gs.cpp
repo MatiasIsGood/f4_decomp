@@ -298,9 +298,7 @@ namespace bnet
     QueryString FUN_14265e9f0(const char* apAccount);
 
     class BaseHttpRequest;
-    class HttpRequestResendVerification;
-    void FUN_14264c750(HttpRequestResendVerification* apThis, int aeKind, const Session* apSession, const char* apUrl,
-        int aiFlags, const ResendVerificationCallback& akCallback, bool abFlag);
+    class HttpRequestResendVerification_FUN_14264c750;
     void FUN_14267e850(BaseHttpRequest* apThis);
 
     class __declspec(novtable) BaseHttpRequest
@@ -310,17 +308,14 @@ namespace bnet
     };
 
     // HttpRequest<Callback<...>> (its own name is not in the symbol map)
-    class __declspec(novtable) HttpRequestResendVerification : public BaseHttpRequest
+    class __declspec(novtable) HttpRequestResendVerification_FUN_14264c750 : public BaseHttpRequest
     {
     public:
-        HttpRequestResendVerification(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
-            const ResendVerificationCallback& akCallback, bool abFlag)
-        {
-            FUN_14264c750(this, aeKind, apSession, apUrl, aiFlags, akCallback, abFlag);
-        }
+        HttpRequestResendVerification_FUN_14264c750(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
+            const ResendVerificationCallback& akCallback, bool abFlag);
     };
 
-    class CheckEmailRequest : public HttpRequestResendVerification
+    class CheckEmailRequest : public HttpRequestResendVerification_FUN_14264c750
     {
     public:
         CheckEmailRequest(const Session* apSession, const char* apAccount,
@@ -330,7 +325,7 @@ namespace bnet
 
     CheckEmailRequest::CheckEmailRequest(const Session* apSession, const char* apAccount,
         const ResendVerificationCallback& akCallback) :
-        HttpRequestResendVerification(1, apSession, FUN_14265e9f0(apAccount).c_str(), 0, akCallback, false)
+        HttpRequestResendVerification_FUN_14264c750(1, apSession, FUN_14265e9f0(apAccount).c_str(), 0, akCallback, false)
     {
         FUN_14267e850(this);
     }
@@ -377,9 +372,7 @@ namespace bnet
     QueryString FUN_14265f1c0(const char* apAccount);
 
     class BaseHttpRequest;
-    class HttpRequestResendVerification;
-    void FUN_14260aed0(HttpRequestResendVerification* apThis, int aeKind, const Session* apSession, const char* apUrl,
-        int aiFlags, const ResendVerificationCallback& akCallback, bool abFlag);
+    class HttpRequestResendVerification_FUN_14260aed0;
     void FUN_14267e850(BaseHttpRequest* apThis);
 
     class __declspec(novtable) BaseHttpRequest
@@ -389,17 +382,14 @@ namespace bnet
     };
 
     // HttpRequest<Callback<...>> (its own name is not in the symbol map)
-    class __declspec(novtable) HttpRequestResendVerification : public BaseHttpRequest
+    class __declspec(novtable) HttpRequestResendVerification_FUN_14260aed0 : public BaseHttpRequest
     {
     public:
-        HttpRequestResendVerification(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
-            const ResendVerificationCallback& akCallback, bool abFlag)
-        {
-            FUN_14260aed0(this, aeKind, apSession, apUrl, aiFlags, akCallback, abFlag);
-        }
+        HttpRequestResendVerification_FUN_14260aed0(int aeKind, const Session* apSession, const char* apUrl, int aiFlags,
+            const ResendVerificationCallback& akCallback, bool abFlag);
     };
 
-    class ResendVerificationRequest : public HttpRequestResendVerification
+    class ResendVerificationRequest : public HttpRequestResendVerification_FUN_14260aed0
     {
     public:
         ResendVerificationRequest(const Session* apSession, const char* apAccount,
@@ -409,7 +399,7 @@ namespace bnet
 
     ResendVerificationRequest::ResendVerificationRequest(const Session* apSession, const char* apAccount,
         const ResendVerificationCallback& akCallback) :
-        HttpRequestResendVerification(1, apSession, FUN_14265f1c0(apAccount).c_str(), 0, akCallback, false)
+        HttpRequestResendVerification_FUN_14260aed0(1, apSession, FUN_14265f1c0(apAccount).c_str(), 0, akCallback, false)
     {
         FUN_14267e850(this);
     }

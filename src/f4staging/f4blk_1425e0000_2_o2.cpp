@@ -208,47 +208,48 @@ FixedVectorImpl2_1425e2780::FixedVectorImpl2_1425e2780()
 
 // @f4 0x1425e27c0
 namespace f4m_1425e27c0 {
+
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer
+{
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
+
+    void Clear() { last = first; }
+
+    char* first;
+    char* last;
+    char* end;
+};
+
 namespace bnet {
 namespace _impl {
-
-template <typename T>
-class StdAllocator {
-};
+template <class T> class StdAllocator {};
 
 namespace _detail {
-
-class FixedStringBase {
+template <class C, int N, int A, int B, class Alloc>
+class FixedString
+{
 public:
-    FixedStringBase() {
-        memset(this, 0, 0x21);
+    FixedString(const char* text) : m_length(0)
+    {
+        m_buffer[0] = 0;
+        m_data.Clear();
+        Append(text);
     }
-    ~FixedStringBase();
+    void Append(const char* text);
 
-    char* m_begin;
-    char* m_end;
-    uint64_t m_c;
-    uint64_t m_d;
-    uint8_t m_e;
+    TextBuffer m_data;      // +0x0
+    uint64_t m_length;      // +0x18
+    char m_buffer[N];       // +0x20
 };
 
-template <typename CharT, int N, int A, int B, typename Alloc>
-class FixedString : public FixedStringBase {
-public:
-    FixedString(const CharT* str);
+template FixedString<char, 10, 1, 1, StdAllocator<char>>::FixedString(const char*);
+}  // namespace _detail
+}  // namespace _impl
+}  // namespace bnet
 
-private:
-    void Append(const CharT* str);
-};
-
-} // namespace _detail
-} // namespace _impl
-} // namespace bnet
-
-// src: reasoned (bnet FixedString constructor)
-bnet::_impl::_detail::FixedString<char, 10, 1, 1, bnet::_impl::StdAllocator<char>>::FixedString(const char* str) {
-    m_end = m_begin;
-    Append(str);
-}
 }   // namespace f4m_1425e27c0
 
 // @f4 0x1425e28a0

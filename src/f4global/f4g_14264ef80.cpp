@@ -3,7 +3,6 @@
 // FUN_14264ef80  // src: reasoned
 
 void FreeDefaultAlignedAllocation(void*);
-extern char DAT_143045de8[];
 
 namespace bnet {
 
@@ -38,7 +37,6 @@ public:
 };
 
 template<class T, class U> Callback<T,U>::~Callback() {
-    *(char**)this = DAT_143045de8;
     if (m_fn) m_fn(m_arg);
     m_arg = 0;
 }

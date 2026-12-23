@@ -1961,9 +1961,11 @@ void FUN_142b45a50()
 
 // @f4 0x142b45a60
 namespace f4m_142b45a60 {
-extern unsigned char DAT_142c4bb83[];
 
-void FUN_1402627d0(void*, const char*, uint64_t);
+extern const char DAT_142c4bb83[];
+
+struct String;
+void FUN_1402627d0(String*, const char*, uint64_t);
 void FUN_1401d1040(void*);
 void FUN_1401d0ef0(void*, char**);
 void FUN_140003110(void*);
@@ -1973,8 +1975,28 @@ namespace std
     __declspec(dllimport) unsigned int __cdecl _Random_device();
 }
 
-struct StringStorage
+struct String
 {
+    __forceinline String(const char* text, uint64_t length)
+    {
+        capacity = 15;
+        size = 0;
+        buffer[0] = '\0';
+        FUN_1402627d0(this, text, length);
+    }
+    ~String()
+    {
+        if (capacity >= 16)
+        {
+            char* block = heap;
+            int64_t allocator;
+            FUN_1401d1040(&allocator);
+            FUN_1401d0ef0(&allocator, &heap);
+            FUN_1401d1040(&allocator);
+            FUN_140003110(block);
+        }
+    }
+
     union
     {
         char buffer[16];
@@ -1986,38 +2008,8 @@ struct StringStorage
 
 void FUN_142b45a60()
 {
-    StringStorage text;
-    int64_t allocator;
-
-    text.capacity = 15;
-    text.size = 0;
-    text.buffer[0] = '\0';
-
-    try
-    {
-        FUN_1402627d0(&text, reinterpret_cast<const char*>(DAT_142c4bb83), 0);
-    }
-    catch (...)
-    {
-        throw;
-    }
-
-    try
-    {
-        std::_Random_device();
-    }
-    catch (...)
-    {
-        throw;
-    }
-
-    if (text.capacity >= 16)
-    {
-        char* heap = text.heap;
-        FUN_1401d1040(&allocator);
-        FUN_1401d0ef0(&allocator, &text.heap);
-        FUN_1401d1040(&allocator);
-        FUN_140003110(heap);
-    }
+    String text(DAT_142c4bb83, 0);
+    std::_Random_device();
 }
+
 }   // namespace f4m_142b45a60

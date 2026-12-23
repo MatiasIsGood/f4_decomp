@@ -29,6 +29,14 @@ protected:
     }
 };
 
+// The array's allocator functor for the length of one call.
+template <class A> struct FunctorScope
+{
+    FunctorScope(A* apAllocator) : functor(apAllocator) {}
+    ~FunctorScope() { functor.allocator = 0; }
+    BSTArrayAllocatorFunctor<A> functor;
+};
+
 template <class T, class Allocator>
 class BSTArray;
 
@@ -43,6 +51,6 @@ public:
 template <>
 BSTArray<int, BSTArrayHeapAllocator>::BSTArray(unsigned int aiReserveSize)
 {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    InitialReserve(functor, aiReserveSize, sizeof(int));
+    FunctorScope<BSTArrayHeapAllocator> scope(this);
+    InitialReserve(scope.functor, aiReserveSize, sizeof(int));
 }

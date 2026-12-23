@@ -167,17 +167,18 @@ namespace bnet {
 
 // @f4 0x1426436e0
 namespace f4m_1426436e0 {
-extern void* DAT_143057c50[];
 extern "C" void* (*DAT_1465a34b8)(void*);
 
-struct SubObj { unsigned char pad; ~SubObj(); };
+struct HeapBase {
+    HeapBase() {}
+    virtual ~HeapBase();
+};
 
-struct FreeLessHeap {
-    void** vptr;
+struct FreeLessHeap : HeapBase {
+    virtual ~FreeLessHeap();
     void* heap;
     void* source;
     void* current;
-    SubObj sub;
 
     // src: PC_PDB_2019 0x1426436e0
     FreeLessHeap(void* allocator);
@@ -185,7 +186,6 @@ struct FreeLessHeap {
 
 FreeLessHeap::FreeLessHeap(void* allocator)
 {
-    vptr = (void**)DAT_143057c50;
     void* result = DAT_1465a34b8(allocator);
     heap = result;
     source = allocator;
