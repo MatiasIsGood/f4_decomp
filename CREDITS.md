@@ -13,5 +13,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [xwcg](https://github.com/xwcg) | 27,269 | 1,697,211 |
 | [loganfechner](https://github.com/loganfechner) | 5,716 | 1,342,972 |
 | [KKdevo](https://github.com/KKdevo) | 5,157 | 1,131,339 |
+| [dysnasia](https://github.com/dysnasia) | 14,896 | 1,085,301 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
