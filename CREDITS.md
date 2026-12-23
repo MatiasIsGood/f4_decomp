@@ -79,5 +79,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [NomadsReach](https://github.com/NomadsReach) | 68 | 48,515 |
 | [XinSysVTT](https://github.com/XinSysVTT) | 283 | 47,869 |
 | [mabu11798-star](https://github.com/mabu11798-star) | 53 | 41,568 |
+| [SataStrike](https://github.com/SataStrike) | 367 | 38,531 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
