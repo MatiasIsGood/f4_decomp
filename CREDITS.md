@@ -29,5 +29,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [RedMatterGG](https://github.com/RedMatterGG) | 2,232 | 443,966 |
 | [Bazsalanszky](https://github.com/Bazsalanszky) | 1,728 | 443,760 |
 | [cbwpoet7](https://github.com/cbwpoet7) | 1,864 | 388,460 |
+| [MrNob0t](https://github.com/MrNob0t) | 683 | 386,902 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
