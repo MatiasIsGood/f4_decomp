@@ -6,5 +6,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 
 | Contributor | Functions | Bytes |
 |---|---:|---:|
+| [mathisto](https://github.com/mathisto) | 12,617 | 5,582,419 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
