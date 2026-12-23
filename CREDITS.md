@@ -102,5 +102,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [konqiDAM](https://github.com/konqiDAM) | 756 | 9,834 |
 | [sejakav](https://github.com/sejakav) | 34 | 9,831 |
 | [EthanSmallwood](https://github.com/EthanSmallwood) | 100 | 9,359 |
+| [Dannboi](https://github.com/Dannboi) | 14 | 8,237 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
