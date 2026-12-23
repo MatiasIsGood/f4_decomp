@@ -49,5 +49,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [2-CD](https://github.com/2-CD) | 420 | 214,199 |
 | [Benmtturner](https://github.com/Benmtturner) | 141 | 205,283 |
 | [MatiasIsGood](https://github.com/MatiasIsGood) | 664 | 195,584 |
+| [CurtisJ123](https://github.com/CurtisJ123) | 5,000 | 183,414 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
