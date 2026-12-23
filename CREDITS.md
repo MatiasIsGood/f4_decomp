@@ -118,5 +118,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [harrisonfishco](https://github.com/harrisonfishco) | 3 | 1,113 |
 | [Xcat2000](https://github.com/Xcat2000) | 3 | 1,066 |
 | [MisterFourTwenty](https://github.com/MisterFourTwenty) | 1 | 495 |
+| [Bryant-21](https://github.com/Bryant-21) | 5 | 474 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
