@@ -26,5 +26,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [jmaxtedhero-sys](https://github.com/jmaxtedhero-sys) | 7,339 | 556,216 |
 | [adeschene](https://github.com/adeschene) | 1,944 | 555,364 |
 | [SiliconSelf](https://github.com/SiliconSelf) | 1,535 | 534,453 |
+| [RedMatterGG](https://github.com/RedMatterGG) | 2,232 | 443,966 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
