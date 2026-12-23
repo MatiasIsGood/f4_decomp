@@ -100,5 +100,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [Madderose](https://github.com/Madderose) | 15 | 10,790 |
 | [reeeum](https://github.com/reeeum) | 45 | 10,757 |
 | [konqiDAM](https://github.com/konqiDAM) | 756 | 9,834 |
+| [sejakav](https://github.com/sejakav) | 34 | 9,831 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
