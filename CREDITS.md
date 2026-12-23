@@ -84,5 +84,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [Dead-Lemon](https://github.com/Dead-Lemon) | 61 | 36,094 |
 | [LiberatorCR](https://github.com/LiberatorCR) | 182 | 31,241 |
 | [largen-l](https://github.com/largen-l) | 167 | 30,796 |
+| [Cogential](https://github.com/Cogential) | 2,841 | 29,885 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
