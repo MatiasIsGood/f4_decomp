@@ -23,5 +23,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [SamG-Coder](https://github.com/SamG-Coder) | 10,805 | 660,657 |
 | [fo4sf](https://github.com/fo4sf) | 1,100 | 642,050 |
 | [Zalthor](https://github.com/Zalthor) | 296 | 632,587 |
+| [jmaxtedhero-sys](https://github.com/jmaxtedhero-sys) | 7,339 | 556,216 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
