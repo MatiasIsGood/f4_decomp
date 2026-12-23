@@ -95,5 +95,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [HUNK2](https://github.com/HUNK2) | 101 | 21,942 |
 | [lupomancer](https://github.com/lupomancer) | 91 | 19,871 |
 | [vsrd2795](https://github.com/vsrd2795) | 32 | 17,390 |
+| [Samuel-Nankervis](https://github.com/Samuel-Nankervis) | 60 | 16,451 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
