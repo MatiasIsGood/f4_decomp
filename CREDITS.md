@@ -104,5 +104,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [EthanSmallwood](https://github.com/EthanSmallwood) | 100 | 9,359 |
 | [Dannboi](https://github.com/Dannboi) | 14 | 8,237 |
 | [Tharshan-Jeeva](https://github.com/Tharshan-Jeeva) | 18 | 6,825 |
+| [Kaltharos](https://github.com/Kaltharos) | 85 | 6,607 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
