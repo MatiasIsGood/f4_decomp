@@ -1130,58 +1130,59 @@ namespace bnet
     template <> __forceinline void AppendT<0x28>(FixedStringT<0x28>* p, const char* s, uint64_t n) { FUN_1425ab850(p, s, n); }
     template <> __forceinline void AppendT<0xc8>(FixedStringT<0xc8>* p, const char* s, uint64_t n) { FUN_1426715f0(p, s, n); }
 
-    struct FixedStringFields
+    // The heap block of a string, freed when copying the text fails.
+    struct FixedStringBlock
     {
-        char* pBegin;        // 00
-        char* pEnd;          // 08
-        char* pCapacity;     // 10
-        uint64_t uiLength;   // 18
-    };
+        FixedStringBlock() : pBegin(0), pEnd(0), pCapacity(0) {}
+        ~FixedStringBlock();
 
-    struct FixedStringBase : public FixedStringFields
-    {
-        FixedStringBase() { FixedStringFields kZero = { 0, 0, 0, 0 }; *static_cast<FixedStringFields*>(this) = kZero; }
-        ~FixedStringBase();
+        char* pBegin;
+        char* pEnd;
+        char* pCapacity;
     };
 
     template <int N>
-    struct FixedStringT : public FixedStringBase
+    struct FixedStringT
     {
-        FixedStringT(const FixedStringT& arOther)
+        FixedStringT(const FixedStringT& arOther) : uiLength(0)
         {
             cBuffer[0] = 0;
-            pEnd = pBegin;
-            const char* pData = arOther.pBegin;
-            if (arOther.pCapacity == pData)
+            kBlock.pEnd = kBlock.pBegin;
+            const char* pData = arOther.kBlock.pBegin;
+            if (arOther.kBlock.pCapacity == pData)
                 pData = arOther.cBuffer;
             AppendT<N>(this, pData, arOther.uiLength);
         }
         ~FixedStringT();
 
-        char cBuffer[N];     // 20
+        FixedStringBlock kBlock;
+        uint64_t uiLength;
+        char cBuffer[N];
     };
 
-    struct FixedVecBase
+    template <class T>
+    struct FixedVecBlock
     {
-        FixedVecBase() : pBegin(0), pEnd(0), pCapacity(0), pAlloc(0) {}
-        ~FixedVecBase();
+        FixedVecBlock() : pBegin(0), pEnd(0), pCapacity(0) {}
+        ~FixedVecBlock();
 
-        void* pBegin;      // 00
-        void* pEnd;        // 08
-        void* pCapacity;   // 10
-        void* pAlloc;      // 18
+        void* pBegin;
+        void* pEnd;
+        void* pCapacity;
     };
 
     template <class T, int STORAGE>
-    struct FixedVecT : public FixedVecBase
+    struct FixedVecT
     {
-        FixedVecT(const FixedVecT& arOther)
+        FixedVecT(const FixedVecT& arOther) : uiLength(0)
         {
             T::Assign(this, arOther);
         }
         ~FixedVecT();
 
-        uint8_t aInlineStorage[STORAGE];   // 20: the fixed element storage
+        FixedVecBlock<T> kBlock;
+        uint64_t uiLength;
+        uint8_t aInlineStorage[STORAGE];
     };
 }
 

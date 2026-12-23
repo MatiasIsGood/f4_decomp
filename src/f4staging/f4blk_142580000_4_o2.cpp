@@ -683,7 +683,6 @@ class __declspec(dllimport) _Container_base0
 {
 public:
     void _Orphan_all();
-    ~_Container_base0();
 };
 
 }  // namespace std
@@ -697,44 +696,42 @@ class StdAllocator
 };
 
 // src: PDB 1.10.155
-template <unsigned int Size, unsigned int FlagA, unsigned int FlagB, class Allocator,
-          void(__cdecl* AppendFn)(void*, const char*)>
-class FixedString : public std::_Container_base0
+// The heap block of a string or list, freed when anything after it fails.
+template <class T>
+class HeapBlock : public std::_Container_base0
 {
 public:
     void* _Myfirst;
     void* _Mylast;
     void* _Myend;
+
+    HeapBlock() : _Myfirst(nullptr), _Mylast(nullptr), _Myend(nullptr) {}
+    ~HeapBlock();
+};
+
+template <unsigned int Size, unsigned int FlagA, unsigned int FlagB, class Allocator,
+          void(__cdecl* AppendFn)(void*, const char*)>
+class FixedString
+{
+public:
+    HeapBlock<char> m_block;
     unsigned __int64 m_length;
     unsigned char m_buffer[Size];
 
-    FixedString()
+    FixedString() : m_length(0)
     {
-        Init();
+        m_buffer[0] = 0;
+        m_block._Orphan_all();
+        m_block._Mylast = m_block._Myfirst;
     }
-
-    FixedString(const char* text)
+    FixedString(const char* text) : m_length(0)
     {
-        Init();
+        m_buffer[0] = 0;
+        m_block._Orphan_all();
+        m_block._Mylast = m_block._Myfirst;
         AppendFn(this, text);
     }
-
-    ~FixedString()
-    {
-        _Orphan_all();
-    }
-
-private:
-    void Init()
-    {
-        _Myfirst = nullptr;
-        _Mylast = nullptr;
-        _Myend = nullptr;
-        m_length = 0;
-        m_buffer[0] = 0;
-        _Orphan_all();
-        _Mylast = _Myfirst;
-    }
+    ~FixedString();
 };
 
 // src: PDB 1.10.155
@@ -746,39 +743,19 @@ struct PlatformRange
 
 // src: PDB 1.10.155
 template <class T, unsigned int Capacity, unsigned int FlagA, class Allocator>
-class FixedVector : public std::_Container_base0
+class FixedVector
 {
 public:
-    void* _Myfirst;
-    void* _Mylast;
-    void* _Myend;
+    HeapBlock<T> m_block;
     unsigned __int64 m_size;
     unsigned char m_buffer[Capacity * sizeof(T)];
 
-    FixedVector()
+    FixedVector() : m_size(0) {}
+    FixedVector(PlatformRange range) : m_size(0)
     {
-        Init();
-    }
-
-    FixedVector(PlatformRange range)
-    {
-        Init();
         FUN_14258aa10(this, range.first, range.last);
     }
-
-    ~FixedVector()
-    {
-        _Myfirst = nullptr;
-    }
-
-private:
-    void Init()
-    {
-        _Myfirst = nullptr;
-        _Mylast = nullptr;
-        _Myend = nullptr;
-        m_size = 0;
-    }
+    ~FixedVector();
 };
 
 }  // namespace _impl
@@ -814,6 +791,7 @@ public:
     Optional() : m_hasData(false)
     {
     }
+    ~Optional();
 };
 
 // src: PDB 1.10.155
@@ -843,8 +821,8 @@ public:
 // src: PDB 1.10.155
 inline _impl::PlatformRange GetPlatformRange(PlatformVector& platforms)
 {
-    Platform* first = (Platform*)platforms._Myfirst;
-    Platform* last = (Platform*)platforms._Mylast;
+    Platform* first = (Platform*)platforms.m_block._Myfirst;
+    Platform* last = (Platform*)platforms.m_block._Mylast;
     Platform* end;
     if (first != last)
     {

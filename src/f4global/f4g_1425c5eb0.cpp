@@ -22,7 +22,7 @@ struct CategoryIterator {
   ~CategoryIterator() {}
   CategoryIterator(const CategoryIterator &other) : current(other.current) {}
 };
-class Categories : public BSTArray<CreationString, BSTArrayHeapAllocator> {
+class Categories : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
   // The category array uses the same one-pointer iterator return as the other
   // array instantiations.
@@ -205,9 +205,6 @@ using namespace BSPlatform;
 extern void FUN_14256f770(const BSSearchParams *, Categories *);
 extern bool FUN_142576fb0(BSBethesdaPlatform *, uint64_t, BSAsyncRequestBase *);
 extern void FUN_1425c31e0(uint64_t, const char *);
-extern void *DAT_143048620[];
-extern void *DAT_143038348[];
-extern void *DAT_14303b608[];
 struct FixedMessage {
   size_t length;
   char text[0x208];
@@ -218,27 +215,33 @@ struct FixedDetail {
   char text[0x200];
   FixedDetail() : length(0) { text[0] = 0; }
 };
-struct CallbackBase {
-  void **vtable;
-  uint64_t id;
-  bool active;
+// The response and the function that frees it.
+struct ResponseOwner {
   void *response;
   void (*release)(void *);
+  ResponseOwner() : response(0), release(0) {}
+  ~ResponseOwner() {
+    if (release)
+      release(response);
+    response = 0;
+  }
+};
+struct RootCallback {
+  virtual ~RootCallback() {}
+};
+struct CallbackBase : RootCallback {
+  uint64_t id;
+  bool active;
+  ResponseOwner owner;
   void *userData;
   int result, status;
   void *responseMetadata;
   FixedMessage message;
   FixedDetail detail;
   CallbackBase()
-      : id(-1), active(false), response(0), release(0), userData(0), result(-1),
+      : id(-1), active(false), owner(), userData(0), result(-1),
         status(-1) {}
-  ~CallbackBase() {
-    vtable = DAT_14303b608;
-    if (release)
-      release(response);
-    response = 0;
-    vtable = DAT_143038348;
-  }
+  virtual ~CallbackBase() {}
 };
 struct SearchCallback : CallbackBase {
   BSCreationClubManager *manager;
@@ -246,7 +249,6 @@ struct SearchCallback : CallbackBase {
       uint64_t, bnet::UniquePtr<bnet::UgcPagedContentListResult> &&, bnet::BNetError,
       const bnet::HttpResponseInfo &);
   SearchCallback(BSCreationClubManager *self) {
-    vtable = DAT_143048620;
     manager = self;
     onSearch = &BSCreationClubManager::OnSearchCreations;
   }

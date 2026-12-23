@@ -23,7 +23,7 @@ struct CategoryIterator {
   ~CategoryIterator() {}
   CategoryIterator(const CategoryIterator &other) : current(other.current) {}
 };
-class Categories : public BSTArray<ContentString, BSTArrayHeapAllocator> {
+class Categories : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
   // The category array uses the same one-pointer iterator return as the other
   // array instantiations.
@@ -67,20 +67,12 @@ template <size_t N> struct EditString : std::_Container_base0 {
 };
 template <class T> class UniquePtr;
 class UgcCreationResult;
-struct Platforms {
+// The heap block of the platform list.
+struct PlatformBlock {
   int *first, *last, *end;
-  size_t count;
-  int items[10];
-  size_t size() const { return last - first; }
-  size_t capacity() const { return end - first; }
-  bool empty() const { return first == last; }
-  __forceinline Platforms() : first(0), last(0), end(0), count(0) {}
-  __forceinline ~Platforms() {
-    if (first != last) {
-      DAT_142c176f8(this);
-      last = first;
-    }
-    count = 0;
+
+  __forceinline PlatformBlock() : first(0), last(0), end(0) {}
+  __forceinline ~PlatformBlock() {
     if (first) {
       DAT_142c176f8(this);
       DAT_1465a34c0(first);
@@ -88,6 +80,22 @@ struct Platforms {
       last = 0;
       end = 0;
     }
+  }
+};
+
+struct Platforms : PlatformBlock {
+  size_t count;
+  int items[10];
+  size_t size() const { return last - first; }
+  size_t capacity() const { return end - first; }
+  bool empty() const { return first == last; }
+  __forceinline Platforms() : count(0) {}
+  __forceinline ~Platforms() {
+    if (first != last) {
+      DAT_142c176f8(this);
+      last = first;
+    }
+    count = 0;
   }
 };
 
@@ -191,7 +199,7 @@ struct PlatformIterator {
   ~PlatformIterator() {}
   PlatformIterator(const PlatformIterator& other) : current(other.current) {}
 };
-class ContentPlatforms : public BSTArray<BNetPlatform, BSTArrayHeapAllocator> {
+class ContentPlatforms : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
   // Each call returns the current platform pointer through caller storage.
   PlatformIterator FUN_142571b10();
@@ -324,9 +332,6 @@ extern void FUN_14256d3b0(const BSUserContent *, ContentPlatforms *);
 // Registration passes the parent object before the ID and request pointer.
 extern bool FUN_142576fb0(BSBethesdaPlatform *, uint64_t, BSAsyncRequestBase *);
 extern void FUN_1425c31e0(uint64_t, const char *);
-extern void *DAT_14303b2a8[];
-extern void *DAT_143038348[];
-extern void *DAT_14303b270[];
 struct FixedMessage {
   size_t length;
   char text[0x208];
@@ -337,27 +342,33 @@ struct FixedDetail {
   char text[0x200];
   FixedDetail() : length(0) { text[0] = 0; }
 };
-struct CallbackBase {
-  void **vtable;
-  uint64_t id;
-  bool active;
+// The response and the function that frees it.
+struct ResponseOwner {
   void *response;
   void (*release)(void *);
+  ResponseOwner() : response(0), release(0) {}
+  ~ResponseOwner() {
+    if (release)
+      release(response);
+    response = 0;
+  }
+};
+struct RootCallback {
+  virtual ~RootCallback() {}
+};
+struct CallbackBase : RootCallback {
+  uint64_t id;
+  bool active;
+  ResponseOwner owner;
   void *userData;
   int result, status;
   void *responseMetadata;
   FixedMessage message;
   FixedDetail detail;
   CallbackBase()
-      : id(-1), active(false), response(0), release(0), userData(0), result(-1),
+      : id(-1), active(false), owner(), userData(0), result(-1),
         status(-1) {}
-  ~CallbackBase() {
-    vtable = DAT_14303b270;
-    if (release)
-      release(response);
-    response = 0;
-    vtable = DAT_143038348;
-  }
+  virtual ~CallbackBase() {}
 };
 struct CreateCallback : CallbackBase {
   BSModsManager *manager;
@@ -365,7 +376,6 @@ struct CreateCallback : CallbackBase {
       uint64_t, bnet::UniquePtr<bnet::UgcCreationResult> &&,
       bnet::BNetError, const bnet::HttpResponseInfo &);
   CreateCallback(BSModsManager *self) {
-    vtable = DAT_14303b2a8;
     manager = self;
     onCreate = &BSModsManager::OnCreateUGC;
   }

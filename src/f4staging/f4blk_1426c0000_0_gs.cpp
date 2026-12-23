@@ -23,17 +23,28 @@ struct OwnedJob {
         job = 0;
     }
 };
+
+// A job once the flow has taken it in.
+struct FlowJob {
+    void *job;
+    void (*destroy)(void *);
+    ~FlowJob() {
+        if (destroy)
+            destroy(job);
+        job = 0;
+    }
+};
 struct JobOptions {
     void *context;
     JobOptions() : context(0) {}
 };
 struct JobHandle_FUN_1425eede0 {
-    JobHandle_FUN_1425eede0(OwnedJob &&);
+    JobHandle_FUN_1425eede0(FlowJob &&);
     void *job;
     void (*destroy)(void *);
 };
 typedef JobHandle_FUN_1425eede0 JobHandle;
-extern OwnedJob FUN_142647d80(OwnedJob &&, JobOptions);
+extern FlowJob FUN_142647d80(OwnedJob &&, JobOptions);
 
 struct Job {
     virtual ~Job();
@@ -82,6 +93,22 @@ public:
     }
 };
 
+// The account data once it has been taken out of the result.
+template <class T> class AccountPtr {
+public:
+    T *ptr;
+    void (*destroy)(T *);
+    AccountPtr(UniquePtr<T> &&other) : ptr(other.ptr), destroy(other.destroy) {
+        other.ptr = 0;
+        other.destroy = 0;
+    }
+    ~AccountPtr() {
+        if (destroy)
+            destroy(ptr);
+    }
+    // swap-based move assignment: the old object ends up in the source, which is then released
+};
+
 // Texts with a heap buffer released by the game's free function; the three differ in size.
 struct HeapTextA {
     char *heap;
@@ -96,6 +123,16 @@ struct HeapTextB {
     char *heap;
     char body[0x58];
     ~HeapTextB() {
+        if (heap)
+            DAT_1465a34c0(heap);
+    }
+};
+
+// The same for a text of another length.
+struct HeapTextC {
+    char *heap;
+    char body[0x58];
+    ~HeapTextC() {
         if (heap)
             DAT_1465a34c0(heap);
     }
@@ -143,21 +180,21 @@ struct FlowState {
 struct AccountData {
     HeapTextA FUN_1426c02a0();
     HeapTextB FUN_1426c0440();
-    HeapTextB FUN_1426c0470();
+    HeapTextC FUN_1426c0470();
 };
 extern void FUN_1426bf2a0(SmallString *, const HeapTextA &);
 extern void FUN_1425f9db0(SmallString *, const HeapTextB &);
-extern void FUN_14262fac0(SmallString *, const HeapTextB &);
+extern void FUN_14262fac0(SmallString *, const HeapTextC &);
 
 class CdpAuthenticationResult {
 public:
     UniquePtr<AccountData> data;
     UniquePtr<AccountData> FUN_1426c03e0();
-    UniquePtr<AccountData> FUN_1426c0410();
+    AccountPtr<AccountData> FUN_1426c0410();
 };
 
 // @f4-second-body 0x1426c0410
-UniquePtr<AccountData> CdpAuthenticationResult::FUN_1426c0410() {
+AccountPtr<AccountData> CdpAuthenticationResult::FUN_1426c0410() {
     return static_cast<UniquePtr<AccountData> &&>(data);
 }
 
@@ -247,7 +284,7 @@ void AuthenticationFlow::FUN_1426c04a0(int64_t, UniquePtr<CdpAuthenticationResul
         AccountBox *box = state->box;
         box->job = result.ptr->FUN_1426c03e0();
         Account *account = box->holder->account;
-        UniquePtr<AccountData> data = result.ptr->FUN_1426c0410();
+        AccountPtr<AccountData> data = result.ptr->FUN_1426c0410();
         AccountData *const accountData = data.ptr;
         if (accountData) {
             FUN_1426bf2a0(&account->detailA, accountData->FUN_1426c02a0());

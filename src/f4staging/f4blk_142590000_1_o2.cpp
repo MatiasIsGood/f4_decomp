@@ -1008,7 +1008,7 @@ bnet::UgcEditInfo::~UgcEditInfo()
 
 // @f4 0x142591d80
 namespace f4m_142591d80 {
-extern "C" bool FUN_14259b540(const char* expression, const char* function, const char* file, int line);
+extern bool FUN_14259b540(const char* expression, const char* function, const char* file, int line);
 extern "C" const char DAT_143037160[];
 extern "C" const char DAT_1430370d0[];
 extern "C" void (*DAT_1465a34c0)(void*);

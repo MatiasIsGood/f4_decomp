@@ -981,6 +981,7 @@ struct ContentCount
     }
 };
 
+template <int kPart>
 struct ContentList
 {
     ContentStorage storage;
@@ -1013,12 +1014,12 @@ struct FUN_14256cfa0
     void* fourth;
     uint32_t count;
     Detail detail;
-    ContentList files;
-    ContentList images;
-    ContentList links;
-    ContentList requirements;
-    ContentList entries;
-    ContentList records;
+    ContentList<0> files;
+    ContentList<1> images;
+    ContentList<2> links;
+    ContentList<3> requirements;
+    ContentList<4> entries;
+    ContentList<5> records;
 
     FUN_14256cfa0(const Content& content);
 };

@@ -94,8 +94,35 @@ struct FixedString_1426dc1d0
     char inlineBuffer[1808];
 
     FixedString_1426dc1d0(FixedString_1426dc1d0&& other);
+    FixedString_1426dc1d0(struct TokenText&& other);
 
     ~FixedString_1426dc1d0() throw()
+    {
+        if (storage.heapBuffer)
+        {
+            DAT_1465a34c0(storage.heapBuffer);
+            *reinterpret_cast<__m128i*>(&storage) = _mm_setzero_si128();
+            storage.capacity = 0;
+        }
+    }
+
+};
+
+// The token as it is read, before it is kept.
+struct TokenText
+{
+    struct Storage
+    {
+        char* heapBuffer;
+        size_t length;
+        size_t capacity;
+    };
+
+    Storage storage;
+    char inlineBuffer[1808];
+
+
+    ~TokenText() throw()
     {
         if (storage.heapBuffer)
         {
@@ -121,7 +148,7 @@ struct JsonToken
     const char* value;
     size_t length;
 
-    FixedString_1426dc1d0 FUN_1426dc160();
+    TokenText FUN_1426dc160();
 };
 
 uint64_t HttpStatusToResult(int statusCode, int serviceError, int responseKind); // src: reasoned name in the symbol map

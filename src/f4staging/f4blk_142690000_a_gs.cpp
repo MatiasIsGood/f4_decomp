@@ -62,15 +62,23 @@ struct SessionString {
 };
 
 // Wide string with 4048 characters of inline storage (size 0x1FC0).
-struct FixedWString_1426287e0 {
+// The storage of an empty wide string.
+struct WStringStorage {
     FixedStringBuffer<wchar_t> kBuffer;
     uint64_t uiSize;
-    wchar_t aStorage[4048];  // inline text, used while the heap buffer is empty
+    wchar_t aStorage[4048];
 
-    explicit FixedWString_1426287e0(const char* apText) : uiSize(0)
+    WStringStorage() : uiSize(0)
     {
         aStorage[0] = 0;
         kBuffer.clear();
+    }
+};
+
+struct FixedWString_1426287e0 : WStringStorage {
+
+    explicit FixedWString_1426287e0(const char* apText)
+    {
         AssignChar_1426287e0(apText, FUN_14259b740(apText) + 1);
     }
     void AssignChar_1426287e0(const char* apText, size_t auiLength);

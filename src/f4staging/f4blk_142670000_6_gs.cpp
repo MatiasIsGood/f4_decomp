@@ -178,7 +178,7 @@ double* FUN_1425fada0(Telemetry_142676b30* apTelemetry, double* apInterval);    
 void FUN_142676060(bnet::_impl::JsonBuilder* apBuilder);                                                 // closes an object
 bool FUN_14264bcb0(const void* apContext);                                                               // whether paths name the product
 int FUN_1426773f0(ShortString_142676b30* apText, const char* apFormat, unsigned __int64 auiValue);       // formats into a string
-String_142676b30 FUN_1426771a0(const char* apBody, unsigned __int64 auiPathArg);                         // the log path's prefix
+bnet::_impl::FixedString<0x708, true, false, bnet::_impl::StdAllocator<char> > FUN_1426771a0(const char* apBody, unsigned __int64 auiPathArg);                         // the log path's prefix
 DynFixedString_142684670 BuildCollectLogDataPath(const char* apPrefix, const char* apProductId);
 
 // src: RTTI bnet::EventLog::LogEventRequest (its constructor, 0x142676b30)

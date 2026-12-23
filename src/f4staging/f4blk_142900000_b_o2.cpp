@@ -121,15 +121,24 @@ struct QueryContext {
 // src: Reasoned name for the mapper allocation's allocator binding.
 struct MapperAllocator {
     explicit MapperAllocator(StackAlloc& stack) : allocator(&stack) {}
-    ~MapperAllocator();
 
     StackAlloc* allocator;
+};
+
+// The number a mapper takes from the running counter, given back when the mapper goes.
+struct MapperIndex
+{
+    MapperIndex(TagState* counter) : tags(counter), tag(tags->acquire()) {}
+    ~MapperIndex();
+
+    TagState* tags;
+    unsigned tag;
 };
 
 // src: Shared ArrayMapper::fetch and ArrayMapper destructor symbols.
 struct ArrayMapper : MapperAllocator {
     ArrayMapper(QueryContext& context, int elementSize, int capacity)
-        : MapperAllocator(context.allocator), tags(&context.tags), tag(tags->acquire())
+        : MapperAllocator(context.allocator), index(&context.tags)
     {
         FUN_142904c20(elementSize, capacity);
     }
@@ -140,9 +149,7 @@ struct ArrayMapper : MapperAllocator {
 
     void* mappedData;
     const void* sourceData;
-    TagState* tags;
-    unsigned tag;
-    int elementSize;
+    MapperIndex index;
     int capacity;
     int mappedIndex;
     int mappedCount;

@@ -738,13 +738,24 @@ struct FixedStrE_1426cec80
     }
 };
 
+// Two numbers and the name that goes with them.
+struct Identifier
+{
+    int field00;
+    int field04;
+    DynStrA_1426cec80 name;
+
+    Identifier(Identifier& other) : field00(other.field00), field04(other.field04), name(other.name)
+    {
+    }
+    ~Identifier();
+};
+
 struct Record_1426cec80
 {
     int field00;
     int unk04;
-    int field08;
-    int field0c;
-    DynStrA_1426cec80 str10;
+    Identifier id08;
     Entitlement entitlement68;
     DynStrB_1426cec80 str538;
     int field580;
@@ -758,9 +769,7 @@ struct Record_1426cec80
 // src: reasoned copy constructor matching FUN_1426cec80 at 0x1426cec80
 Record_1426cec80::Record_1426cec80(Record_1426cec80& other)
     : field00(other.field00),
-      field08(other.field08),
-      field0c(other.field0c),
-      str10(other.str10),
+      id08(other.id08),
       entitlement68(other.entitlement68),
       str538(other.str538),
       field580(other.field580),
@@ -916,9 +925,11 @@ template <> inline void BNetText<200>::append(const char *s, size_t n) {
 template <> inline void BNetText<80>::append(const char *s, size_t n) {
   FUN_142612520(this, s, n);
 }
-struct EntitlementIdentifier {
+template <int kPart> struct EntitlementIdentifier {
   unsigned status, id;
   BNetText<50> name;
+
+  ~EntitlementIdentifier();
 };
 struct BNetFixedString {
   void *type;
@@ -954,9 +965,12 @@ struct Platforms : RecordList<bnet::Platform> {
 };
 struct Entitlement {
   Entitlement(const Entitlement &);
-  EntitlementIdentifier entitlementID;
+  EntitlementIdentifier<0> entitlementID;
   BNetText<200> description;
-  EntitlementIdentifier categoryID, publisherID, productID, franchiseID;
+  EntitlementIdentifier<1> categoryID;
+  EntitlementIdentifier<2> publisherID;
+  EntitlementIdentifier<3> productID;
+  EntitlementIdentifier<4> franchiseID;
   BNetText<80> businessID;
   BNetFixedString inGameID;
   unsigned status;

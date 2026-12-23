@@ -31,21 +31,24 @@ public:
 struct FixedString;
 extern void FUN_142594590(FixedString *, const char *, size_t);
 extern void FUN_142620720(FixedString *, const wchar_t *, size_t);
-struct FixedString {
+// The storage of an empty string.
+struct StringStorage {
   std::vector<char, HeapAllocator<char>> heap;
   size_t length;
   char buffer[256];
-  const char *data() const { return heap.capacity() ? heap.data() : buffer; }
-  FixedString() : length(0) {
+
+  StringStorage() : length(0) {
     buffer[0] = 0;
     heap.clear();
   }
+};
+struct FixedString : StringStorage {
+  const char *data() const { return heap.capacity() ? heap.data() : buffer; }
+  FixedString() {}
   void append(const char *text) {
     FUN_142594590(this, text, FUN_14259b740(text));
   }
-  FixedString(const wchar_t *text) : length(0) {
-    buffer[0] = 0;
-    heap.clear();
+  FixedString(const wchar_t *text) {
     FUN_142620720(this, text, FUN_14259b760(text) + 1);
   }
   void append(const FixedString &text) {

@@ -672,6 +672,7 @@ struct OptionalAccountValue
         if (other.present)
             value = other.value;
     }
+    ~OptionalAccountValue();
 };
 
 class SessionAuthResult

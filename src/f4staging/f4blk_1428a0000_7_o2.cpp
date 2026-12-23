@@ -98,7 +98,20 @@ struct MappedBlock
     void* m_data;  // 0x00
     void* m_end;   // 0x08
 
-    ~MappedBlock();
+};
+
+// The number a mapper takes from the running counter, given back when the mapper goes.
+struct MapperIndex
+{
+    MapperIndex(MapperLimits* counter) : m_limits(counter)
+    {
+        unsigned int index = m_limits->m_nextIndex++;
+        m_index = index;
+    }
+    ~MapperIndex();
+
+    MapperLimits* m_limits;
+    unsigned int m_index;
 };
 
 // Maps a dense index onto an element of a mapped array block.
@@ -106,19 +119,15 @@ class ArrayMapper
 {
 public:
     ArrayMapper(StackAlloc* alloc, MapperLimits* limits, unsigned int elementSize)
-        : m_alloc(alloc), m_limits(limits)
+        : m_alloc(alloc), m_index(limits)
     {
-        unsigned int index = m_limits->m_nextIndex++; // Q14: the mapper index taken from the running counter, kept for the bytes (the PDB lists no such local)
-        m_index = index;
         FUN_142904c20(this, elementSize, 512);
     }
     ~ArrayMapper();
 
     StackAlloc* m_alloc;         // 0x00
     MappedBlock m_block;         // 0x08
-    MapperLimits* m_limits;      // 0x18
-    unsigned int m_index;        // 0x20
-    unsigned int m_pad24;        // 0x24
+    MapperIndex m_index;         // 0x18
     unsigned int m_elementSize;  // 0x28
     unsigned int m_pad2C;        // 0x2c
     unsigned __int64 m_pad30;    // 0x30
@@ -715,36 +724,42 @@ struct QueryContext
 };
 
 // src: inferred owner of the mapper's stack allocation.
+// The number a mapper takes from the running counter, given back when the mapper goes.
+struct MapperIndex
+{
+    MapperIndex(MapperSequence* counter) : sequence(counter), id(sequence->acquireId()) {}
+    ~MapperIndex();
+
+    MapperSequence* sequence;
+    uint32_t id;
+};
+
 class MapperAllocation
 {
 public:
     MapperAllocation(QueryContext* context)
-        : allocator(&context->allocator), sequence(&context->mapperSequence), id(sequence->acquireId())
+        : allocator(&context->allocator)
     {
     }
 
-    ~MapperAllocation();
 
 protected:
     StackAlloc* allocator;
     const void* data;
     void* cache;
-    MapperSequence* sequence;
-    uint32_t id;
-    int cachedIndex;
 };
 
 class ArrayMapper : private MapperAllocation
 {
 public:
     ArrayMapper(QueryContext* context, size_t elementSize, size_t capacity)
-        : MapperAllocation(context)
+        : MapperAllocation(context), index(&context->mapperSequence)
     {
         FUN_142904c20(elementSize, capacity);
     }
 
     ArrayMapper(QueryContext* context, const DataArray& array, size_t capacity)
-        : MapperAllocation(context)
+        : MapperAllocation(context), index(&context->mapperSequence)
     {
         FUN_142904c20(array.stride, capacity);
         // Q14: Preserve the table binding order.
@@ -759,6 +774,7 @@ public:
 private:
     void FUN_142904c20(size_t elementSize, size_t capacity);
 
+    MapperIndex index;
     int cachedCount;
     int elementSize;
     int capacity;

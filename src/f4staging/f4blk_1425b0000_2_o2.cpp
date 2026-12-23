@@ -793,10 +793,8 @@ uint64_t BSBNetAccountManager::LoginAsync(const char* apUser, const char* apPass
 
 // @f4 0x1425b2e70
 namespace f4m_1425b2e70 {
-extern "C" {
-__declspec(dllimport) void DAT_1465a34c0(void*) throw();
-__declspec(dllimport) void DAT_142c176f8(void*) throw();
-}
+extern void (*DAT_1465a34c0)(void*);
+extern void (*DAT_142c176f8)(void*);
 
 class BSFixedString
 {
@@ -930,7 +928,7 @@ template <class T>
 class StdAllocator
 {
 public:
-    static void Deallocate(T* ptr) throw() { DAT_1465a34c0(ptr); }
+    static void Deallocate(T* ptr) { DAT_1465a34c0(ptr); }
 };
 
 namespace _detail
@@ -940,10 +938,10 @@ class FixedString
 {
 public:
     FixedString(FixedString&&);
-    ~FixedString() throw() { Tidy(); }
+    ~FixedString() { Tidy(); }
 
 private:
-    void Tidy() throw()
+    void Tidy()
     {
         if (first) {
             DAT_142c176f8(this);

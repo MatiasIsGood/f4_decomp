@@ -554,7 +554,7 @@ public:
   virtual void deallocate(void *) = 0;
 };
 
-template <class T> class Array {
+template <class T, int kPart> class Array {
 public:
   Allocator *m_allocator;
   T *m_data;
@@ -585,7 +585,7 @@ void FUN_1428e7440(void *self);
 class GeneratorStorage {
 public:
   char pad00[0x90];
-  Array<int> a90;
+  Array<int, 0> a90;
 
   ~GeneratorStorage() { FUN_1428e7440(this); }
 };
@@ -594,18 +594,18 @@ namespace Umbra {
 class RuntimeTomeGenerator {
 public:
   char pad00[0x68];
-  Array<int> generatorTiles;
+  Array<int, 1> generatorTiles;
   char pad80[0x30];
-  Array<int> firstIndices;
-  Array<int> scratch;
-  Array<int> emptyTiles;
-  Array<int> af8;
+  Array<int, 2> firstIndices;
+  Array<int, 3> scratch;
+  Array<int, 4> emptyTiles;
+  Array<int, 5> af8;
   char pad110[0x38];
-  Array<int> a148;
-  Array<int> a160;
+  Array<int, 6> a148;
+  Array<int, 7> a160;
   char pad178[8];
-  Array<int> a180;
-  Array<int> a198;
+  Array<int, 8> a180;
+  Array<int, 9> a198;
   GeneratorStorage storage;
 
   ~RuntimeTomeGenerator();

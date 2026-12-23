@@ -8,12 +8,9 @@ namespace f4m_14260b1f0 {
 extern const char DAT_142dd13c0[];          // "error"
 extern const char DAT_14304f5e0[];          // "product_id"
 extern const char DAT_1430501f8[];          // "application/json"
-extern const unsigned char DAT_142c4bb83[]; // request options handed to the HTTP request base
-extern const unsigned char DAT_1430502a8[]; // CollectErrorRequest vftable
+extern const unsigned char DAT_142c4bb83[]; // request options handed to the HTTP request base // CollectErrorRequest vftable
 extern void (*DAT_1465a34c0)(void*);        // deallocator
 
-void FUN_14260aed0(void* request, unsigned int service, void* context, const void* options,
-                   int version, void* callback, bool deferred);
 void FUN_14267e800(void* request);
 void FUN_14267e8d0(void* request, const char* contentType);
 void FUN_142676060(void* writer);
@@ -73,7 +70,7 @@ struct FixedStringBase
 template <class Char, unsigned int Capacity>
 struct FixedString : FixedStringBase<Char, Capacity>
 {
-    void Init()
+    FixedString()
     {
         this->start.storage.begin = 0;
         this->start.storage.end = 0;
@@ -131,19 +128,14 @@ ClearedString<char, 4016> FUN_14260d680(const char* signature);
 
 namespace EventLog
 {
-namespace
-{
 // src: PDB 1.10.155
 class HttpRequest
 {
 public:
     HttpRequest(unsigned int service, void* context, const void* options, unsigned int version,
-                void* callback, bool deferred)
-    {
-        FUN_14260aed0(this, service, context, options, version, callback, deferred);
-    }
+                void* callback, bool deferred);
+    virtual ~HttpRequest();
 
-    void* vftable;
     char requestState[0x215d0];
     _impl::JsonBuilder writer;
 };
@@ -153,6 +145,8 @@ class CollectErrorRequest : public HttpRequest
 public:
     CollectErrorRequest(GlobalInfo& globalInfo, unsigned __int64 productId, char* platform,
                         char* error, Callback<bnet_std::void_t, HttpResponseInfo>& callback);
+    virtual ~CollectErrorRequest();
+
 
     _impl::FixedString<wchar_t, 2000> requestBody;
 };
@@ -162,9 +156,7 @@ CollectErrorRequest::CollectErrorRequest(GlobalInfo& globalInfo, unsigned __int6
                                          Callback<bnet_std::void_t, HttpResponseInfo>& callback)
     : HttpRequest(14, &globalInfo, DAT_142c4bb83, 1, &callback, false)
 {
-    vftable = (void*)DAT_1430502a8;
 
-    requestBody.Init();
 
     FUN_14267e800(this);
     FUN_14267e8d0(this, DAT_1430501f8);
@@ -178,7 +170,7 @@ CollectErrorRequest::CollectErrorRequest(GlobalInfo& globalInfo, unsigned __int6
     requestBody.Set(_impl::FUN_14260d680(
         _impl::FUN_14260e620(writer.document.c_str(), platform).c_str()));
 }
-}
+
 }
 }
 

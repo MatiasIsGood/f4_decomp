@@ -348,6 +348,7 @@ struct RefCountedObject
 
 struct RefPtr
 {
+    void* pObject;
     RefCountedObject* p;
     ~RefPtr()
     {
@@ -402,6 +403,7 @@ struct WsaGuard
 
 struct Flag448
 {
+    uint64_t uiValue;
     uint8_t bFlag;
     ~Flag448()
     {
@@ -417,7 +419,7 @@ namespace bnet
         template <class T> struct OneToManyObserver
         {
             virtual ~OneToManyObserver();
-            uint8_t data[0x180];
+            uint8_t data[0x178];
         };
     }
     class ConfigurationEntry;
@@ -465,7 +467,6 @@ namespace bnet
     struct CallbackQueue : IProducerConsumerQueue<UniquePtr<BaseCallback> >
     {
         CallbackSlots m_slots;
-        uint64_t uiUnk90;
     };
 
     struct ItemArray
@@ -480,6 +481,13 @@ namespace bnet
         ~UnkD558() { FUN_1425f1bc0(this); }
     };
 
+    // The observer of the configuration.
+    struct ConfigurationObserver
+    {
+        _impl::OneToManyObserver<ConfigurationEntry> m_base;
+        ~ConfigurationObserver() {}
+    };
+
     struct Network : IDispenser<Job>, IHttpConnectionProvider, IJobCollection
     {
         ~Network();
@@ -490,7 +498,6 @@ namespace bnet
         uint8_t pad3a9[7];
         CallbackQueue m_callbackQueue;            // 0x3b0
         Flag448 m_flag448;                        // 0x448
-        uint8_t pad449[7];
         JobQueue m_jobQueue;                      // 0x450
         CriticalSectionBox m_cs4e8;               // 0x4e8
         ItemArray m_items;                        // 0x510
@@ -500,7 +507,7 @@ namespace bnet
         uint8_t unk1a5c0[0x10];
         HolderOwner m_holder;                     // 0x1a5d0
         HeapOwner m_heap;                         // 0x1a670
-        _impl::OneToManyObserver<ConfigurationEntry> m_observer; // 0x1a6a0
+        ConfigurationObserver m_observer; // 0x1a6a0
         RefPtr m_ref;                             // 0x1a828
         uint8_t unk1a830[0xf0];
         CriticalSectionBox m_cs1a920;             // 0x1a920

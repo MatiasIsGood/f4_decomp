@@ -897,24 +897,34 @@ struct ClearedString
 };
 
 // Reasoned: a Bethesda.net record of fixed-capacity strings; only the heap parts matter to its destructor.
+// A string of one of the capacities.
+template <int kPart>
+struct HeapText
+{
+    HeapChars m_heap;
+};
+
+// A number and the name that goes with it.
+template <int kPart>
+struct Identifier
+{
+    uint64_t m_id;
+    HeapChars m_name;
+    char pad020[0x40];
+};
+
 struct Record_142672f70
 {
     __forceinline ~Record_142672f70() {}
 
-    uint64_t m_id;              // 000
-    HeapChars m_s008;           // 008
-    char pad020[0x60 - 0x20];
-    HeapChars m_s060;           // 060
-    char pad078[0x150 - 0x78];
-    HeapChars m_s150;           // 150
-    char pad168[0x1b0 - 0x168];
-    HeapChars m_s1b0;           // 1b0
-    char pad1c8[0x210 - 0x1c8];
-    HeapChars m_s210;           // 210
-    char pad228[0x270 - 0x228];
-    HeapChars m_s270;           // 270
-    char pad288[0x2c8 - 0x288];
-    HeapChars m_s2c8;           // 2c8
+    Identifier<0> m_s000;       // 000
+    HeapText<0> m_s060;         // 060
+    char pad078[0x148 - 0x78];
+    Identifier<1> m_s148;       // 148
+    Identifier<2> m_s1a8;       // 1a8
+    Identifier<3> m_s208;       // 208
+    Identifier<4> m_s268;       // 268
+    HeapText<1> m_s2c8;         // 2c8
     char pad2e0[0x450 - 0x2e0];
     ClearedString m_s450;       // 450
     char pad470[0x490 - 0x470];

@@ -46,6 +46,12 @@ template <class T> class UniquePtr {
   public:
     T *m_ptr;
     void (*m_deleter)(T *);
+    UniquePtr() : m_ptr(0), m_deleter(0) {}
+    ~UniquePtr() {
+        if (m_deleter)
+            m_deleter(m_ptr);
+        m_ptr = 0;
+    }
 };
 
 namespace _impl {
@@ -123,9 +129,6 @@ class BSModsManager {
 };
 } // namespace BSPlatform
 using namespace BSPlatform;
-extern void *DAT_14303b510[];
-extern void *DAT_143038348[];
-extern void *DAT_14303b4d8[];
 namespace bnet {
 struct ResponseText {
     struct FakeVector {
@@ -142,28 +145,23 @@ class HttpResponseInfo {
     HttpResponseInfo() : m_status(-1), m_code(-1) {}
 };
 } // namespace bnet
-struct CallbackBase {
-    void **vtable;
+struct RootCallback {
+  virtual ~RootCallback() {}
+};
+struct CallbackBase : RootCallback {
     uint64_t m_operationId;
     bool m_dataSet;
     bnet::UniquePtr<bnet::FileChunk> m_data;
     bnet::BNetError m_error;
     bnet::HttpResponseInfo m_status;
     CallbackBase() : m_operationId(-1), m_dataSet(false), m_data(), m_error() {}
-    ~CallbackBase() {
-        vtable = DAT_14303b4d8;
-        if (m_data.m_deleter)
-            m_data.m_deleter(m_data.m_ptr);
-        m_data.m_ptr = 0;
-        vtable = DAT_143038348;
-    }
+    virtual ~CallbackBase() {}
 };
 struct DownloadCallback : CallbackBase {
     BSModsManager *m_listener;
     void (BSModsManager::*m_fct)(uint64_t, bnet::UniquePtr<bnet::FileChunk> &&, bnet::BNetError,
                                  const bnet::HttpResponseInfo &);
     DownloadCallback(BSModsManager *self) {
-        vtable = DAT_14303b510;
         m_listener = self;
         m_fct = &BSModsManager::OnDownloadBinaryData;
     }

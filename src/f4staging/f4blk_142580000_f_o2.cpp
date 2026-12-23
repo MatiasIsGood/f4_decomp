@@ -146,40 +146,37 @@ extern "C" {
     void FUN_142594930(void* dst, const char* src) throw(...);
 }
 
-template <size_t N>
-struct FixedArray_14258fd40 : public std::_Container_base0 {
+// The heap block of a string, freed when anything after it fails.
+struct CharBlock : public std::_Container_base0
+{
     void* ptr;
     void* cur;
     void* cap;
-    uint64_t len;
-    char buf[N];
 
-    FixedArray_14258fd40() : ptr(0), cur(0), cap(0), len(0) {}
-    ~FixedArray_14258fd40() {
-        if (ptr) {
-            _Orphan_all();
-            DAT_1465a34c0(ptr);
-            ptr = 0;
-            cur = 0;
-            cap = 0;
-        }
-    }
+    CharBlock() : ptr(0), cur(0), cap(0) {}
+    ~CharBlock();
 };
 
 template <size_t N>
-struct FixedString_14258fd40 : public FixedArray_14258fd40<N> {
-    FixedString_14258fd40() : FixedArray_14258fd40<N>() {
-        this->buf[0] = 0;
-        this->_Orphan_all();
-        this->cur = this->ptr;
+struct FixedString_14258fd40 {
+    CharBlock block;
+    uint64_t len;
+    char buf[N];
+
+    FixedString_14258fd40() : len(0) {
+        buf[0] = 0;
+        block._Orphan_all();
+        block.cur = block.ptr;
     }
-    FixedString_14258fd40(const char* s) : FixedArray_14258fd40<N>() {
-        this->buf[0] = 0;
-        this->_Orphan_all();
-        this->cur = this->ptr;
+
+    FixedString_14258fd40(const char* s) : len(0) {
+        buf[0] = 0;
+        block._Orphan_all();
+        block.cur = block.ptr;
         FUN_142594930(this, s);
     }
-    ~FixedString_14258fd40() {}
+
+    ~FixedString_14258fd40();
 };
 
 template <size_t Bytes>

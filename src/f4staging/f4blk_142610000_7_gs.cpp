@@ -627,6 +627,8 @@ template <class T> struct Owned {
   ~Owned() { Reset(); }
 };
 struct Job;
+struct NewJob;
+struct FlowJob;
 struct UploadCallback {
   virtual ~UploadCallback();
   long long id;
@@ -655,7 +657,7 @@ struct Dispatcher {
   virtual void Post(const Owned<Runnable> &);
 };
 struct JobHandle_FUN_1425eede0 {
-  JobHandle_FUN_1425eede0(Owned<Job> &&);
+  JobHandle_FUN_1425eede0(Owned<FlowJob> &&);
   void *ptr;
   void (*release)(void *);
 };
@@ -739,12 +741,12 @@ typedef UgcChunkedUploadCompletionRequest_FUN_142697730
 extern void FUN_142618980(UploadCallback *, const HttpResponseInfo &);
 extern Owned<Job> FUN_1426155d0(ChunkToken *);
 extern Owned<Runnable> FUN_142616070(const Owned<UploadCallback> &);
-extern Owned<Job> FUN_1425e0700(UgcChunkedUploadCompletionRequest *);
+extern Owned<NewJob> FUN_1425e0700(UgcChunkedUploadCompletionRequest *);
 struct JobOptions {
   void *context;
   JobOptions() : context(0) {}
 };
-extern Owned<Job> FUN_142647d80(Owned<Job> &&, JobOptions);
+extern Owned<FlowJob> FUN_142647d80(Owned<NewJob> &&, JobOptions);
 
 class QueuedComposite : public JobBase, public JobCollection {
   char compositeState[0x180];

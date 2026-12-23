@@ -473,7 +473,7 @@ extern const uint32_t DAT_1430a0914;
 namespace Umbra {
 
 // src: reasoned from the repeated allocator, data, size and capacity initialization.
-template <class T>
+template <class T, int kPart>
 struct Array {
     Allocator* allocator;
     T* data;
@@ -533,23 +533,23 @@ private:
     int tomeCount;
     const ImpTome* const* tomes;
     int rootTile;
-    Array<int> tileIndices;
+    Array<int, 0> tileIndices;
     AABB inputBounds;
     AABB generatedBounds;
-    Array<int> tileMap;
-    Array<int> portalIndices;
-    Array<int> cellIndices;
-    Array<int> objectIndices;
+    Array<int, 1> tileMap;
+    Array<int, 2> portalIndices;
+    Array<int, 3> cellIndices;
+    Array<int, 4> objectIndices;
     int portalCount;
     bool hasExternalPortals;
     SplitTree splitTree;
-    Array<int> splitIndices;
-    Array<int> leafIndices;
+    Array<int, 5> splitIndices;
+    Array<int, 6> leafIndices;
     void* subdivisionRoot;
-    Array<int> externalPortals;
-    Array<int> emptyTiles;
+    Array<int, 7> externalPortals;
+    Array<int, 8> emptyTiles;
     Vector3 tileOrigins[12];
-    Array<int> heapBlocks;
+    Array<int, 9> heapBlocks;
     void* packedData;
     void* packedTree;
     int packedSize;

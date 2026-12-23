@@ -5,8 +5,8 @@
 #include <functional>
 #include <utility>
 
-extern "C" __declspec(dllimport) __declspec(nothrow) void DAT_1465a34c0(void* allocation);
-extern "C" __declspec(dllimport) __declspec(nothrow) void DAT_142c176f8(void* container);
+extern void (*DAT_1465a34c0)(void* allocation);
+extern void (*DAT_142c176f8)(void* container);
 extern const char DAT_1430485e0[];
 extern unsigned int DAT_1438cce00;
 
@@ -73,7 +73,7 @@ namespace bnet
             {
             public:
                 FixedString(FixedString&& other);
-                __declspec(nothrow) ~FixedString()
+                ~FixedString()
                 {
                     if (first)
                     {
@@ -122,23 +122,18 @@ namespace bnet
     class UniquePtr;
 
     // src: RTTI for the external authentication dispatch tables
-    typedef void (*AuthDispatchEntry)();
-    extern const AuthDispatchEntry DAT_143045aa8[];
-    extern const AuthDispatchEntry DAT_143045ac0[];
 
     struct ExternalAuthInfo
     {
         enum Type { kSteam = 2 };
 
         ExternalAuthInfo(Type provider, AuthPayload&& data)
-            : dispatch(DAT_143045aa8), type(provider), payload(std::move(data))
+            : type(provider), payload(std::move(data))
         {
         }
 
-        ~ExternalAuthInfo() { dispatch = DAT_143045aa8; }
+        virtual ~ExternalAuthInfo() {}
 
-    protected:
-        const AuthDispatchEntry* dispatch;
 
     private:
         Type type;
@@ -147,12 +142,12 @@ namespace bnet
 
     struct SteamExternalAuthInfo : ExternalAuthInfo
     {
-        explicit SteamExternalAuthInfo(AuthPayload&& payload)
-            : ExternalAuthInfo(kSteam, std::move(payload))
+        __forceinline SteamExternalAuthInfo(const unsigned char* ticket, uint64_t size)
+            : ExternalAuthInfo(kSteam, SetPayload(ticket, size))
         {
         }
 
-        void BindSteamOperations() { dispatch = DAT_143045ac0; }
+        virtual ~SteamExternalAuthInfo() {}
 
     private:
         friend class BSPlatform::BSCreationClubManager;
@@ -361,9 +356,7 @@ uint64_t BSPlatform::BSCreationClubManager::RefreshSteamEntitlementsAsync(
     uint64_t requestId = uint64_t(-1);
     if (pParent && pParent->online && pAccountManager && pAccountManager->IsLoggedIn(true))
     {
-        bnet::SteamExternalAuthInfo authInfo(
-            bnet::SteamExternalAuthInfo::SetPayload(apAppTicket, auiTicketSize));
-        authInfo.BindSteamOperations();
+        bnet::SteamExternalAuthInfo authInfo(apAppTicket, auiTicketSize);
         typedef bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo> RefreshCallback;
         bnet::AsyncOperationProxy asyncProxy = FUN_1426128e0(
             pAccountManager->GetSession(), authInfo,

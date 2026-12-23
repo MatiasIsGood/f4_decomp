@@ -78,6 +78,7 @@ bool operator!=(const StdAllocator<T>&, const StdAllocator<U>&) { return false; 
 }  // namespace bnet
 
 // src: PDB 1.10.155
+template <int kPart>
 class FixedString40
 {
 public:
@@ -424,7 +425,7 @@ private:
     ProductHolder m_product;                 // 0x1aae8
     int m_language;                          // 0x1b120
     int m_jobThreadCount;                    // 0x1b124
-    FixedString40 m_processorName;           // 0x1b128
+    FixedString40<0> m_processorName;           // 0x1b128
     FixedString104 m_hostName;               // 0x1b150
     Fingerprint m_fingerprint;               // 0x1b1b8
     int m_buildNumber;                       // 0x1b260
@@ -436,7 +437,7 @@ private:
     unsigned char m_1c76a[6];                // 0x1c76a
     SessionId m_sessionId;                   // 0x1c770
     TickState m_ticks;                       // 0x1c7b8
-    FixedString40 m_errorName;               // 0x1c7d8
+    FixedString40<1> m_errorName;               // 0x1c7d8
 };
 
 InternalBNet::InternalBNet(ProductData* product, int language, ServerInfoData* serverInfo, BNetOptionValues* option,

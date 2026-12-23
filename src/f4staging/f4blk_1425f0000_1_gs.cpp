@@ -143,17 +143,17 @@ struct SocketRuntime_FUN_1425f17e0 {
     SocketRuntime_FUN_1425f17e0(const BNetOption &, const void *, Network *const &);
     ~SocketRuntime_FUN_1425f17e0() { FUN_1425f24d0(this); }
 };
-struct QueueBase {
+template <bool Jobs> struct QueueBase {
     const void *const *vtable;
     ~QueueBase();
 };
-template <bool Jobs> struct Queue : QueueBase {
+template <bool Jobs> struct Queue : QueueBase<Jobs> {
     unsigned index;
     struct Buffer {
         int64_t storage[8];
     } buffers[2];
     Queue() {
-        vtable = Jobs ? DAT_14304cbc0 : DAT_14304cb88;
+        this->vtable = Jobs ? DAT_14304cbc0 : DAT_14304cb88;
         index = 0;
         FUN_142937244(buffers, sizeof(Buffer), 2, Jobs ? FUN_1425f1b20 : FUN_1425f1af0,
                       Jobs ? FUN_1425afd50 : FUN_1425f2650);

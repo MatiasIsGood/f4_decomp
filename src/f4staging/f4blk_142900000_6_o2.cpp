@@ -91,6 +91,7 @@ namespace Umbra
 
     struct MappedCounterRef
     {
+        MappedCounterRef(ContextCounter* from) : counter(from), savedCount(from->allocate()) {}
         ~MappedCounterRef();
 
         ContextCounter* counter;
@@ -101,18 +102,14 @@ namespace Umbra
     struct ArrayMapper
     {
         ArrayMapper(QueryContext* contextValue, size_t elementSize)
+            : source(&contextValue->counter008), ref(&contextValue->counter050)
         {
-            source = &contextValue->counter008;
-            ref.counter = &contextValue->counter050;
-            ref.savedCount = contextValue->counter050.allocate();
             FUN_142904c20(elementSize, 0x200);
         }
         ArrayMapper(QueryContext* contextValue, size_t elementSize, CellArrayOffset offsetValue,
                     unsigned int countValue, QueryContextBase* base)
+            : source(&contextValue->counter008), ref(&contextValue->counter050)
         {
-            source = &contextValue->counter008;
-            ref.counter = &contextValue->counter050;
-            ref.savedCount = contextValue->counter050.allocate();
             FUN_142904c20(elementSize, 0x200);
             // Q14: Resolve the offset before updating the array view.
             void* mappedData = offsetValue.resolve(base);

@@ -202,6 +202,14 @@ private:
 
 class UgcBrowseInfo : public _detail::UgcFilterInfo { // src: PC_PDB_2019 0x14258fc40
 public:
+    __forceinline UgcBrowseInfo(UgcType::Sort aSort, UgcType::Order aOrder, int aPage, int aCount)
+    {
+        sort = aSort;
+        order = aOrder;
+        page = aPage;
+        count = aCount;
+    }
+
     BrowsePlatforms platforms;
     uint64_t offset;
     uint64_t limit;
@@ -436,11 +444,7 @@ uint64_t BSCreationClubManager::GetPurchasedCreationsListAsync(const BSSearchPar
         const BSSearchParams::SearchOrder searchOrder = arSearchParams.eSearchOrder;
         const bnet::UgcType::Order order = GetBDKSortOrder(searchOrder);
         const bnet::UgcType::Sort sort = GetBDKSortType(searchOrder);
-        bnet::UgcBrowseInfo browseInfo;
-        browseInfo.sort = sort;
-        browseInfo.order = order;
-        browseInfo.page = page;
-        browseInfo.count = count;
+        bnet::UgcBrowseInfo browseInfo(sort, order, page, count);
         const char* platformName = bnet::PlatformEnumToString(FUN_1425de000());
         browseInfo.platform.Clear();
         browseInfo.platform += platformName;

@@ -407,23 +407,11 @@ typedef _detail::FixedString<char, 32, true, true, StdAllocator<char>> LegalDocu
 // src: reasoned temporary owner for a filter constructed in place
 class LegalDocumentFilterStorage {
 public:
-    explicit LegalDocumentFilterStorage(const char* text)
-    {
-        ::new (&storage) LegalDocumentFilter(text);
-    }
-
-    ~LegalDocumentFilterStorage() { Get().~LegalDocumentFilter(); }
-
-    operator const LegalDocumentFilter&() const
-    {
-        return *reinterpret_cast<const LegalDocumentFilter*>(&storage);
-    }
+    explicit LegalDocumentFilterStorage(const char* text) : filter(text) {}
+    operator const LegalDocumentFilter&() const { return filter; }
 
 private:
-    LegalDocumentFilter& Get() { return *reinterpret_cast<LegalDocumentFilter*>(&storage); }
-
-    std::aligned_storage<sizeof(LegalDocumentFilter),
-                         std::alignment_of<LegalDocumentFilter>::value>::type storage;
+    LegalDocumentFilter filter;
 };
 }
 

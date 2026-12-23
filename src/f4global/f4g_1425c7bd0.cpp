@@ -22,7 +22,7 @@ struct CategoryIterator {
   CreationString *current;
   CategoryIterator(const CategoryIterator &other) : current(other.current) {}
 };
-class Categories : public BSTArray<CreationString, BSTArrayHeapAllocator> {
+class Categories : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
   // The category array uses the same one-pointer iterator return as the other
   // array instantiations.
@@ -171,8 +171,6 @@ using namespace BSPlatform;
 extern void FUN_14256edc0(const BSCreation *, Categories *);
 extern bool FUN_142576fb0(BSBethesdaPlatform *, uint64_t, BSAsyncRequestBase *);
 extern void FUN_1425c31e0(uint64_t, const char *);
-extern void *DAT_143048590[];
-extern void *DAT_143038348[];
 struct FixedMessage {
   size_t length;
   char text[0x208];
@@ -183,8 +181,10 @@ struct FixedDetail {
   char text[0x200];
   FixedDetail() : length(0) { text[0] = 0; }
 };
-struct CallbackBase {
-  void **vtable;
+struct RootCallback {
+  virtual ~RootCallback() {}
+};
+struct CallbackBase : RootCallback {
   uint64_t id;
   bool active;
   void *response;
@@ -193,7 +193,7 @@ struct CallbackBase {
   FixedMessage message;
   FixedDetail detail;
   CallbackBase() : id(-1), active(false), response(0), result(-1), status(-1) {}
-  ~CallbackBase() { vtable = DAT_143038348; }
+  virtual ~CallbackBase() {}
 };
 struct UpdateCallback : CallbackBase {
   BSCreationClubManager *manager;
@@ -201,7 +201,6 @@ struct UpdateCallback : CallbackBase {
                                           bnet::BNetError,
                                           const bnet::HttpResponseInfo &);
   UpdateCallback(BSCreationClubManager *self) {
-    vtable = DAT_143048590;
     manager = self;
     onUpdate = &BSCreationClubManager::OnUpdateCreation;
   }

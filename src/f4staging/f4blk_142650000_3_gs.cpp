@@ -124,12 +124,50 @@ struct OwnedJob {
     other.job = j;
   }
 };
+
+// The job that carries the state to the next step.
+struct StateJob {
+  void *job;
+  void (*destroy)(void *);
+  ~StateJob() {
+    if (destroy)
+      destroy(job);
+    job = 0;
+  }
+  void Swap(StateJob &other) {
+    void (*d)(void *) = destroy;
+    destroy = other.destroy;
+    other.destroy = d;
+    void *j = job;
+    job = other.job;
+    other.job = j;
+  }
+};
+
+// A job once the flow has taken it in.
+struct FlowJob {
+  void *job;
+  void (*destroy)(void *);
+  ~FlowJob() {
+    if (destroy)
+      destroy(job);
+    job = 0;
+  }
+  void Swap(FlowJob &other) {
+    void (*d)(void *) = destroy;
+    destroy = other.destroy;
+    other.destroy = d;
+    void *j = job;
+    job = other.job;
+    other.job = j;
+  }
+};
 struct JobOptions {
   void *context;
   JobOptions() : context(0) {}
 };
 struct JobHandle_FUN_1425eede0 {
-  JobHandle_FUN_1425eede0(OwnedJob &&);
+  JobHandle_FUN_1425eede0(FlowJob &&);
 
 private:
   JobHandle_FUN_1425eede0(const JobHandle_FUN_1425eede0 &);
@@ -151,7 +189,7 @@ public:
   static void *operator new(size_t, void *storage) { return storage; }
 };
 extern OwnedJob FUN_1425e0700(ListRequiredLegalDocumentsRequest *);
-extern OwnedJob FUN_142647d80(OwnedJob &&, JobOptions);
+extern FlowJob FUN_142647d80(OwnedJob &&, JobOptions);
 extern unsigned FUN_1425de000();
 } // namespace bnet
 
@@ -195,7 +233,7 @@ Handle_1426526b0 FUN_1426513c0(StringBuffer *buffer) {
   return Handle_1426526b0(buffer, FUN_142651670);
 }
 
-extern bnet::OwnedJob FUN_1426513f0(HandlePair_1426526b0 *);
+extern bnet::StateJob FUN_1426513f0(HandlePair_1426526b0 *);
 
 class AuthFlowState : public bnet::Sequence<bnet::ta::NonThreadSafe, bnet::ta::ErrorPropagation>,
                       public bnet::_impl::Observable<bnet::_impl::AsyncOperation, bnet::BNetError> {
@@ -215,7 +253,7 @@ typedef CallbackBind<Callback<UniquePtr<_impl::FixedVector<LegalDocument, 5, tru
                               HttpResponseInfo>,
                      AccountQuickCreateFlow>
     LegalCallback;
-extern void FUN_1426c04a0(AccountQuickCreateFlow *self, void *observer, OwnedJob &job, unsigned long long mode,
+extern void FUN_1426c04a0(AccountQuickCreateFlow *self, void *observer, StateJob &job, unsigned long long mode,
                           const HttpResponseInfo *info);
 
 static inline ListRequiredLegalDocumentsRequest *
@@ -247,7 +285,7 @@ void FUN_1426534f0(AccountQuickCreateFlow *self, void *, OwnedJob &stateIn, unsi
     Handle_1426526b0 created = FUN_1426513c0(buffer);
     HandlePair_1426526b0 *pair = new (DAT_1465a34b8(sizeof(HandlePair_1426526b0)))
         HandlePair_1426526b0(stateIn, created);
-    OwnedJob job = FUN_1426513f0(pair);
+    StateJob job = FUN_1426513f0(pair);
     if (mode) {
       self->progress = 1.0f;
       FUN_1426c04a0(self, self->GetObserver(), job, mode, &self->info);

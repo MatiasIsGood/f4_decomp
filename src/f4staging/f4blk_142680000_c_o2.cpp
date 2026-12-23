@@ -18,6 +18,7 @@ struct Target {
 };
 
 // A three-word array: a live allocation followed by its end and capacity words.
+template <int kPart>
 struct Trio {
     void* p;
     void* q;
@@ -49,17 +50,17 @@ struct Member43C0 {
 // The member order fixes the reverse destruction order.
 struct FUN_14268c030 {
     char pad0[8];
-    Trio a8;
+    Trio<0> a8;
     char pad1[0x58];
-    Trio a78;
+    Trio<1> a78;
     char pad2[0x40];
-    Trio ad0;
+    Trio<2> ad0;
     char pad3[0x138];
-    Trio a220;
+    Trio<3> a220;
     char pad4[0x30];
     Array268 a268;
     char pad5[0x389f];
-    Trio a3b08;
+    Trio<4> a3b08;
     char pad6[0xd0];
     Array3BF0 a3bf0;
     char pad7[0x2b7];

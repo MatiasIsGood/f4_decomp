@@ -40,11 +40,19 @@ typedef bnet::_impl::_detail::FixedString<char, 64, true, true, bnet::_impl::Std
 typedef bnet::_impl::_detail::FixedString<char, 10, true, true, bnet::_impl::StdAllocator<char> > ShortString;
 typedef bnet::_impl::_detail::FixedString<char, 40, true, true, bnet::_impl::StdAllocator<char> > MediumString;
 
-extern "C" void FUN_14261ae50(void*, void*) throw(...);      // src: fixed-string move construction
-extern "C" void FUN_1426a90a0(void*, void*) throw(...);      // src: fixed-string move construction
 
-struct SecondMember { char m_data[0x40]; };
-struct ThirdMember  { char m_data[0x48]; };
+struct SecondMember {
+    SecondMember(ShortString&& text);
+    ~SecondMember();
+
+    char m_data[0x40];
+};
+struct ThirdMember {
+    ThirdMember(MediumString&& text);
+    ~ThirdMember();
+
+    char m_data[0x48];
+};
 
 // src: reasoned name from the constructor's four string parameters
 namespace FUN_1426c5310 {
@@ -58,12 +66,10 @@ public:
 
 Record::Record(LongString a, ShortString b, MediumString c, MediumString d)
     : LongString(static_cast<LongString&&>(a))
+    , m_second(static_cast<ShortString&&>(b))
+    , m_third(static_cast<MediumString&&>(c))
+    , m_fourth(static_cast<MediumString&&>(d))
 {
-    FUN_14261ae50(&m_second, &b);
-    __nop();
-    FUN_1426a90a0(&m_third, &c);
-    __nop();
-    FUN_1426a90a0(&m_fourth, &d);
 }
 }
 }   // namespace f4m_1426c5310

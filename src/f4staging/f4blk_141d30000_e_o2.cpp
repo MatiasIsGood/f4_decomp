@@ -262,6 +262,7 @@ struct EncoderPtr_141d3e4c0
     ~EncoderPtr_141d3e4c0() { if (object) object->Release(); }
 };
 
+template <int kPart>
 struct ClearingPtr_141d3e4c0
 {
     WicObject_141d3e4c0* object;
@@ -321,8 +322,8 @@ int32_t FUN_141d3e4c0(void* context, uint32_t flags, const uint64_t* guid, void*
     if (failed_141d3e4c0(result))
         return result;
 
-    ClearingPtr_141d3e4c0 frame;
-    ClearingPtr_141d3e4c0 writer;
+    ClearingPtr_141d3e4c0<0> frame;
+    ClearingPtr_141d3e4c0<1> writer;
     result = encoder.object->unk50(&frame.object, &writer.object);
     if (failed_141d3e4c0(result))
         return result;

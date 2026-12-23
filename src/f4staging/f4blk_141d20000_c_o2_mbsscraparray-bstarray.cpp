@@ -35,7 +35,7 @@ public:
 };
 
 template <class T>
-class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
     ~BSScrapArray()
     {

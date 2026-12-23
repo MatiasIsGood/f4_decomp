@@ -82,6 +82,7 @@ template <class T, int> struct Optional {
   T m_value;
   bool m_set;
   Optional() : m_set(false) {}
+  ~Optional();
 };
 class UgcCreationInfo {
   _impl::FixedString<128> m_title;

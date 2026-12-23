@@ -244,17 +244,27 @@ FUN_142616bb0 CallbackBind_1426173a0::Clone() const
 
 // @f4 0x142617400
 namespace f4m_142617400 {
+struct Object {
+  virtual void Destroy();
+  virtual void Release();
+};
+
 struct Guard {
-  struct Object {
-    virtual void Destroy();
-    virtual void Release();
-  };
   Object* arg;
   void (*release)(void*);
   Guard(struct Factory* factory);
   Guard() {}
-  void Submit(struct Sink* sink);
   ~Guard() {
+    if (release) release(arg);
+  }
+};
+
+// The task made from an item, on its way to the sink.
+struct TaskGuard {
+  Object* arg;
+  void (*release)(void*);
+  void Submit(struct Sink* sink);
+  ~TaskGuard() {
     if (release) release(arg);
   }
 };
@@ -300,10 +310,10 @@ struct Sink {
   virtual void v0();
   virtual void v1();
   virtual void v2();
-  virtual void Add(Guard* h);
+  virtual void Add(TaskGuard* h);
 };
 
-Guard FUN_142616070(Guard* src);
+TaskGuard FUN_142616070(Guard* src);
 
 
 struct Owner {
@@ -327,7 +337,7 @@ Guard::Guard(Factory* factory) {
   factory->Create(this);
 }
 
-void Guard::Submit(Sink* sink) {
+void TaskGuard::Submit(Sink* sink) {
   if (sink)
     sink->Add(this);
   else

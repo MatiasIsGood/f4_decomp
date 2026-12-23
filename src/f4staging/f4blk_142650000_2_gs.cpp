@@ -113,12 +113,36 @@ struct OwnedJob {
         job = 0;
     }
 };
+
+// What the steps of the flow share.
+struct StateBuffer {
+    void *job;
+    void (*destroy)(void *);
+    StateBuffer() : job(0), destroy(0) {}
+    ~StateBuffer() {
+        if (destroy)
+            destroy(job);
+        job = 0;
+    }
+};
+
+// A job once the flow has taken it in.
+struct FlowJob {
+    void *job;
+    void (*destroy)(void *);
+    FlowJob() : job(0), destroy(0) {}
+    ~FlowJob() {
+        if (destroy)
+            destroy(job);
+        job = 0;
+    }
+};
 struct JobOptions {
     void *context;
     JobOptions() : context(0) {}
 };
 struct JobHandle_FUN_1425eede0 {
-    JobHandle_FUN_1425eede0(OwnedJob &&);
+    JobHandle_FUN_1425eede0(FlowJob &&);
 
   private:
     JobHandle_FUN_1425eede0(const JobHandle_FUN_1425eede0 &);
@@ -147,7 +171,7 @@ class BeamQuickCreationRequest {
     static void *operator new(size_t, void *storage) { return storage; }
 };
 extern OwnedJob FUN_1425e0700(BeamQuickCreationRequest *);
-extern OwnedJob FUN_142647d80(OwnedJob &&, JobOptions);
+extern FlowJob FUN_142647d80(OwnedJob &&, JobOptions);
 extern Platform FUN_1425de000();
 
 struct BeamHost {
@@ -177,7 +201,7 @@ class AccountQuickCreateFlow : public AuthenticationFlow_FUN_1426be9a0 {
     float progress;
     unsigned flags;
     unsigned options;
-    OwnedJob stateBuffer;
+    StateBuffer stateBuffer;
     HttpResponseInfo response;
 };
 typedef CallbackBind<Callback<UniquePtr<BeamUserData>, HttpResponseInfo>, AccountQuickCreateFlow>

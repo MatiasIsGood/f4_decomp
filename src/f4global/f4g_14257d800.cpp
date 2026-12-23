@@ -23,7 +23,7 @@ struct CategoryIterator {
   ~CategoryIterator() {}
   CategoryIterator(const CategoryIterator &other) : current(other.current) {}
 };
-class Categories : public BSTArray<ContentString, BSTArrayHeapAllocator> {
+class Categories : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
   // The category array uses the same one-pointer iterator return as the other
   // array instantiations.
@@ -111,7 +111,7 @@ struct PlatformIterator {
   ~PlatformIterator() {}
   PlatformIterator(const PlatformIterator &other) : current(other.current) {}
 };
-class ContentPlatforms : public BSTArray<BNetPlatform, BSTArrayHeapAllocator> {
+class ContentPlatforms : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
   // Each call returns the current platform pointer through caller storage.
   PlatformIterator FUN_142571b10();
@@ -241,8 +241,6 @@ extern void FUN_14256d3b0(const BSUserContent *, ContentPlatforms *);
 // Registration passes the parent object before the ID and request pointer.
 extern bool FUN_142576fb0(BSBethesdaPlatform *, uint64_t, BSAsyncRequestBase *);
 extern void FUN_1425c31e0(uint64_t, const char *);
-extern void *DAT_14303b330[];
-extern void *DAT_143038348[];
 struct FixedMessage {
   size_t length;
   char text[0x208];
@@ -253,8 +251,10 @@ struct FixedDetail {
   char text[0x200];
   FixedDetail() : length(0) { text[0] = 0; }
 };
-struct CallbackBase {
-  void **vtable;
+struct RootCallback {
+  virtual ~RootCallback() {}
+};
+struct CallbackBase : RootCallback {
   uint64_t id;
   bool active;
   void *response;
@@ -263,7 +263,7 @@ struct CallbackBase {
   FixedMessage message;
   FixedDetail detail;
   CallbackBase() : id(-1), active(false), response(0), result(-1), status(-1) {}
-  ~CallbackBase() { vtable = DAT_143038348; }
+  virtual ~CallbackBase() {}
 };
 struct UpdateCallback : CallbackBase {
   BSModsManager *manager;
@@ -271,7 +271,6 @@ struct UpdateCallback : CallbackBase {
                                    bnet::BNetError,
                                    const bnet::HttpResponseInfo &);
   __forceinline UpdateCallback(BSModsManager *self) {
-    vtable = DAT_14303b330;
     manager = self;
     onUpdate = &BSModsManager::OnUpdateUGC;
   }
