@@ -53,5 +53,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [ImSoHM02](https://github.com/ImSoHM02) | 1,151 | 164,449 |
 | [B1tBandit](https://github.com/B1tBandit) | 561 | 162,836 |
 | [allisonworks](https://github.com/allisonworks) | 737 | 149,489 |
+| [JonBons](https://github.com/JonBons) | 568 | 147,869 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
