@@ -123,5 +123,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [manny2000-404](https://github.com/manny2000-404) | 4 | 356 |
 | [hendy643](https://github.com/hendy643) | 3 | 242 |
 | [pauliusmed](https://github.com/pauliusmed) | 23 | 236 |
+| [Blake019](https://github.com/Blake019) | 10 | 64 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
