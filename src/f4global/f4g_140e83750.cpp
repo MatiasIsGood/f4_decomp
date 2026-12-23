@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "Actor.h"
 #include "AIProcess.h"
+#include "BSFaceGenAnimationData.h"
 #include "BSPointerHandle.h"
 
 // AIProcess::ProcessUseFurniture_MiddleHigh (AIProcess_MiddleHigh.obj)  // src: PC_PDB_2019 0x140e83750
@@ -18,12 +19,6 @@ enum SIT_SLEEP_STATE   // src: PDB 1.10.155
 class TESFurniture;
 
 // BSFaceGenAnimationData  // src: PDB 1.10.155
-struct BSFaceGenAnimationData
-{
-    unsigned char pad_0000[0x2db];
-    bool bDead;   // 0x2db
-};
-
 // MiddleHighProcessData  // src: PDB 1.10.155
 struct MiddleHighProcessData
 {

@@ -3,6 +3,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFaceGenAnimationData.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiMatrix3.h"
@@ -21,7 +22,6 @@ namespace f4m_140685a60 {
 // and template arguments of the stand-in types; template parameter names (T0, T1, ...) are ours; bytes no
 // member names are gaps named by their offset)
 
-class BSFaceGenAnimationData;
 class BSFaceGenMorphDataHead;
 class BSGeometry;
 class BSTriShape;
@@ -250,21 +250,6 @@ enum SEX
 };
 
 // src: PDB 1.10.155 (base, members used, at their offsets, the size, 0x2e8, and the methods used)
-class BSFaceGenAnimationData : public NiExtraData
-{
-public:
-    bool Update(float afTime, bool abProceduralBlinking);
-    void ResetCurrentMorphs(float afTime);
-
-    unsigned char unknown018[0x2c0];
-    bool bChangedLastUpdate;
-    bool bMustUpdate;
-    unsigned char unknown2da;
-    bool bDead;
-    SEX eSex;
-    unsigned char unknown2e0[0x8];
-};
-
 // src: PDB 1.10.155 (members, the size, 0x190, the flag enumeration, the flag accessors and the method declarations)
 class BSFaceGenNiNode : public NiNode
 {

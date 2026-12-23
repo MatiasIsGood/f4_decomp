@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "Actor.h"
+#include "BSFaceGenAnimationData.h"
 
 // @f4 0x140e450f0
 namespace f4m_140e450f0 {
@@ -470,7 +471,6 @@ void FUN_140e451f0(int64_t arg1,uint64_t arg2,uint64_t arg3)
 namespace f4m_140e45250 {
 class Actor;
 class TESObjectREFR;
-class BSFaceGenAnimationData;
 class HighProcessData;
 class MiddleHighProcessData;
 
@@ -732,7 +732,7 @@ struct AIProcess { // src: PDB 1.10.155
     HighProcessData *pHigh; // src: PDB 1.10.155
 };
 
-struct BSFaceGenAnimationData {}; // src: PDB 1.10.155
+// src: PDB 1.10.155
 
 // Declarations
 extern BSFaceGenAnimationData *FUN_140e703c0(AIProcess *thisptr, Actor *apForActor); // src: PDB 1.10.155
@@ -966,7 +966,6 @@ float AIProcess::GetDetectionModifierTimer() // src: PDB 1.10.155
 // @f4 0x140e45b70
 namespace f4m_140e45b70 {
 class Actor;
-class BSFaceGenAnimationData;
 class HandleManager;
 class TESObjectREFR;
 struct MiddleLowProcessData;

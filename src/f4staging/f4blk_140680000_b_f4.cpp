@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BaseFormComponent.h"
+#include "BSFaceGenAnimationData.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -115,15 +116,6 @@ public:
 };
 
 void* AllocateDefaultAlignedBytes(size_t uiSize);
-
-class BSFaceGenAnimationData
-{
-public:
-    BSFaceGenAnimationData();
-    static void* operator new(size_t uiSize) { return AllocateDefaultAlignedBytes(uiSize); }
-
-    uint64_t aUnknown[93];   // layout unknown; size from the allocation (0x2e8)
-};
 
 class BSFaceGenNiNode : public NiNode
 {
