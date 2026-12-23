@@ -88,5 +88,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [SeatownSin](https://github.com/SeatownSin) | 61 | 28,928 |
 | [MattNelGerva](https://github.com/MattNelGerva) | 168 | 28,543 |
 | [xaser101](https://github.com/xaser101) | 64 | 27,464 |
+| [EsotericRyoushi](https://github.com/EsotericRyoushi) | 91 | 23,685 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
