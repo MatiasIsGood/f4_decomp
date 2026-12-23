@@ -196,12 +196,21 @@ struct ContextScope {
     ~ContextScope() { DAT_146a8c9c0 = previous; }
 };
 
-int FUN_142af7210()
-{
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
+};
+
+struct SettingInit : SettingLifetime {
+    __forceinline SettingInit()
     {
         ContextScope scope(99);
         IniSettingAccess::AddToCollection(&DAT_143851a48);
     }
+};
+
+int FUN_142af7210()
+{
+    reinterpret_cast<SettingInit &>(DAT_143851a48).SettingInit::SettingInit();
     return atexit(FUN_142bff900);
 }
 }   // namespace f4m_142af7210
@@ -220,6 +229,12 @@ void FUN_142af7280()
 
 // @f4 0x142af7290
 namespace f4m_142af7290 {
+// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
+struct SettingLifetime
+{
+    ~SettingLifetime();
+};
+
 // src: placeholder name FUN_142af7290 (dynamic initializer for 'iMaxAnisotropy', PC_PDB_2019 0x142af7290)
 
 extern SettingT<INIPrefSettingCollection> DAT_143851c40;
@@ -241,10 +256,15 @@ struct ContextScope {
 
 int FUN_142af7290()
 {
+    struct SettingInit : SettingLifetime
     {
-        ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&DAT_143851c40);
-    }
+        __forceinline SettingInit()
+        {
+            ContextScope scope(99);
+            IniSettingAccess::AddToCollection(&DAT_143851c40);
+        }
+    };
+    reinterpret_cast<SettingInit &>(DAT_143851c40).SettingInit::SettingInit();
     return atexit(FUN_142bff960);
 }
 }   // namespace f4m_142af7290

@@ -296,16 +296,18 @@ void FUN_14269e240(Vector_14269e240* vector, size_t count)
 // @f4 0x14269e2a0
 namespace f4m_14269e2a0 {
 // src: PC_PDB_2019 0x14269e2a0
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_14269e2a0 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_14269e2a0 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -316,9 +318,6 @@ void FUN_142594590(void* apThis);
 
 FixedVectorImpl2_14269e2a0::FixedVectorImpl2_14269e2a0()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -329,16 +328,18 @@ FixedVectorImpl2_14269e2a0::FixedVectorImpl2_14269e2a0()
 // @f4 0x14269e2e0
 namespace f4m_14269e2e0 {
 // src: PC_PDB_2019 0x14269e2e0
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_14269e2e0 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_14269e2e0 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -349,9 +350,6 @@ void FUN_142594590(void* apThis);
 
 FixedVectorImpl2_14269e2e0::FixedVectorImpl2_14269e2e0()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -364,20 +362,38 @@ namespace f4m_14269e340 {
 // bnet wide string constructed from text: clears, then appends the text including its terminator.
 unsigned __int64 FUN_14259b740(const wchar_t* text); // string length
 
-class WideString_14269e340
+// Owns the text; its constructor leaves an empty string behind.
+class WideStringBase_14269e340
 {
 public:
-    WideString_14269e340(const wchar_t* text);
-    void FUN_14269ea90(const wchar_t* text, unsigned __int64 count); // append
-    std::vector<wchar_t> m_dynamicBuffer;
+    struct Range
+    {
+        wchar_t* m_begin;
+        wchar_t* m_end;
+        wchar_t* m_capacity;
+        Range() : m_begin(0), m_end(0), m_capacity(0) {}
+        void clear() { m_end = m_begin; }
+    };
+    WideStringBase_14269e340() : m_length(0)
+    {
+        m_buffer[0] = 0;
+        m_range.clear();
+    }
+    ~WideStringBase_14269e340();
+    Range m_range;
     unsigned __int64 m_length;
     wchar_t m_buffer[16];
 };
 
-WideString_14269e340::WideString_14269e340(const wchar_t* text) : m_length(0)
+class WideString_14269e340 : public WideStringBase_14269e340
 {
-    m_buffer[0] = 0;
-    m_dynamicBuffer.clear();
+public:
+    WideString_14269e340(const wchar_t* text);
+    void FUN_14269ea90(const wchar_t* text, unsigned __int64 count); // append
+};
+
+WideString_14269e340::WideString_14269e340(const wchar_t* text)
+{
     FUN_14269ea90(text, FUN_14259b740(text) + 1);
 }
 }   // namespace f4m_14269e340
@@ -387,20 +403,38 @@ namespace f4m_14269e3a0 {
 // bnet wide string constructed from text: clears, then appends the text including its terminator.
 unsigned __int64 FUN_14259b740(const wchar_t* text); // string length
 
-class WideString_14269e3a0
+// Owns the text; its constructor leaves an empty string behind.
+class WideStringBase_14269e3a0
 {
 public:
-    WideString_14269e3a0(const wchar_t* text);
-    void FUN_14269ea90(const wchar_t* text, unsigned __int64 count); // append
-    std::vector<wchar_t> m_dynamicBuffer;
+    struct Range
+    {
+        wchar_t* m_begin;
+        wchar_t* m_end;
+        wchar_t* m_capacity;
+        Range() : m_begin(0), m_end(0), m_capacity(0) {}
+        void clear() { m_end = m_begin; }
+    };
+    WideStringBase_14269e3a0() : m_length(0)
+    {
+        m_buffer[0] = 0;
+        m_range.clear();
+    }
+    ~WideStringBase_14269e3a0();
+    Range m_range;
     unsigned __int64 m_length;
     wchar_t m_buffer[16];
 };
 
-WideString_14269e3a0::WideString_14269e3a0(const wchar_t* text) : m_length(0)
+class WideString_14269e3a0 : public WideStringBase_14269e3a0
 {
-    m_buffer[0] = 0;
-    m_dynamicBuffer.clear();
+public:
+    WideString_14269e3a0(const wchar_t* text);
+    void FUN_14269ea90(const wchar_t* text, unsigned __int64 count); // append
+};
+
+WideString_14269e3a0::WideString_14269e3a0(const wchar_t* text)
+{
     FUN_14269ea90(text, FUN_14259b740(text) + 1);
 }
 }   // namespace f4m_14269e3a0

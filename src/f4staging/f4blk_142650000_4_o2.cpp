@@ -173,32 +173,10 @@ _142654180_CallbackWrapper::_142654180_CallbackWrapper(const _142654180_Callback
 
 // @f4 0x142654460
 namespace f4m_142654460 {
-extern "C" char DAT_14304e2d8;
-extern "C" char DAT_143038348;
-extern "C" void FUN_1425ff040(void*);
-
-struct Obj
-{
-    void* m_vtable;
-    unsigned __int64 m_f00;
-    unsigned __int64 m_f08;
-    unsigned __int64 m_f10;
-    unsigned __int64 m_f18;
-    unsigned __int64 m_f20;
-    unsigned __int64 m_f28;
-    unsigned __int64 m_f30;
-    unsigned __int64 m_f38;
-};
-
-// src: PC_PDB_2019 0x142654460
-void FUN_142654460(Obj* self)
-{
-    try {
-        self->m_vtable = &DAT_14304e2d8;
-        FUN_1425ff040((char*)self + 24);
-        try { self->m_vtable = &DAT_143038348; } catch (...) { self->m_vtable = &DAT_143038348; }
-    } catch (...) { self->m_vtable = &DAT_143038348; }
-}
+struct Base { virtual ~Base() {} };
+struct Member { ~Member(); };
+struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
+void FUN_142654460(Obj* self) { self->Obj::~Obj(); }
 }   // namespace f4m_142654460
 
 // @f4 0x1426544a0
@@ -863,32 +841,10 @@ _142654b80_CallbackWrapper::_142654b80_CallbackWrapper(const _142654b80_Callback
 
 // @f4 0x142654e50
 namespace f4m_142654e50 {
-extern "C" char DAT_14304e2d8;
-extern "C" char DAT_143038348;
-extern "C" void FUN_1425ff040(void*);
-
-struct Obj
-{
-    void* m_vtable;
-    unsigned __int64 m_f00;
-    unsigned __int64 m_f08;
-    unsigned __int64 m_f10;
-    unsigned __int64 m_f18;
-    unsigned __int64 m_f20;
-    unsigned __int64 m_f28;
-    unsigned __int64 m_f30;
-    unsigned __int64 m_f38;
-};
-
-// src: PC_PDB_2019 0x142654e50
-void FUN_142654e50(Obj* self)
-{
-    try {
-        self->m_vtable = &DAT_14304e2d8;
-        FUN_1425ff040((char*)self + 24);
-        try { self->m_vtable = &DAT_143038348; } catch (...) { self->m_vtable = &DAT_143038348; }
-    } catch (...) { self->m_vtable = &DAT_143038348; }
-}
+struct Base { virtual ~Base() {} };
+struct Member { ~Member(); };
+struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
+void FUN_142654e50(Obj* self) { self->Obj::~Obj(); }
 }   // namespace f4m_142654e50
 
 // @f4 0x142654e90

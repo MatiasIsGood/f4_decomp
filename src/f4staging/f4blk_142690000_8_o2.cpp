@@ -229,23 +229,12 @@ uint64_t FUN_1426982b0(const Object_1426982b0* object)
 
 // @f4 0x142698750
 namespace f4m_142698750 {
-extern "C" {
-    extern void* DAT_14306aca8;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
-}
-
 struct Member_142698750 {
-    ~Member_142698750() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142698750();   // 0x14260c2a0
 };
 
 struct Base_142698750 {
-    void* vftable;
-    ~Base_142698750() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142698750();   // 0x14260c030
 };
 
 struct HttpRequest_142698750 : public Base_142698750 {
@@ -255,12 +244,11 @@ struct HttpRequest_142698750 : public Base_142698750 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_142698750();
+    virtual ~HttpRequest_142698750();
 };
 
 // src: PDB 1.10.155
 HttpRequest_142698750::~HttpRequest_142698750() {
-    vftable = &DAT_14306aca8;
     if (m_cb_fn) {
         m_cb_fn(m_cb_ctx);
     }

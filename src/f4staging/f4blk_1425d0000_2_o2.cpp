@@ -253,43 +253,38 @@ UniquePtrHolder* UniquePtrHolder::FUN_1425d2480(void* a_ptr, void* a_deleter)
 namespace f4m_1425d25e0 {
 struct Base
 {
-    virtual Base *clone(Base *outer);
+    virtual Base *clone(void *outer);
 };
-
-struct Holder
+struct FuncBase
 {
     char pad0[0x18];
     Base *member;     // +0x18
-    void *tail;       // +0x20
+    ~FuncBase();
 };
-
-struct Guard
+struct Func : FuncBase
 {
-    void *p;
-    Guard(void *v) { p = v; }
-    ~Guard() { p = 0; }
-};
-
-// src: reasoned (copy constructor of an object holding a cloned pointer member)
-Holder *FUN_1425d25e0(Holder *dst, Holder *src)
-{
-    Guard guard(dst);
-    Base *m = src->member;
-
-    if (!m)
+    Func(const Func &src)
     {
-        dst->member = 0;
-    }
-    else
-    {
-        if (m == (Base *)src)
-            dst->member = m->clone((Base *)dst);
+        Base *m = src.member;
+        if (!m)
+            member = 0;
         else
-            dst->member = m->clone(0);
+        {
+            if (m == (Base *)&src)
+                member = m->clone(this);
+            else
+                member = m->clone(0);
+        }
     }
-
-    dst->tail = src->tail;
-    return dst;
+};
+struct Holder
+{
+    Func func;
+    void *tail;       // +0x20
+    Holder(const Holder &src);
+};
+Holder::Holder(const Holder &src) : func(src.func), tail(src.tail)
+{
 }
 }   // namespace f4m_1425d25e0
 

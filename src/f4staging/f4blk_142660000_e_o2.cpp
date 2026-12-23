@@ -9,32 +9,10 @@
 
 // @f4 0x14266e290
 namespace f4m_14266e290 {
-extern "C" char DAT_14304e2d8;
-extern "C" char DAT_143038348;
-extern "C" void FUN_1425ff040(void*);
-
-struct Obj
-{
-    void* m_vtable;
-    unsigned __int64 m_f00;
-    unsigned __int64 m_f08;
-    unsigned __int64 m_f10;
-    unsigned __int64 m_f18;
-    unsigned __int64 m_f20;
-    unsigned __int64 m_f28;
-    unsigned __int64 m_f30;
-    unsigned __int64 m_f38;
-};
-
-// src: PC_PDB_2019 0x14266e290
-void FUN_14266e290(Obj* self)
-{
-    try {
-        self->m_vtable = &DAT_14304e2d8;
-        FUN_1425ff040((char*)self + 24);
-        try { self->m_vtable = &DAT_143038348; } catch (...) { self->m_vtable = &DAT_143038348; }
-    } catch (...) { self->m_vtable = &DAT_143038348; }
-}
+struct Base { virtual ~Base() {} };
+struct Member { ~Member(); };
+struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
+void FUN_14266e290(Obj* self) { self->Obj::~Obj(); }
 }   // namespace f4m_14266e290
 
 // @f4 0x14266e2d0
@@ -757,32 +735,10 @@ _14266ea60_CallbackWrapper::_14266ea60_CallbackWrapper(const _14266ea60_Callback
 
 // @f4 0x14266ed10
 namespace f4m_14266ed10 {
-extern "C" char DAT_14304e2d8;
-extern "C" char DAT_143038348;
-extern "C" void FUN_1425ff040(void*);
-
-struct Obj
-{
-    void* m_vtable;
-    unsigned __int64 m_f00;
-    unsigned __int64 m_f08;
-    unsigned __int64 m_f10;
-    unsigned __int64 m_f18;
-    unsigned __int64 m_f20;
-    unsigned __int64 m_f28;
-    unsigned __int64 m_f30;
-    unsigned __int64 m_f38;
-};
-
-// src: PC_PDB_2019 0x14266ed10
-void FUN_14266ed10(Obj* self)
-{
-    try {
-        self->m_vtable = &DAT_14304e2d8;
-        FUN_1425ff040((char*)self + 24);
-        try { self->m_vtable = &DAT_143038348; } catch (...) { self->m_vtable = &DAT_143038348; }
-    } catch (...) { self->m_vtable = &DAT_143038348; }
-}
+struct Base { virtual ~Base() {} };
+struct Member { ~Member(); };
+struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
+void FUN_14266ed10(Obj* self) { self->Obj::~Obj(); }
 }   // namespace f4m_14266ed10
 
 // @f4 0x14266ed50

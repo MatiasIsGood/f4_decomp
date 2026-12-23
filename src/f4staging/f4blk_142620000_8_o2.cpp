@@ -138,23 +138,15 @@ void* FUN_142628170(void* apThis, const void* apString)
 // @f4 0x1426281d0
 namespace f4m_1426281d0 {
 extern "C" {
-    extern void* DAT_143053548;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
     void FUN_140003110(void* p);
 }
 
 struct Member_1426281d0 {
-    ~Member_1426281d0() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_1426281d0();   // 0x14260c2a0
 };
 
 struct Base_1426281d0 {
-    void* vftable;
-    ~Base_1426281d0() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_1426281d0();   // 0x14260c030
 };
 
 struct HttpRequest_1426281d0 : public Base_1426281d0 {
@@ -164,8 +156,7 @@ struct HttpRequest_1426281d0 : public Base_1426281d0 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_1426281d0() {
-        vftable = &DAT_143053548;
+    virtual ~HttpRequest_1426281d0() {
         if (m_cb_fn) {
             m_cb_fn(m_cb_ctx);
         }
@@ -175,7 +166,7 @@ struct HttpRequest_1426281d0 : public Base_1426281d0 {
 
 // src: PDB 1.10.155
 void* scalar_dtor_1426281d0(HttpRequest_1426281d0* p, unsigned int flags) {
-    p->~HttpRequest_1426281d0();
+    p->HttpRequest_1426281d0::~HttpRequest_1426281d0();
     if (flags & 1) {
         FUN_140003110(p);
     }
@@ -989,23 +980,12 @@ UgcAddVideoRequest::UgcAddVideoRequest(void* url, void* p, void* contentId, void
 
 // @f4 0x142628fe0
 namespace f4m_142628fe0 {
-extern "C" {
-    extern void* DAT_143050228;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
-}
-
 struct Member_142628fe0 {
-    ~Member_142628fe0() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142628fe0();   // 0x14260c2a0
 };
 
 struct Base_142628fe0 {
-    void* vftable;
-    ~Base_142628fe0() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142628fe0();   // 0x14260c030
 };
 
 struct HttpRequest_142628fe0 : public Base_142628fe0 {
@@ -1015,12 +995,11 @@ struct HttpRequest_142628fe0 : public Base_142628fe0 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_142628fe0();
+    virtual ~HttpRequest_142628fe0();
 };
 
 // src: PDB 1.10.155
 HttpRequest_142628fe0::~HttpRequest_142628fe0() {
-    vftable = &DAT_143050228;
     if (m_cb_fn) {
         m_cb_fn(m_cb_ctx);
     }

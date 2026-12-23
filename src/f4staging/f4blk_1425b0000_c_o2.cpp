@@ -380,30 +380,32 @@ namespace _detail {
 
 extern void FUN_1425bf740(void *self, const char *s);
 
-template <class C, int N, int A, int B, class Alloc>
-class FixedString : public std::_Container_base0 {
+// The three pointers and the destructor that frees them; the string itself adds nothing to clean up.
+template <class Alloc>
+class FixedStringStorage : public std::_Container_base0 {
 public:
-	FixedString(const C *ptr);
-	~FixedString() {}
-
+	FixedStringStorage() : first(0), second(0), third(0) {}
+	~FixedStringStorage();
+	void clear() { this->_Orphan_all(); second = first; }
 	unsigned long long first;
 	unsigned long long second;
 	unsigned long long third;
+};
+template <class C, int N, int A, int B, class Alloc>
+class FixedString : public FixedStringStorage<Alloc> {
+public:
+	FixedString(const C *ptr);
+
 	unsigned long long fourth;
 	unsigned char flag;
-	Alloc alloc;
 };
 
 template <class C, int N, int A, int B, class Alloc>
 FixedString<C, N, A, B, Alloc>::FixedString(const C *ptr)
 {
-	this->first = 0;
-	this->second = 0;
-	this->third = 0;
 	this->fourth = 0;
 	this->flag = 0;
-	this->_Orphan_all();
-	this->second = this->first;
+	this->clear();
 	FUN_1425bf740(this, ptr);
 }
 
@@ -623,30 +625,32 @@ namespace _detail {
 
 extern void FUN_1425bf9a0(void *self, const char *s);
 
-template <class C, int N, int A, int B, class Alloc>
-class FixedString : public std::_Container_base0 {
+// The three pointers and the destructor that frees them; the string itself adds nothing to clean up.
+template <class Alloc>
+class FixedStringStorage : public std::_Container_base0 {
 public:
-	FixedString(const C *ptr);
-	~FixedString() {}
-
+	FixedStringStorage() : first(0), second(0), third(0) {}
+	~FixedStringStorage();
+	void clear() { this->_Orphan_all(); second = first; }
 	unsigned long long first;
 	unsigned long long second;
 	unsigned long long third;
+};
+template <class C, int N, int A, int B, class Alloc>
+class FixedString : public FixedStringStorage<Alloc> {
+public:
+	FixedString(const C *ptr);
+
 	unsigned long long fourth;
 	unsigned char flag;
-	Alloc alloc;
 };
 
 template <class C, int N, int A, int B, class Alloc>
 FixedString<C, N, A, B, Alloc>::FixedString(const C *ptr)
 {
-	this->first = 0;
-	this->second = 0;
-	this->third = 0;
 	this->fourth = 0;
 	this->flag = 0;
-	this->_Orphan_all();
-	this->second = this->first;
+	this->clear();
 	FUN_1425bf9a0(this, ptr);
 }
 

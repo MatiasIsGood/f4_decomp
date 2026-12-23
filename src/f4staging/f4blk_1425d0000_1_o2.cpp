@@ -399,23 +399,23 @@ namespace f4m_1425d1570 {
 // src: PC_PDB_2019 0x1425d1570
 // Callback copy constructor: store the Callback vtable, copy the two leading fields, leave the
 // owning pointer empty, default-init the HttpResponseInfo string slots, and assert that the source
-// did not have data set. Store m_dataSet through *& so the assert reloads from this and the zero
-// block can xor eax. Class name is unique per address (Q6).
+// did not have data set. Class name is unique per address (Q6).
 extern void *DAT_143048460;
 bool FUN_14259b540(const char *expr, const char *a, const char *b, int line);
 
-struct CallbackBase_1425d1570 {
-	void *vtable;
-	~CallbackBase_1425d1570();
+struct __declspec(novtable) CallbackBase_1425d1570 {
+	__forceinline CallbackBase_1425d1570() {}
+	virtual ~CallbackBase_1425d1570();
 };
 
-struct CallbackStub_1425d1570 : CallbackBase_1425d1570 {
-	void *field_08;
-	unsigned char m_dataSet;
-	char pad_11[7];
-	void *owned_ptr;
-	void *owned_deleter;
-	void *field_28;
+struct OwnedPtr_1425d1570 {
+	void *ptr;
+	void *deleter;
+	OwnedPtr_1425d1570() : ptr(0), deleter(0) {}
+	~OwnedPtr_1425d1570();
+};
+
+struct Http_1425d1570 {
 	unsigned long long http_30;
 	char pad_38[8];
 	unsigned long long http_40;
@@ -424,22 +424,30 @@ struct CallbackStub_1425d1570 : CallbackBase_1425d1570 {
 	unsigned long long http_250;
 	unsigned char http_258;
 
+	Http_1425d1570()
+	{
+		http_30 = 0xffffffffffffffffull;
+		http_40 = 0;
+		http_48 = 0;
+		http_250 = 0;
+		http_258 = 0;
+	}
+};
+
+struct CallbackStub_1425d1570 : CallbackBase_1425d1570 {
+	void *field_08;
+	unsigned char m_dataSet;
+	char pad_11[7];
+	OwnedPtr_1425d1570 owned;
+	void *field_28;
+	Http_1425d1570 http;
+
 	CallbackStub_1425d1570(const CallbackStub_1425d1570 &other);
 };
 
 CallbackStub_1425d1570::CallbackStub_1425d1570(const CallbackStub_1425d1570 &other)
+	: field_08(other.field_08), m_dataSet(other.m_dataSet), field_28(0)
 {
-	vtable = &DAT_143048460;
-	field_08 = other.field_08;
-	*&m_dataSet = other.m_dataSet;
-	owned_ptr = 0;
-	owned_deleter = 0;
-	field_28 = 0;
-	http_30 = 0xffffffffffffffffull;
-	http_40 = 0;
-	http_48 = 0;
-	http_250 = 0;
-	http_258 = 0;
 	const bool data_ok = !m_dataSet;
 	if (!data_ok) {
 		if (FUN_14259b540(

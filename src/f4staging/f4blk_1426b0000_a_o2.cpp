@@ -676,29 +676,20 @@ Request1426ba9f0* Request1426ba9f0::FUN_1426ba9f0(void* name, void* unused, void
 
 // @f4 0x1426bac20
 namespace f4m_1426bac20 {
-extern "C" {
-    extern void* DAT_14303b4d8;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_1426bac20 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1426bac20() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1426bac20() {}
 };
 
 struct Callback_1426bac20 : public CallbackBase_1426bac20 {
-    ~Callback_1426bac20();
+    virtual ~Callback_1426bac20();
 };
 
 // src: PDB 1.10.155
 Callback_1426bac20::~Callback_1426bac20() {
-    vftable = &DAT_14303b4d8;
     if (m_fn) {
         m_fn(m_ctx);
     }

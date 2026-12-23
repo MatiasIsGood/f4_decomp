@@ -108,10 +108,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        UniquePtr<To> tmp(static_cast<To*>(ptr.Release()), newDeleter);
-        UniquePtr<To> result;
-        result.Swap(tmp);
-        return result;
+        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
     }
 
 private:
@@ -214,10 +211,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        UniquePtr<To> tmp(static_cast<To*>(ptr.Release()), newDeleter);
-        UniquePtr<To> result;
-        result.Swap(tmp);
-        return result;
+        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
     }
 
 private:
@@ -319,10 +313,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        UniquePtr<To> tmp(static_cast<To*>(ptr.Release()), newDeleter);
-        UniquePtr<To> result;
-        result.Swap(tmp);
-        return result;
+        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
     }
 
 private:
@@ -424,10 +415,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        UniquePtr<To> tmp(static_cast<To*>(ptr.Release()), newDeleter);
-        UniquePtr<To> result;
-        result.Swap(tmp);
-        return result;
+        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
     }
 
 private:
@@ -585,10 +573,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        UniquePtr<To> tmp(static_cast<To*>(ptr.Release()), newDeleter);
-        UniquePtr<To> result;
-        result.Swap(tmp);
-        return result;
+        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
     }
 
 private:
@@ -685,10 +670,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        UniquePtr<To> tmp(static_cast<To*>(ptr.Release()), newDeleter);
-        UniquePtr<To> result;
-        result.Swap(tmp);
-        return result;
+        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
     }
 
 private:
@@ -785,10 +767,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        UniquePtr<To> tmp(static_cast<To*>(ptr.Release()), newDeleter);
-        UniquePtr<To> result;
-        result.Swap(tmp);
-        return result;
+        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
     }
 
 private:

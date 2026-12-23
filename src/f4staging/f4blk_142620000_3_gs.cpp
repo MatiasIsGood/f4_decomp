@@ -8,11 +8,9 @@ namespace f4m_142623100 {
 extern "C" {
     extern const wchar_t DAT_143050698[];
     extern void (*DAT_1465a34c0)(void*);
-    void* FUN_1426088d0(void* out, const void* globalInfo);
     unsigned long long FUN_14259b760(const wchar_t* s);
 }
 void FUN_14260cfb0(void* fixedStr, const wchar_t* s, unsigned long long len);
-void FUN_142607f90(void* req, void* name, void* val);
 
 struct NetString2000_142623100 {
     void* ptr;
@@ -24,28 +22,34 @@ struct NetString2000_142623100 {
     }
 };
 
-struct NetString48_142623100 {
+struct NetStringBase_142623100 {
     void* ptr;
     unsigned long long unk08;
     unsigned long long len;
     unsigned long long cap;
+    NetStringBase_142623100() : ptr(0), len(0) {}
+    ~NetStringBase_142623100() {
+        if (ptr) {
+            DAT_1465a34c0(ptr);
+        }
+    }
+};
+
+struct NetString48_142623100 : NetStringBase_142623100 {
     wchar_t buf[48];
 
     NetString48_142623100(const wchar_t* s) {
-        ptr = 0;
-        len = 0;
         cap = 0;
         buf[0] = 0;
         unk08 = 0;
         unsigned long long l = FUN_14259b760(s);
         FUN_14260cfb0(this, s, l);
     }
-    ~NetString48_142623100() {
-        if (ptr) {
-            DAT_1465a34c0(ptr);
-        }
-    }
+    ~NetString48_142623100() {}
 };
+
+NetString2000_142623100 FUN_1426088d0(const void* globalInfo);
+void FUN_142607f90(void* req, const NetString48_142623100& name, const NetString2000_142623100& val);
 
 struct HttpRequest_142623100 {
     void AddUserAgentHeader(const void* globalInfo);
@@ -53,10 +57,7 @@ struct HttpRequest_142623100 {
 
 // src: PDB 1.10.155
 void HttpRequest_142623100::AddUserAgentHeader(const void* globalInfo) {
-    NetString2000_142623100 ua;
-    void* ua_ptr = FUN_1426088d0(&ua, globalInfo);
-    NetString48_142623100 hdr(DAT_143050698);
-    FUN_142607f90(this, &hdr, ua_ptr);
+    FUN_142607f90(this, NetString48_142623100(DAT_143050698), FUN_1426088d0(globalInfo));
 }
 }   // namespace f4m_142623100
 

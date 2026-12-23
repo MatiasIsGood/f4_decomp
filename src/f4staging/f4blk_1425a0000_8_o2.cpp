@@ -563,16 +563,18 @@ void FUN_1425a8fb0(void* a_first, void* a_last, Less_1425a8fb0 a_pred)
 // @f4 0x1425a8fe0
 namespace f4m_1425a8fe0 {
 // src: PC_PDB_2019 0x1425a8fe0
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_1425a8fe0 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_1425a8fe0 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -583,9 +585,6 @@ void FUN_1425ab7e0(void* apThis);
 
 FixedVectorImpl2_1425a8fe0::FixedVectorImpl2_1425a8fe0()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;

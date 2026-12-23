@@ -15,23 +15,15 @@
 // @f4 0x142632010
 namespace f4m_142632010 {
 extern "C" {
-    extern void* DAT_1430551f8;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
     void FUN_140003110(void* p);
 }
 
 struct Member_142632010 {
-    ~Member_142632010() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142632010();   // 0x14260c2a0
 };
 
 struct Base_142632010 {
-    void* vftable;
-    ~Base_142632010() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142632010();   // 0x14260c030
 };
 
 struct HttpRequest_142632010 : public Base_142632010 {
@@ -41,8 +33,7 @@ struct HttpRequest_142632010 : public Base_142632010 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_142632010() {
-        vftable = &DAT_1430551f8;
+    virtual ~HttpRequest_142632010() {
         if (m_cb_fn) {
             m_cb_fn(m_cb_ctx);
         }
@@ -52,7 +43,7 @@ struct HttpRequest_142632010 : public Base_142632010 {
 
 // src: PDB 1.10.155
 void* scalar_dtor_142632010(HttpRequest_142632010* p, unsigned int flags) {
-    p->~HttpRequest_142632010();
+    p->HttpRequest_142632010::~HttpRequest_142632010();
     if (flags & 1) {
         FUN_140003110(p);
     }

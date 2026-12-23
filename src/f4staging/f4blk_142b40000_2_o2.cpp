@@ -6,6 +6,12 @@
 
 // @f4 0x142b42050
 namespace f4m_142b42050 {
+// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
+struct SettingLifetime
+{
+    ~SettingLifetime();
+};
+
 // src: placeholder name FUN_142b42050 (dynamic initializer for 'uPersistentUuidData1', PC_PDB_2019 0x142b42050)
 
 extern SettingT<INIPrefSettingCollection> DAT_1438b0ba0;
@@ -27,16 +33,27 @@ struct ContextScope {
 
 int FUN_142b42050()
 {
+    struct SettingInit : SettingLifetime
     {
-        ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&DAT_1438b0ba0);
-    }
+        __forceinline SettingInit()
+        {
+            ContextScope scope(99);
+            IniSettingAccess::AddToCollection(&DAT_1438b0ba0);
+        }
+    };
+    reinterpret_cast<SettingInit &>(DAT_1438b0ba0).SettingInit::SettingInit();
     return atexit(FUN_142c04650);
 }
 }   // namespace f4m_142b42050
 
 // @f4 0x142b420c0
 namespace f4m_142b420c0 {
+// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
+struct SettingLifetime
+{
+    ~SettingLifetime();
+};
+
 // src: placeholder name FUN_142b420c0 (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b420c0)
 
 extern SettingT<INIPrefSettingCollection> DAT_1438b0bb8;
@@ -58,16 +75,27 @@ struct ContextScope {
 
 int FUN_142b420c0()
 {
+    struct SettingInit : SettingLifetime
     {
-        ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&DAT_1438b0bb8);
-    }
+        __forceinline SettingInit()
+        {
+            ContextScope scope(99);
+            IniSettingAccess::AddToCollection(&DAT_1438b0bb8);
+        }
+    };
+    reinterpret_cast<SettingInit &>(DAT_1438b0bb8).SettingInit::SettingInit();
     return atexit(FUN_142c046a0);
 }
 }   // namespace f4m_142b420c0
 
 // @f4 0x142b42130
 namespace f4m_142b42130 {
+// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
+struct SettingLifetime
+{
+    ~SettingLifetime();
+};
+
 // src: placeholder name FUN_142b42130 (dynamic initializer for 'bEnableBNetPlatform', PC_PDB_2019 0x142b42130)
 
 extern SettingT<INIPrefSettingCollection> DAT_1438b0bd0;
@@ -89,10 +117,15 @@ struct ContextScope {
 
 int FUN_142b42130()
 {
+    struct SettingInit : SettingLifetime
     {
-        ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&DAT_1438b0bd0);
-    }
+        __forceinline SettingInit()
+        {
+            ContextScope scope(99);
+            IniSettingAccess::AddToCollection(&DAT_1438b0bd0);
+        }
+    };
+    reinterpret_cast<SettingInit &>(DAT_1438b0bd0).SettingInit::SettingInit();
     return atexit(FUN_142c046f0);
 }
 }   // namespace f4m_142b42130
@@ -297,12 +330,21 @@ struct ContextScope {
     ~ContextScope() { DAT_146a8c9c0 = previous; }
 };
 
-int FUN_142b42390()
-{
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
+};
+
+struct SettingInit : SettingLifetime {
+    __forceinline SettingInit()
     {
         ContextScope scope(99);
         IniSettingAccess::AddToCollection(&DAT_1438b0d70);
     }
+};
+
+int FUN_142b42390()
+{
+    reinterpret_cast<SettingInit &>(DAT_1438b0d70).SettingInit::SettingInit();
     return atexit(FUN_142c04750);
 }
 }   // namespace f4m_142b42390
@@ -328,12 +370,21 @@ struct ContextScope {
     ~ContextScope() { DAT_146a8c9c0 = previous; }
 };
 
-int FUN_142b42400()
-{
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
+};
+
+struct SettingInit : SettingLifetime {
+    __forceinline SettingInit()
     {
         ContextScope scope(99);
         IniSettingAccess::AddToCollection(&DAT_1438b0db8);
     }
+};
+
+int FUN_142b42400()
+{
+    reinterpret_cast<SettingInit &>(DAT_1438b0db8).SettingInit::SettingInit();
     return atexit(FUN_142c047a0);
 }
 }   // namespace f4m_142b42400
@@ -359,12 +410,21 @@ struct ContextScope {
     ~ContextScope() { DAT_146a8c9c0 = previous; }
 };
 
-int FUN_142b42470()
-{
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
+};
+
+struct SettingInit : SettingLifetime {
+    __forceinline SettingInit()
     {
         ContextScope scope(99);
         IniSettingAccess::AddToCollection(&DAT_1438b0d88);
     }
+};
+
+int FUN_142b42470()
+{
+    reinterpret_cast<SettingInit &>(DAT_1438b0d88).SettingInit::SettingInit();
     return atexit(FUN_142c047f0);
 }
 }   // namespace f4m_142b42470
@@ -390,12 +450,21 @@ struct ContextScope {
     ~ContextScope() { DAT_146a8c9c0 = previous; }
 };
 
-int FUN_142b424e0()
-{
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
+};
+
+struct SettingInit : SettingLifetime {
+    __forceinline SettingInit()
     {
         ContextScope scope(99);
         IniSettingAccess::AddToCollection(&DAT_1438b0e00);
     }
+};
+
+int FUN_142b424e0()
+{
+    reinterpret_cast<SettingInit &>(DAT_1438b0e00).SettingInit::SettingInit();
     return atexit(FUN_142c04840);
 }
 }   // namespace f4m_142b424e0
@@ -421,12 +490,21 @@ struct ContextScope {
     ~ContextScope() { DAT_146a8c9c0 = previous; }
 };
 
-int FUN_142b42550()
-{
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
+};
+
+struct SettingInit : SettingLifetime {
+    __forceinline SettingInit()
     {
         ContextScope scope(99);
         IniSettingAccess::AddToCollection(&DAT_1438b0dd0);
     }
+};
+
+int FUN_142b42550()
+{
+    reinterpret_cast<SettingInit &>(DAT_1438b0dd0).SettingInit::SettingInit();
     return atexit(FUN_142c04890);
 }
 }   // namespace f4m_142b42550
@@ -452,12 +530,21 @@ struct ContextScope {
     ~ContextScope() { DAT_146a8c9c0 = previous; }
 };
 
-int FUN_142b425c0()
-{
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
+};
+
+struct SettingInit : SettingLifetime {
+    __forceinline SettingInit()
     {
         ContextScope scope(99);
         IniSettingAccess::AddToCollection(&DAT_1438b0e18);
     }
+};
+
+int FUN_142b425c0()
+{
+    reinterpret_cast<SettingInit &>(DAT_1438b0e18).SettingInit::SettingInit();
     return atexit(FUN_142c048e0);
 }
 }   // namespace f4m_142b425c0
@@ -483,12 +570,21 @@ struct ContextScope {
     ~ContextScope() { DAT_146a8c9c0 = previous; }
 };
 
-int FUN_142b42630()
-{
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
+};
+
+struct SettingInit : SettingLifetime {
+    __forceinline SettingInit()
     {
         ContextScope scope(99);
         IniSettingAccess::AddToCollection(&DAT_1438b0de8);
     }
+};
+
+int FUN_142b42630()
+{
+    reinterpret_cast<SettingInit &>(DAT_1438b0de8).SettingInit::SettingInit();
     return atexit(FUN_142c04930);
 }
 }   // namespace f4m_142b42630
@@ -514,12 +610,21 @@ struct ContextScope {
     ~ContextScope() { DAT_146a8c9c0 = previous; }
 };
 
-int FUN_142b426a0()
-{
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
+};
+
+struct SettingInit : SettingLifetime {
+    __forceinline SettingInit()
     {
         ContextScope scope(99);
         IniSettingAccess::AddToCollection(&DAT_1438b0e30);
     }
+};
+
+int FUN_142b426a0()
+{
+    reinterpret_cast<SettingInit &>(DAT_1438b0e30).SettingInit::SettingInit();
     return atexit(FUN_142c04980);
 }
 }   // namespace f4m_142b426a0
@@ -545,12 +650,21 @@ struct ContextScope {
     ~ContextScope() { DAT_146a8c9c0 = previous; }
 };
 
-int FUN_142b42710()
-{
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
+};
+
+struct SettingInit : SettingLifetime {
+    __forceinline SettingInit()
     {
         ContextScope scope(99);
         IniSettingAccess::AddToCollection(&DAT_1438b0d40);
     }
+};
+
+int FUN_142b42710()
+{
+    reinterpret_cast<SettingInit &>(DAT_1438b0d40).SettingInit::SettingInit();
     return atexit(FUN_142c049d0);
 }
 }   // namespace f4m_142b42710
@@ -576,12 +690,21 @@ struct ContextScope {
     ~ContextScope() { DAT_146a8c9c0 = previous; }
 };
 
-int FUN_142b42780()
-{
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
+};
+
+struct SettingInit : SettingLifetime {
+    __forceinline SettingInit()
     {
         ContextScope scope(99);
         IniSettingAccess::AddToCollection(&DAT_1438b0da0);
     }
+};
+
+int FUN_142b42780()
+{
+    reinterpret_cast<SettingInit &>(DAT_1438b0da0).SettingInit::SettingInit();
     return atexit(FUN_142c04a20);
 }
 }   // namespace f4m_142b42780
@@ -607,12 +730,21 @@ struct ContextScope {
     ~ContextScope() { DAT_146a8c9c0 = previous; }
 };
 
-int FUN_142b427f0()
-{
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
+};
+
+struct SettingInit : SettingLifetime {
+    __forceinline SettingInit()
     {
         ContextScope scope(99);
         IniSettingAccess::AddToCollection(&DAT_1438b0d58);
     }
+};
+
+int FUN_142b427f0()
+{
+    reinterpret_cast<SettingInit &>(DAT_1438b0d58).SettingInit::SettingInit();
     return atexit(FUN_142c04a70);
 }
 }   // namespace f4m_142b427f0
@@ -638,12 +770,21 @@ struct ContextScope {
     ~ContextScope() { DAT_146a8c9c0 = previous; }
 };
 
-int FUN_142b42860()
-{
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
+};
+
+struct SettingInit : SettingLifetime {
+    __forceinline SettingInit()
     {
         ContextScope scope(99);
         IniSettingAccess::AddToCollection(&DAT_1438b0e48);
     }
+};
+
+int FUN_142b42860()
+{
+    reinterpret_cast<SettingInit &>(DAT_1438b0e48).SettingInit::SettingInit();
     return atexit(FUN_142c04ac0);
 }
 }   // namespace f4m_142b42860
@@ -1039,12 +1180,21 @@ struct ContextScope {
     ~ContextScope() { DAT_146a8c9c0 = previous; }
 };
 
-int FUN_142b42cb0()
-{
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
+};
+
+struct SettingInit : SettingLifetime {
+    __forceinline SettingInit()
     {
         ContextScope scope(99);
         IniSettingAccess::AddToCollection(&DAT_1438b28b0);
     }
+};
+
+int FUN_142b42cb0()
+{
+    reinterpret_cast<SettingInit &>(DAT_1438b28b0).SettingInit::SettingInit();
     return atexit(FUN_142c04b30);
 }
 }   // namespace f4m_142b42cb0
@@ -1249,12 +1399,21 @@ struct ContextScope {
     ~ContextScope() { DAT_146a8c9c0 = previous; }
 };
 
-int FUN_142b42f10()
-{
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
+};
+
+struct SettingInit : SettingLifetime {
+    __forceinline SettingInit()
     {
         ContextScope scope(99);
         IniSettingAccess::AddToCollection(&DAT_1438b28e0);
     }
+};
+
+int FUN_142b42f10()
+{
+    reinterpret_cast<SettingInit &>(DAT_1438b28e0).SettingInit::SettingInit();
     return atexit(FUN_142c04ba0);
 }
 }   // namespace f4m_142b42f10

@@ -859,23 +859,12 @@ void FUN_14265cb10(OwnerSlot58A* self)
 
 // @f4 0x14265cc40
 namespace f4m_14265cc40 {
-extern "C" {
-    extern void* DAT_1430593a8;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
-}
-
 struct Member_14265cc40 {
-    ~Member_14265cc40() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_14265cc40();   // 0x14260c2a0
 };
 
 struct Base_14265cc40 {
-    void* vftable;
-    ~Base_14265cc40() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_14265cc40();   // 0x14260c030
 };
 
 struct HttpRequest_14265cc40 : public Base_14265cc40 {
@@ -885,12 +874,11 @@ struct HttpRequest_14265cc40 : public Base_14265cc40 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_14265cc40();
+    virtual ~HttpRequest_14265cc40();
 };
 
 // src: PDB 1.10.155
 HttpRequest_14265cc40::~HttpRequest_14265cc40() {
-    vftable = &DAT_1430593a8;
     if (m_cb_fn) {
         m_cb_fn(m_cb_ctx);
     }
@@ -901,23 +889,15 @@ HttpRequest_14265cc40::~HttpRequest_14265cc40() {
 // @f4 0x14265cca0
 namespace f4m_14265cca0 {
 extern "C" {
-    extern void* DAT_1430593a8;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
     void FUN_140003110(void* p);
 }
 
 struct Member_14265cca0 {
-    ~Member_14265cca0() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_14265cca0();   // 0x14260c2a0
 };
 
 struct Base_14265cca0 {
-    void* vftable;
-    ~Base_14265cca0() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_14265cca0();   // 0x14260c030
 };
 
 struct HttpRequest_14265cca0 : public Base_14265cca0 {
@@ -927,8 +907,7 @@ struct HttpRequest_14265cca0 : public Base_14265cca0 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_14265cca0() {
-        vftable = &DAT_1430593a8;
+    virtual ~HttpRequest_14265cca0() {
         if (m_cb_fn) {
             m_cb_fn(m_cb_ctx);
         }
@@ -938,7 +917,7 @@ struct HttpRequest_14265cca0 : public Base_14265cca0 {
 
 // src: PDB 1.10.155
 void* scalar_dtor_14265cca0(HttpRequest_14265cca0* p, unsigned int flags) {
-    p->~HttpRequest_14265cca0();
+    p->HttpRequest_14265cca0::~HttpRequest_14265cca0();
     if (flags & 1) {
         FUN_140003110(p);
     }

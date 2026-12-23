@@ -62,16 +62,18 @@ void FUN_1425ec0d0(UniquePtr& x, UniquePtr& y) {
 // @f4 0x1425ec180
 namespace f4m_1425ec180 {
 // src: PC_PDB_2019 0x1425ec180
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl_1425ec180 : UnwindBase
+struct FixedVectorBase
 {
 	void* m_p0;
 	void* m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl_1425ec180 : FixedVectorBase
+{
 	void* m_p3;
 
 	FixedVectorImpl_1425ec180(void* apFirst, void* apLast);
@@ -81,9 +83,6 @@ void FUN_1425ec420(void* apThis, void* apFirst, void* apLast);
 
 FixedVectorImpl_1425ec180::FixedVectorImpl_1425ec180(void* apFirst, void* apLast)
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	FUN_1425ec420(this, apFirst, apLast);
 }

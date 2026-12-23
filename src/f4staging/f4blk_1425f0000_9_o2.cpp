@@ -19,6 +19,7 @@ class Owner {
     Owner& operator=(const Owner&);
 public:
     Owner() : m_ptr(nullptr), m_deleter(nullptr) {}
+    Owner(Payload* p, Deleter d) : m_ptr(p), m_deleter(d) {}
     Owner(Owner&& other) : m_ptr(other.Release()), m_deleter(other.m_deleter) {
         other.m_deleter = nullptr;
     }
@@ -42,10 +43,7 @@ static_assert(sizeof(Owner) == 16, "ownership pair");
 using namespace OwnerTransfer_1425f9040;
 
 Owner FUN_1425f9040(Owner&& source, Deleter newDeleter) {
-    Payload* object = source.Release();
-    Owner result;
-    result.Reset(object, newDeleter);
-    return result;
+    return Owner(Owner(source.Release(), newDeleter));
 }
 }   // namespace f4m_1425f9040
 
@@ -236,16 +234,18 @@ namespace bnet
 // @f4 0x1425f9390
 namespace f4m_1425f9390 {
 // src: PC_PDB_2019 0x1425f9390
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_1425f9390 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_1425f9390 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -256,9 +256,6 @@ void FUN_1425fa380(void* apThis);
 
 FixedVectorImpl2_1425f9390::FixedVectorImpl2_1425f9390()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -321,16 +318,18 @@ void* FUN_1425f9430(void* apArg1, void* apArg2)
 // @f4 0x1425f9460
 namespace f4m_1425f9460 {
 // src: PC_PDB_2019 0x1425f9460
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_1425f9460 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_1425f9460 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -341,9 +340,6 @@ void FUN_1425fa6f0(void* apThis);
 
 FixedVectorImpl2_1425f9460::FixedVectorImpl2_1425f9460()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -377,16 +373,18 @@ BNetFixedBuffer* FUN_1425f94a0(BNetFixedBuffer* target, const BNetFixedBuffer* s
 // @f4 0x1425f94d0
 namespace f4m_1425f94d0 {
 // src: PC_PDB_2019 0x1425f94d0
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_1425f94d0 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_1425f94d0 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -397,9 +395,6 @@ void FUN_1425fa380(void* apThis);
 
 FixedVectorImpl2_1425f94d0::FixedVectorImpl2_1425f94d0()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -455,16 +450,18 @@ void* FUN_1425f9570(void* apArg1, void* apArg2)
 // @f4 0x1425f95a0
 namespace f4m_1425f95a0 {
 // src: PC_PDB_2019 0x1425f95a0
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_1425f95a0 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_1425f95a0 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -475,9 +472,6 @@ void FUN_1425fa6f0(void* apThis);
 
 FixedVectorImpl2_1425f95a0::FixedVectorImpl2_1425f95a0()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;

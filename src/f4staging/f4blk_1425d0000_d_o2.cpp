@@ -199,7 +199,8 @@ struct CallbackMove_1425dd240 {
     void* m_ctx;
     void (*m_fn)(void*);
 
-    CallbackMove_1425dd240(void*& ctx, void (*&fn)(void*)) {
+    CallbackMove_1425dd240() : m_ctx(0), m_fn(0) {}
+    void Take(void*& ctx, void (*&fn)(void*)) {
         void (*tmp_fn)(void*) = fn;
         fn = 0;
         m_fn = tmp_fn;
@@ -237,7 +238,8 @@ void CallbackBind_1425dd240::Call() {
     }
     void* a28 = m_arg28;
     if (!m_called) {
-        CallbackMove_1425dd240 tmp(m_ctx, m_fn);
+        CallbackMove_1425dd240 tmp;
+        tmp.Take(m_ctx, m_fn);
         if (tmp.m_fn) {
             tmp.m_fn(tmp.m_ctx);
         }
@@ -259,7 +261,8 @@ struct CallbackMove_1425dd300 {
     void* m_ctx;
     void (*m_fn)(void*);
 
-    CallbackMove_1425dd300(void*& ctx, void (*&fn)(void*)) {
+    CallbackMove_1425dd300() : m_ctx(0), m_fn(0) {}
+    void Take(void*& ctx, void (*&fn)(void*)) {
         void (*tmp_fn)(void*) = fn;
         fn = 0;
         m_fn = tmp_fn;
@@ -297,7 +300,8 @@ void CallbackBind_1425dd300::Call() {
     }
     void* a28 = m_arg28;
     if (!m_called) {
-        CallbackMove_1425dd300 tmp(m_ctx, m_fn);
+        CallbackMove_1425dd300 tmp;
+        tmp.Take(m_ctx, m_fn);
         if (tmp.m_fn) {
             tmp.m_fn(tmp.m_ctx);
         }

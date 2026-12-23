@@ -943,16 +943,18 @@ void FUN_142647f10(OwnerSlot58A* self)
 // @f4 0x142647f50
 namespace f4m_142647f50 {
 // src: PC_PDB_2019 0x142647f50
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_142647f50 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_142647f50 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -963,9 +965,6 @@ void FUN_1426485c0(void* apThis);
 
 FixedVectorImpl2_142647f50::FixedVectorImpl2_142647f50()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -976,16 +975,18 @@ FixedVectorImpl2_142647f50::FixedVectorImpl2_142647f50()
 // @f4 0x142647f90
 namespace f4m_142647f90 {
 // src: PC_PDB_2019 0x142647f90
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_142647f90 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_142647f90 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -996,9 +997,6 @@ void FUN_1426485c0(void* apThis);
 
 FixedVectorImpl2_142647f90::FixedVectorImpl2_142647f90()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;

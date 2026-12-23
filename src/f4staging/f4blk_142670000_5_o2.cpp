@@ -11,26 +11,32 @@
 namespace f4m_1426750a0 {
 void FUN_142676720(void* self, const char* format, __int64 value);
 
+// Owns the text; its constructor leaves an empty string behind.
 struct Buffer_1426750a0
 {
-    void* first;
-    void* last;
-    void* end;
-    Buffer_1426750a0() : first(0), last(0), end(0) {}
+    struct Range
+    {
+        void* first;
+        void* last;
+        void* end;
+        Range() : first(0), last(0), end(0) {}
+        void clear() { last = first; }
+    };
+    Range range;
+    void* extra;
+    char flags;
+
+    Buffer_1426750a0() : extra(0), flags(0) { range.clear(); }
     ~Buffer_1426750a0();
 };
 
-struct Obj_1426750a0
+struct Obj_1426750a0 : Buffer_1426750a0
 {
-    Buffer_1426750a0 buffer;
-    void* extra;
-    char flags;
     Obj_1426750a0(__int64 value);
 };
 
-Obj_1426750a0::Obj_1426750a0(__int64 value) : extra(0), flags(0)
+Obj_1426750a0::Obj_1426750a0(__int64 value)
 {
-    buffer.last = buffer.first;
     FUN_142676720(this, "%I64i", value);
 }
 }   // namespace f4m_1426750a0

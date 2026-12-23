@@ -357,23 +357,12 @@ void FUN_1426655c0(Object* object)
 
 // @f4 0x142665610
 namespace f4m_142665610 {
-extern "C" {
-    extern void* DAT_14305ddb8;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
-}
-
 struct Member_142665610 {
-    ~Member_142665610() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142665610();   // 0x14260c2a0
 };
 
 struct Base_142665610 {
-    void* vftable;
-    ~Base_142665610() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142665610();   // 0x14260c030
 };
 
 struct HttpRequest_142665610 : public Base_142665610 {
@@ -383,12 +372,11 @@ struct HttpRequest_142665610 : public Base_142665610 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_142665610();
+    virtual ~HttpRequest_142665610();
 };
 
 // src: PDB 1.10.155
 HttpRequest_142665610::~HttpRequest_142665610() {
-    vftable = &DAT_14305ddb8;
     if (m_cb_fn) {
         m_cb_fn(m_cb_ctx);
     }
@@ -698,23 +686,15 @@ extern "C" Cls_1426659e0* FUN_1426659e0(Cls_1426659e0* self, uint32_t flags)
 // @f4 0x142665a50
 namespace f4m_142665a50 {
 extern "C" {
-    extern void* DAT_14305ddb8;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
     void FUN_140003110(void* p);
 }
 
 struct Member_142665a50 {
-    ~Member_142665a50() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142665a50();   // 0x14260c2a0
 };
 
 struct Base_142665a50 {
-    void* vftable;
-    ~Base_142665a50() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142665a50();   // 0x14260c030
 };
 
 struct HttpRequest_142665a50 : public Base_142665a50 {
@@ -724,8 +704,7 @@ struct HttpRequest_142665a50 : public Base_142665a50 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_142665a50() {
-        vftable = &DAT_14305ddb8;
+    virtual ~HttpRequest_142665a50() {
         if (m_cb_fn) {
             m_cb_fn(m_cb_ctx);
         }
@@ -735,7 +714,7 @@ struct HttpRequest_142665a50 : public Base_142665a50 {
 
 // src: PDB 1.10.155
 void* scalar_dtor_142665a50(HttpRequest_142665a50* p, unsigned int flags) {
-    p->~HttpRequest_142665a50();
+    p->HttpRequest_142665a50::~HttpRequest_142665a50();
     if (flags & 1) {
         FUN_140003110(p);
     }

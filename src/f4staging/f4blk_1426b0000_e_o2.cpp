@@ -247,29 +247,20 @@ extern "C" void FUN_1426bebc0(Callback_1426bebc0* self)
 
 // @f4 0x1426bec00
 namespace f4m_1426bec00 {
-extern "C" {
-    extern void* DAT_1430700d8;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_1426bec00 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1426bec00() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1426bec00() {}
 };
 
 struct Callback_1426bec00 : public CallbackBase_1426bec00 {
-    ~Callback_1426bec00();
+    virtual ~Callback_1426bec00();
 };
 
 // src: PDB 1.10.155
 Callback_1426bec00::~Callback_1426bec00() {
-    vftable = &DAT_1430700d8;
     if (m_fn) {
         m_fn(m_ctx);
     }
@@ -335,29 +326,20 @@ void FUN_1426bec50(Callback_1426bec50* p)
 
 // @f4 0x1426beca0
 namespace f4m_1426beca0 {
-extern "C" {
-    extern void* DAT_143045de8;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_1426beca0 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1426beca0() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1426beca0() {}
 };
 
 struct Callback_1426beca0 : public CallbackBase_1426beca0 {
-    ~Callback_1426beca0();
+    virtual ~Callback_1426beca0();
 };
 
 // src: PDB 1.10.155
 Callback_1426beca0::~Callback_1426beca0() {
-    vftable = &DAT_143045de8;
     if (m_fn) {
         m_fn(m_ctx);
     }
@@ -367,29 +349,20 @@ Callback_1426beca0::~Callback_1426beca0() {
 
 // @f4 0x1426becf0
 namespace f4m_1426becf0 {
-extern "C" {
-    extern void* DAT_1430700d8;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_1426becf0 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1426becf0() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1426becf0() {}
 };
 
 struct Callback_1426becf0 : public CallbackBase_1426becf0 {
-    ~Callback_1426becf0();
+    virtual ~Callback_1426becf0();
 };
 
 // src: PDB 1.10.155
 Callback_1426becf0::~Callback_1426becf0() {
-    vftable = &DAT_1430700d8;
     if (m_fn) {
         m_fn(m_ctx);
     }

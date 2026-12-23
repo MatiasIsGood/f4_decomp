@@ -156,29 +156,20 @@ _14266b0c0_CallbackWrapper::_14266b0c0_CallbackWrapper(const _14266b0c0_Callback
 
 // @f4 0x14266b4e0
 namespace f4m_14266b4e0 {
-extern "C" {
-    extern void* DAT_14305b578;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_14266b4e0 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_14266b4e0() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_14266b4e0() {}
 };
 
 struct Callback_14266b4e0 : public CallbackBase_14266b4e0 {
-    ~Callback_14266b4e0();
+    virtual ~Callback_14266b4e0();
 };
 
 // src: PDB 1.10.155
 Callback_14266b4e0::~Callback_14266b4e0() {
-    vftable = &DAT_14305b578;
     if (m_fn) {
         m_fn(m_ctx);
     }
@@ -188,32 +179,10 @@ Callback_14266b4e0::~Callback_14266b4e0() {
 
 // @f4 0x14266b530
 namespace f4m_14266b530 {
-extern "C" char DAT_14304e2d8;
-extern "C" char DAT_143038348;
-extern "C" void FUN_1425ff040(void*);
-
-struct Obj
-{
-    void* m_vtable;
-    unsigned __int64 m_f00;
-    unsigned __int64 m_f08;
-    unsigned __int64 m_f10;
-    unsigned __int64 m_f18;
-    unsigned __int64 m_f20;
-    unsigned __int64 m_f28;
-    unsigned __int64 m_f30;
-    unsigned __int64 m_f38;
-};
-
-// src: PC_PDB_2019 0x14266b530
-void FUN_14266b530(Obj* self)
-{
-    try {
-        self->m_vtable = &DAT_14304e2d8;
-        FUN_1425ff040((char*)self + 24);
-        try { self->m_vtable = &DAT_143038348; } catch (...) { self->m_vtable = &DAT_143038348; }
-    } catch (...) { self->m_vtable = &DAT_143038348; }
-}
+struct Base { virtual ~Base() {} };
+struct Member { ~Member(); };
+struct Obj : Base { unsigned __int64 m_f00; unsigned __int64 m_f08; Member m_f10; unsigned __int64 m_f18; ~Obj() {} };
+void FUN_14266b530(Obj* self) { self->Obj::~Obj(); }
 }   // namespace f4m_14266b530
 
 // @f4 0x14266b570

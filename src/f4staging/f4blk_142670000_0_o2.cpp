@@ -294,16 +294,18 @@ InlineString200::InlineString200(const InlineString200& other) : length(0) {
 // @f4 0x142670550
 namespace f4m_142670550 {
 // src: PC_PDB_2019 0x142670550
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl_142670550 : UnwindBase
+struct FixedVectorBase
 {
 	void* m_p0;
 	void* m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl_142670550 : FixedVectorBase
+{
 	void* m_p3;
 
 	FixedVectorImpl_142670550(void* apFirst, void* apLast);
@@ -313,9 +315,6 @@ void FUN_142671080(void* apThis, void* apFirst, void* apLast);
 
 FixedVectorImpl_142670550::FixedVectorImpl_142670550(void* apFirst, void* apLast)
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	FUN_142671080(this, apFirst, apLast);
 }
@@ -324,16 +323,18 @@ FixedVectorImpl_142670550::FixedVectorImpl_142670550(void* apFirst, void* apLast
 // @f4 0x1426705b0
 namespace f4m_1426705b0 {
 // src: PC_PDB_2019 0x1426705b0
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl_1426705b0 : UnwindBase
+struct FixedVectorBase
 {
 	void* m_p0;
 	void* m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl_1426705b0 : FixedVectorBase
+{
 	void* m_p3;
 
 	FixedVectorImpl_1426705b0(void* apFirst, void* apLast);
@@ -343,9 +344,6 @@ void FUN_142671100(void* apThis, void* apFirst, void* apLast);
 
 FixedVectorImpl_1426705b0::FixedVectorImpl_1426705b0(void* apFirst, void* apLast)
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	FUN_142671100(this, apFirst, apLast);
 }
@@ -702,23 +700,12 @@ void FUN_142670d20(ArrayBuffer* buffer)
 
 // @f4 0x142670d70
 namespace f4m_142670d70 {
-extern "C" {
-    extern void* DAT_14305fca8;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
-}
-
 struct Member_142670d70 {
-    ~Member_142670d70() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142670d70();   // 0x14260c2a0
 };
 
 struct Base_142670d70 {
-    void* vftable;
-    ~Base_142670d70() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142670d70();   // 0x14260c030
 };
 
 struct HttpRequest_142670d70 : public Base_142670d70 {
@@ -728,12 +715,11 @@ struct HttpRequest_142670d70 : public Base_142670d70 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_142670d70();
+    virtual ~HttpRequest_142670d70();
 };
 
 // src: PDB 1.10.155
 HttpRequest_142670d70::~HttpRequest_142670d70() {
-    vftable = &DAT_14305fca8;
     if (m_cb_fn) {
         m_cb_fn(m_cb_ctx);
     }

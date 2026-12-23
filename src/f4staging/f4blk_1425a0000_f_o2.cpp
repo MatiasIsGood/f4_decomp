@@ -112,10 +112,7 @@ struct UniquePtr {
 } // namespace
 
 UniquePtr<void> FUN_1425af180(UniquePtr<void>&& ptr, void (*newDeleter)(void*)) {
-    UniquePtr<void> tmp(ptr.Release(), newDeleter);
-    UniquePtr<void> result;
-    result.Swap(tmp);
-    return result;
+    return UniquePtr<void>(UniquePtr<void>(ptr.Release(), newDeleter));
 }
 }   // namespace f4m_1425af180
 

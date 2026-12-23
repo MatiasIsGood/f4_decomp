@@ -414,16 +414,18 @@ bnet::_impl::_detail::FixedString<char, 32, 1, 1, bnet::_impl::StdAllocator<char
 // @f4 0x14261af00
 namespace f4m_14261af00 {
 // src: PC_PDB_2019 0x14261af00
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl_14261af00 : UnwindBase
+struct FixedVectorBase
 {
 	void* m_p0;
 	void* m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl_14261af00 : FixedVectorBase
+{
 	void* m_p3;
 
 	FixedVectorImpl_14261af00(void* apFirst, void* apLast);
@@ -433,9 +435,6 @@ void FUN_14261bc40(void* apThis, void* apFirst, void* apLast);
 
 FixedVectorImpl_14261af00::FixedVectorImpl_14261af00(void* apFirst, void* apLast)
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	FUN_14261bc40(this, apFirst, apLast);
 }

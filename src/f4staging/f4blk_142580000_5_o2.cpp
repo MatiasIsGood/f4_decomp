@@ -7,16 +7,18 @@
 // @f4 0x142585370
 namespace f4m_142585370 {
 // src: PC_PDB_2019 0x142585370
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl : UnwindBase
+struct FixedVectorBase
 {
 	void* m_p0;
 	void* m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl : FixedVectorBase
+{
 	void* m_p3;
 
 	FixedVectorImpl(void* apFirst, void* apLast);
@@ -26,9 +28,6 @@ void FUN_14258aa10(void* apThis, void* apFirst, void* apLast);
 
 FixedVectorImpl::FixedVectorImpl(void* apFirst, void* apLast)
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	FUN_14258aa10(this, apFirst, apLast);
 }

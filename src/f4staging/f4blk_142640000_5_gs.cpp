@@ -10,32 +10,33 @@ extern void (*DAT_1465a34c0)(void* ptr);
 extern void* DAT_1465a22c8;
 extern int32_t DAT_1438b09d4;
 extern int32_t DAT_1438b09d8;
-void FUN_142594e60(void* self, const char* src, size_t len) throw(...);   // FixedString<char,128>::Append
+void FUN_142594e60(void* self, const char* src, size_t len) throw(...);
 size_t FUN_14259b6f0(wchar_t* dst, size_t dstCap, const char* src, size_t srcLen) throw(...);
-void FUN_142645c90(void* self, size_t newLen) throw(...);   // the wide string's Resize
+void FUN_142645c90(void* self, size_t newLen) throw(...);
 void FUN_142577820(int level, const char* fmt, ...);
 }
 
-struct FixedStringTmp_142645630 {
+struct FixedStringBase_142645630 {
     char* heap;
     char* end;
     char* cap;
+    FixedStringBase_142645630() : heap(0), cap(0) {}
+    ~FixedStringBase_142645630() {
+        if (heap) {
+            DAT_1465a34c0(heap);
+        }
+    }
+};
+struct FixedStringTmp_142645630 : FixedStringBase_142645630 {
     size_t len;
     char inlineBuf[128];
-
     FixedStringTmp_142645630(const char* s, size_t n) {
-        heap = 0;
-        cap = 0;
         len = 0;
         inlineBuf[0] = 0;
         end = heap;
         FUN_142594e60(this, s, n);
     }
-    ~FixedStringTmp_142645630() {
-        if (heap) {
-            DAT_1465a34c0(heap);
-        }
-    }
+    ~FixedStringTmp_142645630() {}
     const char* CStr() const {
         return (static_cast<size_t>(cap - heap) > 0) ? heap : inlineBuf;
     }
@@ -54,7 +55,6 @@ struct FixedWString_142645630 {
     void AssignChar_142645630(const char* src, size_t srcLen);
 };
 
-// FUN_142645630: the 128-character-buffer instance of the FixedWString char assignment (sibling 0x14269ea90).
 // Converts a UTF-8 string to wide characters and assigns it into this fixed-buffer wide string.
 // src: reasoned name
 void FixedWString_142645630::AssignChar_142645630(const char* src, size_t srcLen) {

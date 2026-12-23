@@ -68,16 +68,18 @@ void* FUN_142688590(void* apThis)
 // @f4 0x1426885b0
 namespace f4m_1426885b0 {
 // src: PC_PDB_2019 0x1426885b0
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_1426885b0 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_1426885b0 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -88,9 +90,6 @@ void FUN_1426891b0(void* apThis);
 
 FixedVectorImpl2_1426885b0::FixedVectorImpl2_1426885b0()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -152,16 +151,18 @@ FixedStringMove_1426885f0::FixedStringMove_1426885f0(FixedStringMove_1426885f0&&
 // @f4 0x142688680
 namespace f4m_142688680 {
 // src: PC_PDB_2019 0x142688680
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_142688680 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_142688680 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -172,9 +173,6 @@ void FUN_1426891b0(void* apThis);
 
 FixedVectorImpl2_142688680::FixedVectorImpl2_142688680()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -198,29 +196,20 @@ void FUN_142688bb0(void* self)
 
 // @f4 0x142688bc0
 namespace f4m_142688bc0 {
-extern "C" {
-    extern void* DAT_143048460;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_142688bc0 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_142688bc0() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_142688bc0() {}
 };
 
 struct Callback_142688bc0 : public CallbackBase_142688bc0 {
-    ~Callback_142688bc0();
+    virtual ~Callback_142688bc0();
 };
 
 // src: PDB 1.10.155
 Callback_142688bc0::~Callback_142688bc0() {
-    vftable = &DAT_143048460;
     if (m_fn) {
         m_fn(m_ctx);
     }

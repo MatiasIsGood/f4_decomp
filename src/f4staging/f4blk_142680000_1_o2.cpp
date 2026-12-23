@@ -76,16 +76,18 @@ FUN_1426817c0::FUN_1426817c0() :
 // @f4 0x142681800
 namespace f4m_142681800 {
 // src: PC_PDB_2019 0x142681800
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_142681800 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_142681800 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -96,9 +98,6 @@ void FUN_1425bf7b0(void* apThis);
 
 FixedVectorImpl2_142681800::FixedVectorImpl2_142681800()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -109,16 +108,18 @@ FixedVectorImpl2_142681800::FixedVectorImpl2_142681800()
 // @f4 0x142681840
 namespace f4m_142681840 {
 // src: PC_PDB_2019 0x142681840
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_142681840 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_142681840 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -129,9 +130,6 @@ void FUN_142594c00(void* apThis);
 
 FixedVectorImpl2_142681840::FixedVectorImpl2_142681840()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -183,16 +181,18 @@ FUN_1426818b0::FUN_1426818b0() :
 // @f4 0x1426818f0
 namespace f4m_1426818f0 {
 // src: PC_PDB_2019 0x1426818f0
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_1426818f0 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_1426818f0 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -203,9 +203,6 @@ void FUN_1425bf7b0(void* apThis);
 
 FixedVectorImpl2_1426818f0::FixedVectorImpl2_1426818f0()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -216,16 +213,18 @@ FixedVectorImpl2_1426818f0::FixedVectorImpl2_1426818f0()
 // @f4 0x142681930
 namespace f4m_142681930 {
 // src: PC_PDB_2019 0x142681930
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_142681930 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_142681930 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -236,9 +235,6 @@ void FUN_142594c00(void* apThis);
 
 FixedVectorImpl2_142681930::FixedVectorImpl2_142681930()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;

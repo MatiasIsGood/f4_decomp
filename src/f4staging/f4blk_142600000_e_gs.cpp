@@ -151,26 +151,27 @@ void FUN_1426109e0(void* self, size_t newLen) throw(...);
 void FUN_142577820(int level, const char* fmt, ...);
 }
 
-struct FixedStringTmp_14260edc0 {
+struct FixedStringBase_14260edc0 {
     char* heap;
     char* end;
     char* cap;
+    FixedStringBase_14260edc0() : heap(0), cap(0) {}
+    ~FixedStringBase_14260edc0() {
+        if (heap) {
+            DAT_1465a34c0(heap);
+        }
+    }
+};
+struct FixedStringTmp_14260edc0 : FixedStringBase_14260edc0 {
     size_t len;
     char inlineBuf[2000];
-
     FixedStringTmp_14260edc0(const char* s, size_t n) {
-        heap = 0;
-        cap = 0;
         len = 0;
         inlineBuf[0] = 0;
         end = heap;
         FUN_1425ffab0(this, s, n);
     }
-    ~FixedStringTmp_14260edc0() {
-        if (heap) {
-            DAT_1465a34c0(heap);
-        }
-    }
+    ~FixedStringTmp_14260edc0() {}
     const char* CStr() const {
         return (static_cast<size_t>(cap - heap) > 0) ? heap : inlineBuf;
     }
@@ -236,26 +237,27 @@ void FUN_142610a90(void* self, size_t newLen) throw(...);
 void FUN_142577820(int level, const char* fmt, ...);
 }
 
-struct FixedStringTmp_14260efa0 {
+struct FixedStringBase_14260efa0 {
     char* heap;
     char* end;
     char* cap;
+    FixedStringBase_14260efa0() : heap(0), cap(0) {}
+    ~FixedStringBase_14260efa0() {
+        if (heap) {
+            DAT_1465a34c0(heap);
+        }
+    }
+};
+struct FixedStringTmp_14260efa0 : FixedStringBase_14260efa0 {
     size_t len;
     char inlineBuf[160];
-
     FixedStringTmp_14260efa0(const char* s, size_t n) {
-        heap = 0;
-        cap = 0;
         len = 0;
         inlineBuf[0] = 0;
         end = heap;
         FUN_14260cd50(this, s, n);
     }
-    ~FixedStringTmp_14260efa0() {
-        if (heap) {
-            DAT_1465a34c0(heap);
-        }
-    }
+    ~FixedStringTmp_14260efa0() {}
     const char* CStr() const {
         return (static_cast<size_t>(cap - heap) > 0) ? heap : inlineBuf;
     }

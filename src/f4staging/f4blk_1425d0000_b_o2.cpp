@@ -828,10 +828,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        UniquePtr<To> tmp(static_cast<To*>(ptr.Release()), newDeleter);
-        UniquePtr<To> result;
-        result.Swap(tmp);
-        return result;
+        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
     }
 
 private:
@@ -932,10 +929,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        UniquePtr<To> tmp(static_cast<To*>(ptr.Release()), newDeleter);
-        UniquePtr<To> result;
-        result.Swap(tmp);
-        return result;
+        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
     }
 
 private:
@@ -1371,23 +1365,23 @@ namespace f4m_1425dbe50 {
 // src: PC_PDB_2019 0x1425dbe50
 // Callback copy constructor: store the Callback vtable, copy the two leading fields, leave the
 // owning pointer empty, default-init the HttpResponseInfo string slots, and assert that the source
-// did not have data set. Store m_dataSet through *& so the assert reloads from this and the zero
-// block can xor eax. Class name is unique per address (Q6).
+// did not have data set. Class name is unique per address (Q6).
 extern void *DAT_143049518;
 bool FUN_14259b540(const char *expr, const char *a, const char *b, int line);
 
-struct CallbackBase_1425dbe50 {
-	void *vtable;
-	~CallbackBase_1425dbe50();
+struct __declspec(novtable) CallbackBase_1425dbe50 {
+	__forceinline CallbackBase_1425dbe50() {}
+	virtual ~CallbackBase_1425dbe50();
 };
 
-struct CallbackStub_1425dbe50 : CallbackBase_1425dbe50 {
-	void *field_08;
-	unsigned char m_dataSet;
-	char pad_11[7];
-	void *owned_ptr;
-	void *owned_deleter;
-	void *field_28;
+struct OwnedPtr_1425dbe50 {
+	void *ptr;
+	void *deleter;
+	OwnedPtr_1425dbe50() : ptr(0), deleter(0) {}
+	~OwnedPtr_1425dbe50();
+};
+
+struct Http_1425dbe50 {
 	unsigned long long http_30;
 	char pad_38[8];
 	unsigned long long http_40;
@@ -1396,22 +1390,30 @@ struct CallbackStub_1425dbe50 : CallbackBase_1425dbe50 {
 	unsigned long long http_250;
 	unsigned char http_258;
 
+	Http_1425dbe50()
+	{
+		http_30 = 0xffffffffffffffffull;
+		http_40 = 0;
+		http_48 = 0;
+		http_250 = 0;
+		http_258 = 0;
+	}
+};
+
+struct CallbackStub_1425dbe50 : CallbackBase_1425dbe50 {
+	void *field_08;
+	unsigned char m_dataSet;
+	char pad_11[7];
+	OwnedPtr_1425dbe50 owned;
+	void *field_28;
+	Http_1425dbe50 http;
+
 	CallbackStub_1425dbe50(const CallbackStub_1425dbe50 &other);
 };
 
 CallbackStub_1425dbe50::CallbackStub_1425dbe50(const CallbackStub_1425dbe50 &other)
+	: field_08(other.field_08), m_dataSet(other.m_dataSet), field_28(0)
 {
-	vtable = &DAT_143049518;
-	field_08 = other.field_08;
-	*&m_dataSet = other.m_dataSet;
-	owned_ptr = 0;
-	owned_deleter = 0;
-	field_28 = 0;
-	http_30 = 0xffffffffffffffffull;
-	http_40 = 0;
-	http_48 = 0;
-	http_250 = 0;
-	http_258 = 0;
 	const bool data_ok = !m_dataSet;
 	if (!data_ok) {
 		if (FUN_14259b540(
@@ -1429,23 +1431,23 @@ namespace f4m_1425dbfa0 {
 // src: PC_PDB_2019 0x1425dbfa0
 // Callback copy constructor: store the Callback vtable, copy the two leading fields, leave the
 // owning pointer empty, default-init the HttpResponseInfo string slots, and assert that the source
-// did not have data set. Store m_dataSet through *& so the assert reloads from this and the zero
-// block can xor eax. Class name is unique per address (Q6).
+// did not have data set. Class name is unique per address (Q6).
 extern void *DAT_1430495a0;
 bool FUN_14259b540(const char *expr, const char *a, const char *b, int line);
 
-struct CallbackBase_1425dbfa0 {
-	void *vtable;
-	~CallbackBase_1425dbfa0();
+struct __declspec(novtable) CallbackBase_1425dbfa0 {
+	__forceinline CallbackBase_1425dbfa0() {}
+	virtual ~CallbackBase_1425dbfa0();
 };
 
-struct CallbackStub_1425dbfa0 : CallbackBase_1425dbfa0 {
-	void *field_08;
-	unsigned char m_dataSet;
-	char pad_11[7];
-	void *owned_ptr;
-	void *owned_deleter;
-	void *field_28;
+struct OwnedPtr_1425dbfa0 {
+	void *ptr;
+	void *deleter;
+	OwnedPtr_1425dbfa0() : ptr(0), deleter(0) {}
+	~OwnedPtr_1425dbfa0();
+};
+
+struct Http_1425dbfa0 {
 	unsigned long long http_30;
 	char pad_38[8];
 	unsigned long long http_40;
@@ -1454,22 +1456,30 @@ struct CallbackStub_1425dbfa0 : CallbackBase_1425dbfa0 {
 	unsigned long long http_250;
 	unsigned char http_258;
 
+	Http_1425dbfa0()
+	{
+		http_30 = 0xffffffffffffffffull;
+		http_40 = 0;
+		http_48 = 0;
+		http_250 = 0;
+		http_258 = 0;
+	}
+};
+
+struct CallbackStub_1425dbfa0 : CallbackBase_1425dbfa0 {
+	void *field_08;
+	unsigned char m_dataSet;
+	char pad_11[7];
+	OwnedPtr_1425dbfa0 owned;
+	void *field_28;
+	Http_1425dbfa0 http;
+
 	CallbackStub_1425dbfa0(const CallbackStub_1425dbfa0 &other);
 };
 
 CallbackStub_1425dbfa0::CallbackStub_1425dbfa0(const CallbackStub_1425dbfa0 &other)
+	: field_08(other.field_08), m_dataSet(other.m_dataSet), field_28(0)
 {
-	vtable = &DAT_1430495a0;
-	field_08 = other.field_08;
-	*&m_dataSet = other.m_dataSet;
-	owned_ptr = 0;
-	owned_deleter = 0;
-	field_28 = 0;
-	http_30 = 0xffffffffffffffffull;
-	http_40 = 0;
-	http_48 = 0;
-	http_250 = 0;
-	http_258 = 0;
 	const bool data_ok = !m_dataSet;
 	if (!data_ok) {
 		if (FUN_14259b540(

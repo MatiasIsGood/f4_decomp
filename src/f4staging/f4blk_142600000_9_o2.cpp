@@ -144,6 +144,7 @@ class Owner {
     Owner& operator=(const Owner&);
 public:
     Owner() : m_ptr(nullptr), m_deleter(nullptr) {}
+    Owner(Payload* p, Deleter d) : m_ptr(p), m_deleter(d) {}
     Owner(Owner&& other) : m_ptr(other.Release()), m_deleter(other.m_deleter) {
         other.m_deleter = nullptr;
     }
@@ -167,10 +168,7 @@ static_assert(sizeof(Owner) == 16, "ownership pair");
 using namespace OwnerTransfer_142609230;
 
 Owner FUN_142609230(Owner&& source, Deleter newDeleter) {
-    Payload* object = source.Release();
-    Owner result;
-    result.Reset(object, newDeleter);
-    return result;
+    return Owner(Owner(source.Release(), newDeleter));
 }
 }   // namespace f4m_142609230
 
@@ -243,10 +241,7 @@ bnet::UniquePtr<bnet::TargetObject> FUN_142609290(
     bnet::UniquePtr<bnet::TargetObject>&& ptr,
     void (*newDeleter)(bnet::TargetObject*))
 {
-    bnet::UniquePtr<bnet::TargetObject> tmp(ptr.Release(), newDeleter);
-    bnet::UniquePtr<bnet::TargetObject> result;
-    result.Swap(tmp);
-    return result;
+    return bnet::UniquePtr<bnet::TargetObject>(bnet::UniquePtr<bnet::TargetObject>(ptr.Release(), newDeleter));
 }
 }   // namespace f4m_142609290
 
@@ -286,6 +281,7 @@ class Owner {
     Owner& operator=(const Owner&);
 public:
     Owner() : m_ptr(nullptr), m_deleter(nullptr) {}
+    Owner(Payload* p, Deleter d) : m_ptr(p), m_deleter(d) {}
     Owner(Owner&& other) : m_ptr(other.Release()), m_deleter(other.m_deleter) {
         other.m_deleter = nullptr;
     }
@@ -309,10 +305,7 @@ static_assert(sizeof(Owner) == 16, "ownership pair");
 using namespace OwnerTransfer_1426092f0;
 
 Owner FUN_1426092f0(Owner&& source, Deleter newDeleter) {
-    Payload* object = source.Release();
-    Owner result;
-    result.Reset(object, newDeleter);
-    return result;
+    return Owner(Owner(source.Release(), newDeleter));
 }
 }   // namespace f4m_1426092f0
 

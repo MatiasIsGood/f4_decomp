@@ -874,10 +874,7 @@ bnet::UniquePtr<bnet::TargetObject> FUN_14264da40(
     bnet::UniquePtr<bnet::TargetObject>&& ptr,
     void (*newDeleter)(bnet::TargetObject*))
 {
-    bnet::UniquePtr<bnet::TargetObject> tmp(ptr.Release(), newDeleter);
-    bnet::UniquePtr<bnet::TargetObject> result;
-    result.Swap(tmp);
-    return result;
+    return bnet::UniquePtr<bnet::TargetObject>(bnet::UniquePtr<bnet::TargetObject>(ptr.Release(), newDeleter));
 }
 }   // namespace f4m_14264da40
 

@@ -318,23 +318,12 @@ void FUN_1426744c0(ReleasableHandle1426744c0* resource)
 
 // @f4 0x142674610
 namespace f4m_142674610 {
-extern "C" {
-    extern void* DAT_14305fca8;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
-}
-
 struct Member_142674610 {
-    ~Member_142674610() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142674610();   // 0x14260c2a0
 };
 
 struct Base_142674610 {
-    void* vftable;
-    ~Base_142674610() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142674610();   // 0x14260c030
 };
 
 struct HttpRequest_142674610 : public Base_142674610 {
@@ -344,12 +333,11 @@ struct HttpRequest_142674610 : public Base_142674610 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_142674610();
+    virtual ~HttpRequest_142674610();
 };
 
 // src: PDB 1.10.155
 HttpRequest_142674610::~HttpRequest_142674610() {
-    vftable = &DAT_14305fca8;
     if (m_cb_fn) {
         m_cb_fn(m_cb_ctx);
     }
@@ -360,23 +348,15 @@ HttpRequest_142674610::~HttpRequest_142674610() {
 // @f4 0x142674670
 namespace f4m_142674670 {
 extern "C" {
-    extern void* DAT_14305fca8;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
     void FUN_140003110(void* p);
 }
 
 struct Member_142674670 {
-    ~Member_142674670() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142674670();   // 0x14260c2a0
 };
 
 struct Base_142674670 {
-    void* vftable;
-    ~Base_142674670() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142674670();   // 0x14260c030
 };
 
 struct HttpRequest_142674670 : public Base_142674670 {
@@ -386,8 +366,7 @@ struct HttpRequest_142674670 : public Base_142674670 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_142674670() {
-        vftable = &DAT_14305fca8;
+    virtual ~HttpRequest_142674670() {
         if (m_cb_fn) {
             m_cb_fn(m_cb_ctx);
         }
@@ -397,7 +376,7 @@ struct HttpRequest_142674670 : public Base_142674670 {
 
 // src: PDB 1.10.155
 void* scalar_dtor_142674670(HttpRequest_142674670* p, unsigned int flags) {
-    p->~HttpRequest_142674670();
+    p->HttpRequest_142674670::~HttpRequest_142674670();
     if (flags & 1) {
         FUN_140003110(p);
     }
@@ -463,16 +442,18 @@ Entry** FUN_142674a10(Entry* const* first, Entry* const* last, Entry** destinati
 // @f4 0x142674a90
 namespace f4m_142674a90 {
 // src: PC_PDB_2019 0x142674a90
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_142674a90 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_142674a90 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -483,9 +464,6 @@ void FUN_142607250(void* apThis);
 
 FixedVectorImpl2_142674a90::FixedVectorImpl2_142674a90()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -496,16 +474,18 @@ FixedVectorImpl2_142674a90::FixedVectorImpl2_142674a90()
 // @f4 0x142674b10
 namespace f4m_142674b10 {
 // src: PC_PDB_2019 0x142674b10
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_142674b10 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_142674b10 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -516,9 +496,6 @@ void FUN_142607250(void* apThis);
 
 FixedVectorImpl2_142674b10::FixedVectorImpl2_142674b10()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -666,26 +643,32 @@ namespace f4m_142674d90 {
 extern const char DAT_142c4bde0[];
 void FUN_142676720(void* self, const char* text, int count);
 
+// Owns the text; its constructor leaves an empty string behind.
 struct Buffer_142674d90
 {
-    void* first;
-    void* last;
-    void* end;
-    Buffer_142674d90() : first(0), last(0), end(0) {}
+    struct Range
+    {
+        void* first;
+        void* last;
+        void* end;
+        Range() : first(0), last(0), end(0) {}
+        void clear() { last = first; }
+    };
+    Range range;
+    void* extra;
+    char flags;
+
+    Buffer_142674d90() : extra(0), flags(0) { range.clear(); }
     ~Buffer_142674d90();
 };
 
-struct Obj_142674d90
+struct Obj_142674d90 : Buffer_142674d90
 {
-    Buffer_142674d90 buffer;
-    void* extra;
-    char flags;
     Obj_142674d90(int count);
 };
 
-Obj_142674d90::Obj_142674d90(int count) : extra(0), flags(0)
+Obj_142674d90::Obj_142674d90(int count)
 {
-    buffer.last = buffer.first;
     FUN_142676720(this, DAT_142c4bde0, count);
 }
 }   // namespace f4m_142674d90
@@ -695,26 +678,32 @@ namespace f4m_142674de0 {
 extern const char DAT_1430604b0[];
 void FUN_142676720(void* self, const char* text, int count);
 
+// Owns the text; its constructor leaves an empty string behind.
 struct Buffer_142674de0
 {
-    void* first;
-    void* last;
-    void* end;
-    Buffer_142674de0() : first(0), last(0), end(0) {}
+    struct Range
+    {
+        void* first;
+        void* last;
+        void* end;
+        Range() : first(0), last(0), end(0) {}
+        void clear() { last = first; }
+    };
+    Range range;
+    void* extra;
+    char flags;
+
+    Buffer_142674de0() : extra(0), flags(0) { range.clear(); }
     ~Buffer_142674de0();
 };
 
-struct Obj_142674de0
+struct Obj_142674de0 : Buffer_142674de0
 {
-    Buffer_142674de0 buffer;
-    void* extra;
-    char flags;
     Obj_142674de0(int count);
 };
 
-Obj_142674de0::Obj_142674de0(int count) : extra(0), flags(0)
+Obj_142674de0::Obj_142674de0(int count)
 {
-    buffer.last = buffer.first;
     FUN_142676720(this, DAT_1430604b0, count);
 }
 }   // namespace f4m_142674de0
@@ -800,26 +789,32 @@ FloatString_142674e80::FloatString_142674e80(float value) {
 namespace f4m_142674ee0 {
 void FUN_142676720(void* self, const char* format, ...); // formats into the string
 
+// Owns the text; its constructor leaves an empty string behind.
 struct Buffer_142674ee0
 {
-    void* first;
-    void* last;
-    void* end;
-    Buffer_142674ee0() : first(0), last(0), end(0) {}
+    struct Range
+    {
+        void* first;
+        void* last;
+        void* end;
+        Range() : first(0), last(0), end(0) {}
+        void clear() { last = first; }
+    };
+    Range range;
+    void* extra;
+    char flags;
+
+    Buffer_142674ee0() : extra(0), flags(0) { range.clear(); }
     ~Buffer_142674ee0();
 };
 
-struct Obj_142674ee0
+struct Obj_142674ee0 : Buffer_142674ee0
 {
-    Buffer_142674ee0 buffer;
-    void* extra;
-    char flags;
     Obj_142674ee0(double value);
 };
 
-Obj_142674ee0::Obj_142674ee0(double value) : extra(0), flags(0)
+Obj_142674ee0::Obj_142674ee0(double value)
 {
-    buffer.last = buffer.first;
     FUN_142676720(this, "%f", value);
 }
 }   // namespace f4m_142674ee0

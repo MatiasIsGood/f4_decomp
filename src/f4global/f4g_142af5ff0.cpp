@@ -1,6 +1,12 @@
 #include "f4_common.h"
 #include "Setting.h"
 
+// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
+struct SettingLifetime
+{
+    ~SettingLifetime();
+};
+
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the
 // checker binds only placeholders.
 
@@ -31,10 +37,15 @@ private:
 
 void FUN_142af5ff0()
 {
+    struct SettingInit : SettingLifetime
     {
-        MemoryContextScope scope(99);
-        FUN_14010a0a0();
-        DAT_145b5be58->Add(&DAT_14384f868);
-    }
+        __forceinline SettingInit()
+        {
+            MemoryContextScope scope(99);
+            FUN_14010a0a0();
+            DAT_145b5be58->Add(&DAT_14384f868);
+        }
+    };
+    reinterpret_cast<SettingInit &>(DAT_14384f868).SettingInit::SettingInit();
     FUN_142936bcc(FUN_142bfef10);
 }

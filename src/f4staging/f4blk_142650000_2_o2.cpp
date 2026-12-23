@@ -134,29 +134,20 @@ extern "C" Cls_142652750* FUN_142652750(Cls_142652750* self, uint32_t a, uint32_
 
 // @f4 0x1426527a0
 namespace f4m_1426527a0 {
-extern "C" {
-    extern void* DAT_14305a4d0;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_1426527a0 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1426527a0() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1426527a0() {}
 };
 
 struct Callback_1426527a0 : public CallbackBase_1426527a0 {
-    ~Callback_1426527a0();
+    virtual ~Callback_1426527a0();
 };
 
 // src: PDB 1.10.155
 Callback_1426527a0::~Callback_1426527a0() {
-    vftable = &DAT_14305a4d0;
     if (m_fn) {
         m_fn(m_ctx);
     }
@@ -197,29 +188,20 @@ FUN_1426527f0::~FUN_1426527f0() {
 
 // @f4 0x142652840
 namespace f4m_142652840 {
-extern "C" {
-    extern void* DAT_14305a4d0;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_142652840 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_142652840() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_142652840() {}
 };
 
 struct Callback_142652840 : public CallbackBase_142652840 {
-    ~Callback_142652840();
+    virtual ~Callback_142652840();
 };
 
 // src: PDB 1.10.155
 Callback_142652840::~Callback_142652840() {
-    vftable = &DAT_14305a4d0;
     if (m_fn) {
         m_fn(m_ctx);
     }

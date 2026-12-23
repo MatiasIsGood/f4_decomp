@@ -16,26 +16,27 @@ void FUN_14269eca0(void* self, size_t newLen) throw(...);
 void FUN_142577820(int level, const char* fmt, ...);
 }
 
-struct FixedStringTmp_14269ea90 {
+struct FixedStringBase_14269ea90 {
     char* heap;
     char* end;
     char* cap;
+    FixedStringBase_14269ea90() : heap(0), cap(0) {}
+    ~FixedStringBase_14269ea90() {
+        if (heap) {
+            DAT_1465a34c0(heap);
+        }
+    }
+};
+struct FixedStringTmp_14269ea90 : FixedStringBase_14269ea90 {
     size_t len;
     char inlineBuf[256];
-
     FixedStringTmp_14269ea90(const char* s, size_t n) {
-        heap = 0;
-        cap = 0;
         len = 0;
         inlineBuf[0] = 0;
         end = heap;
         FUN_142594590(this, s, n);
     }
-    ~FixedStringTmp_14269ea90() {
-        if (heap) {
-            DAT_1465a34c0(heap);
-        }
-    }
+    ~FixedStringTmp_14269ea90() {}
     const char* CStr() const {
         return (static_cast<size_t>(cap - heap) > 0) ? heap : inlineBuf;
     }

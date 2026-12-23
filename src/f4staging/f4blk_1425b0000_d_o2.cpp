@@ -602,13 +602,10 @@ struct FunctionBox {
     ~FunctionBox() { Reset(); }
 };
 
-extern void *DAT_14303b1d0;
-
 namespace BSPlatform {
 class BSAsyncRequestBase {
 public:
-    void *vtable;
-    ~BSAsyncRequestBase() { vtable = &DAT_14303b1d0; }
+    virtual ~BSAsyncRequestBase() {}
     bnet::_impl::Observer<bnet::_impl::Observable<bnet::_impl::AsyncOperation, 0> > observer;
     BSFixedString name;
     void *pad;
@@ -675,13 +672,10 @@ struct FunctionBox {
     ~FunctionBox() { Reset(); }
 };
 
-extern void *DAT_14303b1d0;
-
 namespace BSPlatform {
 class BSAsyncRequestBase {
 public:
-    void *vtable;
-    ~BSAsyncRequestBase() { vtable = &DAT_14303b1d0; }
+    virtual ~BSAsyncRequestBase() {}
     bnet::_impl::Observer<bnet::_impl::Observable<bnet::_impl::AsyncOperation, 0> > observer;
     BSFixedString name;
     void *pad;
@@ -806,29 +800,20 @@ LegalCallback::~Callback() {
 
 // @f4 0x1425bd8b0
 namespace f4m_1425bd8b0 {
-extern "C" {
-    extern void* DAT_143045ee8;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_1425bd8b0 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1425bd8b0() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1425bd8b0() {}
 };
 
 struct Callback_1425bd8b0 : public CallbackBase_1425bd8b0 {
-    ~Callback_1425bd8b0();
+    virtual ~Callback_1425bd8b0();
 };
 
 // src: PC_PDB_2019 0x1425bd8b0
 Callback_1425bd8b0::~Callback_1425bd8b0() {
-    vftable = &DAT_143045ee8;
     if (m_fn) {
         m_fn(m_ctx);
     }
@@ -838,29 +823,20 @@ Callback_1425bd8b0::~Callback_1425bd8b0() {
 
 // @f4 0x1425bd900
 namespace f4m_1425bd900 {
-extern "C" {
-    extern void* DAT_143045c98;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_1425bd900 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1425bd900() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1425bd900() {}
 };
 
 struct Callback_1425bd900 : public CallbackBase_1425bd900 {
-    ~Callback_1425bd900();
+    virtual ~Callback_1425bd900();
 };
 
 // src: PC_PDB_2019 0x1425bd900
 Callback_1425bd900::~Callback_1425bd900() {
-    vftable = &DAT_143045c98;
     if (m_fn) {
         m_fn(m_ctx);
     }
@@ -980,29 +956,20 @@ LegalCallbackBind::~CallbackBind() {
 
 // @f4 0x1425bda30
 namespace f4m_1425bda30 {
-extern "C" {
-    extern void* DAT_143045ee8;
-    extern void* DAT_143038348;
-}
-
 struct CallbackBase_1425bda30 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1425bda30() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1425bda30() {}
 };
 
 struct Callback_1425bda30 : public CallbackBase_1425bda30 {
-    ~Callback_1425bda30();
+    virtual ~Callback_1425bda30();
 };
 
 // src: PC_PDB_2019 0x1425bda30
 Callback_1425bda30::~Callback_1425bda30() {
-    vftable = &DAT_143045ee8;
     if (m_fn) {
         m_fn(m_ctx);
     }

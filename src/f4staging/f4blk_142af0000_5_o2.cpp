@@ -839,6 +839,12 @@ void FUN_142af5c30()
 
 // @f4 0x142af5c70
 namespace f4m_142af5c70 {
+// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
+struct SettingLifetime
+{
+    ~SettingLifetime();
+};
+
 // Dynamic initializer of NVHBAO::bBackgroundAOEnable: files the allocation under context 99 and adds the
 // setting to its INI preference collection.
 // src: PDB 1.10.155 (0x142af5c70; object at 0x14384f850)
@@ -868,16 +874,27 @@ struct MemoryContextScope
 
 void FUN_142af5c70()
 {
+    struct SettingInit : SettingLifetime
     {
-        MemoryContextScope scope;
-        SettingInitializer::AddToCollection(&DAT_14384f850);
-    }
+        __forceinline SettingInit()
+        {
+            MemoryContextScope scope;
+            SettingInitializer::AddToCollection(&DAT_14384f850);
+        }
+    };
+    reinterpret_cast<SettingInit &>(DAT_14384f850).SettingInit::SettingInit();
     atexit(FUN_142bfec90);
 }
 }   // namespace f4m_142af5c70
 
 // @f4 0x142af5ce0
 namespace f4m_142af5ce0 {
+// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
+struct SettingLifetime
+{
+    ~SettingLifetime();
+};
+
 // src: placeholder name FUN_142af5ce0 (dynamic initializer for 'bBlurEnable', PC_PDB_2019 0x142af5ce0)
 
 extern SettingT<INIPrefSettingCollection> DAT_14384f718;
@@ -899,16 +916,27 @@ struct ContextScope {
 
 int FUN_142af5ce0()
 {
+    struct SettingInit : SettingLifetime
     {
-        ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&DAT_14384f718);
-    }
+        __forceinline SettingInit()
+        {
+            ContextScope scope(99);
+            IniSettingAccess::AddToCollection(&DAT_14384f718);
+        }
+    };
+    reinterpret_cast<SettingInit &>(DAT_14384f718).SettingInit::SettingInit();
     return atexit(FUN_142bfece0);
 }
 }   // namespace f4m_142af5ce0
 
 // @f4 0x142af5d50
 namespace f4m_142af5d50 {
+// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
+struct SettingLifetime
+{
+    ~SettingLifetime();
+};
+
 // src: placeholder name FUN_142af5d50 (dynamic initializer for 'bBlurSharpnessProfileEnable', PC_PDB_2019 0x142af5d50)
 
 extern SettingT<INIPrefSettingCollection> DAT_14384f760;
@@ -930,16 +958,27 @@ struct ContextScope {
 
 int FUN_142af5d50()
 {
+    struct SettingInit : SettingLifetime
     {
-        ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&DAT_14384f760);
-    }
+        __forceinline SettingInit()
+        {
+            ContextScope scope(99);
+            IniSettingAccess::AddToCollection(&DAT_14384f760);
+        }
+    };
+    reinterpret_cast<SettingInit &>(DAT_14384f760).SettingInit::SettingInit();
     return atexit(FUN_142bfed30);
 }
 }   // namespace f4m_142af5d50
 
 // @f4 0x142af5dc0
 namespace f4m_142af5dc0 {
+// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
+struct SettingLifetime
+{
+    ~SettingLifetime();
+};
+
 // src: placeholder name FUN_142af5dc0 (dynamic initializer for 'bDepthThresholdEnable', PC_PDB_2019 0x142af5dc0)
 
 extern SettingT<INIPrefSettingCollection> DAT_14384f808;
@@ -961,16 +1000,27 @@ struct ContextScope {
 
 int FUN_142af5dc0()
 {
+    struct SettingInit : SettingLifetime
     {
-        ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&DAT_14384f808);
-    }
+        __forceinline SettingInit()
+        {
+            ContextScope scope(99);
+            IniSettingAccess::AddToCollection(&DAT_14384f808);
+        }
+    };
+    reinterpret_cast<SettingInit &>(DAT_14384f808).SettingInit::SettingInit();
     return atexit(FUN_142bfed80);
 }
 }   // namespace f4m_142af5dc0
 
 // @f4 0x142af5e30
 namespace f4m_142af5e30 {
+// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
+struct SettingLifetime
+{
+    ~SettingLifetime();
+};
+
 // src: placeholder name FUN_142af5e30 (dynamic initializer for 'bEnable', PC_PDB_2019 0x142af5e30)
 
 extern SettingT<INIPrefSettingCollection> DAT_14384f648;
@@ -992,10 +1042,15 @@ struct ContextScope {
 
 int FUN_142af5e30()
 {
+    struct SettingInit : SettingLifetime
     {
-        ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&DAT_14384f648);
-    }
+        __forceinline SettingInit()
+        {
+            ContextScope scope(99);
+            IniSettingAccess::AddToCollection(&DAT_14384f648);
+        }
+    };
+    reinterpret_cast<SettingInit &>(DAT_14384f648).SettingInit::SettingInit();
     return atexit(FUN_142bfedd0);
 }
 }   // namespace f4m_142af5e30
@@ -1021,18 +1076,33 @@ struct ContextScope {
     ~ContextScope() { DAT_146a8c9c0 = previous; }
 };
 
-int FUN_142af5ea0()
-{
+struct SettingLifetime {
+    ~SettingLifetime();   // Setting::~Setting
+};
+
+struct SettingInit : SettingLifetime {
+    __forceinline SettingInit()
     {
         ContextScope scope(99);
         IniSettingAccess::AddToCollection(&DAT_14384f888);
     }
+};
+
+int FUN_142af5ea0()
+{
+    reinterpret_cast<SettingInit &>(DAT_14384f888).SettingInit::SettingInit();
     return atexit(FUN_142bfee20);
 }
 }   // namespace f4m_142af5ea0
 
 // @f4 0x142af5f10
 namespace f4m_142af5f10 {
+// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
+struct SettingLifetime
+{
+    ~SettingLifetime();
+};
+
 // src: placeholder name FUN_142af5f10 (dynamic initializer for 'eBlurRadius', PC_PDB_2019 0x142af5f10)
 
 extern SettingT<INIPrefSettingCollection> DAT_14384f730;
@@ -1054,16 +1124,27 @@ struct ContextScope {
 
 int FUN_142af5f10()
 {
+    struct SettingInit : SettingLifetime
     {
-        ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&DAT_14384f730);
-    }
+        __forceinline SettingInit()
+        {
+            ContextScope scope(99);
+            IniSettingAccess::AddToCollection(&DAT_14384f730);
+        }
+    };
+    reinterpret_cast<SettingInit &>(DAT_14384f730).SettingInit::SettingInit();
     return atexit(FUN_142bfee70);
 }
 }   // namespace f4m_142af5f10
 
 // @f4 0x142af5f80
 namespace f4m_142af5f80 {
+// Setting::~Setting (0x141c91ef0) runs when the initializer is unwound.
+struct SettingLifetime
+{
+    ~SettingLifetime();
+};
+
 // src: placeholder name FUN_142af5f80 (dynamic initializer for 'eDepthClampMode', PC_PDB_2019 0x142af5f80)
 
 extern SettingT<INIPrefSettingCollection> DAT_14384f7f0;
@@ -1085,10 +1166,15 @@ struct ContextScope {
 
 int FUN_142af5f80()
 {
+    struct SettingInit : SettingLifetime
     {
-        ContextScope scope(99);
-        IniSettingAccess::AddToCollection(&DAT_14384f7f0);
-    }
+        __forceinline SettingInit()
+        {
+            ContextScope scope(99);
+            IniSettingAccess::AddToCollection(&DAT_14384f7f0);
+        }
+    };
+    reinterpret_cast<SettingInit &>(DAT_14384f7f0).SettingInit::SettingInit();
     return atexit(FUN_142bfeec0);
 }
 }   // namespace f4m_142af5f80

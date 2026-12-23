@@ -806,8 +806,6 @@ void* FUN_1425beb30(void* apArg1, int apArg2)
 // @f4 0x1425beb90
 namespace f4m_1425beb90 {
 extern "C" {
-    extern void* DAT_143045de8;
-    extern void* DAT_143038348;
     extern int DAT_1438cce00;
     extern void* DAT_1438cc980;
     void FUN_141b0f450(void* mgr, int* state);
@@ -815,19 +813,15 @@ extern "C" {
 }
 
 struct CallbackBase_1425beb90 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1425beb90() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1425beb90() {}
 };
 
 struct Callback_1425beb90 : public CallbackBase_1425beb90 {
-    ~Callback_1425beb90() {
-        vftable = &DAT_143045de8;
+    virtual ~Callback_1425beb90() {
         if (m_fn) {
             m_fn(m_ctx);
         }
@@ -837,7 +831,7 @@ struct Callback_1425beb90 : public CallbackBase_1425beb90 {
 
 // src: PC_PDB_2019 0x1425beb90
 void* scalar_dtor_1425beb90(Callback_1425beb90* p, unsigned int flags) {
-    p->~Callback_1425beb90();
+    p->Callback_1425beb90::~Callback_1425beb90();
     if (flags & 1) {
         if (DAT_1438cce00 != 2) {
             FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
@@ -851,8 +845,6 @@ void* scalar_dtor_1425beb90(Callback_1425beb90* p, unsigned int flags) {
 // @f4 0x1425bec20
 namespace f4m_1425bec20 {
 extern "C" {
-    extern void* DAT_143045ee8;
-    extern void* DAT_143038348;
     extern int DAT_1438cce00;
     extern void* DAT_1438cc980;
     void FUN_141b0f450(void* mgr, int* state);
@@ -860,19 +852,15 @@ extern "C" {
 }
 
 struct CallbackBase_1425bec20 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1425bec20() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1425bec20() {}
 };
 
 struct Callback_1425bec20 : public CallbackBase_1425bec20 {
-    ~Callback_1425bec20() {
-        vftable = &DAT_143045ee8;
+    virtual ~Callback_1425bec20() {
         if (m_fn) {
             m_fn(m_ctx);
         }
@@ -882,7 +870,7 @@ struct Callback_1425bec20 : public CallbackBase_1425bec20 {
 
 // src: PC_PDB_2019 0x1425bec20
 void* scalar_dtor_1425bec20(Callback_1425bec20* p, unsigned int flags) {
-    p->~Callback_1425bec20();
+    p->Callback_1425bec20::~Callback_1425bec20();
     if (flags & 1) {
         if (DAT_1438cce00 != 2) {
             FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
@@ -896,8 +884,6 @@ void* scalar_dtor_1425bec20(Callback_1425bec20* p, unsigned int flags) {
 // @f4 0x1425becb0
 namespace f4m_1425becb0 {
 extern "C" {
-    extern void* DAT_143045c98;
-    extern void* DAT_143038348;
     extern int DAT_1438cce00;
     extern void* DAT_1438cc980;
     void FUN_141b0f450(void* mgr, int* state);
@@ -905,19 +891,15 @@ extern "C" {
 }
 
 struct CallbackBase_1425becb0 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1425becb0() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1425becb0() {}
 };
 
 struct Callback_1425becb0 : public CallbackBase_1425becb0 {
-    ~Callback_1425becb0() {
-        vftable = &DAT_143045c98;
+    virtual ~Callback_1425becb0() {
         if (m_fn) {
             m_fn(m_ctx);
         }
@@ -927,7 +909,7 @@ struct Callback_1425becb0 : public CallbackBase_1425becb0 {
 
 // src: PC_PDB_2019 0x1425becb0
 void* scalar_dtor_1425becb0(Callback_1425becb0* p, unsigned int flags) {
-    p->~Callback_1425becb0();
+    p->Callback_1425becb0::~Callback_1425becb0();
     if (flags & 1) {
         if (DAT_1438cce00 != 2) {
             FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
@@ -1079,8 +1061,6 @@ void* FUN_1425bee40(void** self, uint32_t flags) {
 // @f4 0x1425bee90
 namespace f4m_1425bee90 {
 extern "C" {
-    extern void* DAT_143045de8;
-    extern void* DAT_143038348;
     extern int DAT_1438cce00;
     extern void* DAT_1438cc980;
     void FUN_141b0f450(void* mgr, int* state);
@@ -1088,19 +1068,15 @@ extern "C" {
 }
 
 struct CallbackBase_1425bee90 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1425bee90() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1425bee90() {}
 };
 
 struct Callback_1425bee90 : public CallbackBase_1425bee90 {
-    ~Callback_1425bee90() {
-        vftable = &DAT_143045de8;
+    virtual ~Callback_1425bee90() {
         if (m_fn) {
             m_fn(m_ctx);
         }
@@ -1110,7 +1086,7 @@ struct Callback_1425bee90 : public CallbackBase_1425bee90 {
 
 // src: PC_PDB_2019 0x1425bee90
 void* scalar_dtor_1425bee90(Callback_1425bee90* p, unsigned int flags) {
-    p->~Callback_1425bee90();
+    p->Callback_1425bee90::~Callback_1425bee90();
     if (flags & 1) {
         if (DAT_1438cce00 != 2) {
             FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
@@ -1124,8 +1100,6 @@ void* scalar_dtor_1425bee90(Callback_1425bee90* p, unsigned int flags) {
 // @f4 0x1425bef20
 namespace f4m_1425bef20 {
 extern "C" {
-    extern void* DAT_143045ee8;
-    extern void* DAT_143038348;
     extern int DAT_1438cce00;
     extern void* DAT_1438cc980;
     void FUN_141b0f450(void* mgr, int* state);
@@ -1133,19 +1107,15 @@ extern "C" {
 }
 
 struct CallbackBase_1425bef20 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1425bef20() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1425bef20() {}
 };
 
 struct Callback_1425bef20 : public CallbackBase_1425bef20 {
-    ~Callback_1425bef20() {
-        vftable = &DAT_143045ee8;
+    virtual ~Callback_1425bef20() {
         if (m_fn) {
             m_fn(m_ctx);
         }
@@ -1155,7 +1125,7 @@ struct Callback_1425bef20 : public CallbackBase_1425bef20 {
 
 // src: PC_PDB_2019 0x1425bef20
 void* scalar_dtor_1425bef20(Callback_1425bef20* p, unsigned int flags) {
-    p->~Callback_1425bef20();
+    p->Callback_1425bef20::~Callback_1425bef20();
     if (flags & 1) {
         if (DAT_1438cce00 != 2) {
             FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
@@ -1169,8 +1139,6 @@ void* scalar_dtor_1425bef20(Callback_1425bef20* p, unsigned int flags) {
 // @f4 0x1425befb0
 namespace f4m_1425befb0 {
 extern "C" {
-    extern void* DAT_143045c98;
-    extern void* DAT_143038348;
     extern int DAT_1438cce00;
     extern void* DAT_1438cc980;
     void FUN_141b0f450(void* mgr, int* state);
@@ -1178,19 +1146,15 @@ extern "C" {
 }
 
 struct CallbackBase_1425befb0 {
-    void* vftable;
     char unk08[0x10];
     void* m_ctx;
     void (*m_fn)(void*);
 
-    ~CallbackBase_1425befb0() {
-        vftable = &DAT_143038348;
-    }
+    virtual ~CallbackBase_1425befb0() {}
 };
 
 struct Callback_1425befb0 : public CallbackBase_1425befb0 {
-    ~Callback_1425befb0() {
-        vftable = &DAT_143045c98;
+    virtual ~Callback_1425befb0() {
         if (m_fn) {
             m_fn(m_ctx);
         }
@@ -1200,7 +1164,7 @@ struct Callback_1425befb0 : public CallbackBase_1425befb0 {
 
 // src: PC_PDB_2019 0x1425befb0
 void* scalar_dtor_1425befb0(Callback_1425befb0* p, unsigned int flags) {
-    p->~Callback_1425befb0();
+    p->Callback_1425befb0::~Callback_1425befb0();
     if (flags & 1) {
         if (DAT_1438cce00 != 2) {
             FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);

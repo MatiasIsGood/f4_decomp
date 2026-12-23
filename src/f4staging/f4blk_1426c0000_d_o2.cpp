@@ -349,16 +349,18 @@ extern "C" size_t base64_encode_bhvr(const unsigned char* input, char* output, s
 // @f4 0x1426cd970
 namespace f4m_1426cd970 {
 // src: PC_PDB_2019 0x1426cd970
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_1426cd970 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_1426cd970 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -369,9 +371,6 @@ void FUN_1426cdaa0(void* apThis);
 
 FixedVectorImpl2_1426cd970::FixedVectorImpl2_1426cd970()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -382,16 +381,18 @@ FixedVectorImpl2_1426cd970::FixedVectorImpl2_1426cd970()
 // @f4 0x1426cd9b0
 namespace f4m_1426cd9b0 {
 // src: PC_PDB_2019 0x1426cd9b0
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_1426cd9b0 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_1426cd9b0 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -402,9 +403,6 @@ void FUN_1426cdaa0(void* apThis);
 
 FixedVectorImpl2_1426cd9b0::FixedVectorImpl2_1426cd9b0()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;

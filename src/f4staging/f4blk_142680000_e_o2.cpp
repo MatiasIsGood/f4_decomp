@@ -693,16 +693,18 @@ InlineStringValue1000::InlineStringValue1000(const InlineStringValue1000& other)
 // @f4 0x14268e810
 namespace f4m_14268e810 {
 // src: PC_PDB_2019 0x14268e810
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl_14268e810 : UnwindBase
+struct FixedVectorBase
 {
 	void* m_p0;
 	void* m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl_14268e810 : FixedVectorBase
+{
 	void* m_p3;
 
 	FixedVectorImpl_14268e810(void* apFirst, void* apLast);
@@ -712,9 +714,6 @@ void FUN_14268fb70(void* apThis, void* apFirst, void* apLast);
 
 FixedVectorImpl_14268e810::FixedVectorImpl_14268e810(void* apFirst, void* apLast)
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	FUN_14268fb70(this, apFirst, apLast);
 }
@@ -723,16 +722,18 @@ FixedVectorImpl_14268e810::FixedVectorImpl_14268e810(void* apFirst, void* apLast
 // @f4 0x14268e850
 namespace f4m_14268e850 {
 // src: PC_PDB_2019 0x14268e850
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl_14268e850 : UnwindBase
+struct FixedVectorBase
 {
 	void* m_p0;
 	void* m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl_14268e850 : FixedVectorBase
+{
 	void* m_p3;
 
 	FixedVectorImpl_14268e850(void* apFirst, void* apLast);
@@ -742,9 +743,6 @@ void FUN_14268fc30(void* apThis, void* apFirst, void* apLast);
 
 FixedVectorImpl_14268e850::FixedVectorImpl_14268e850(void* apFirst, void* apLast)
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	FUN_14268fc30(this, apFirst, apLast);
 }
@@ -753,16 +751,18 @@ FixedVectorImpl_14268e850::FixedVectorImpl_14268e850(void* apFirst, void* apLast
 // @f4 0x14268e890
 namespace f4m_14268e890 {
 // src: PC_PDB_2019 0x14268e890
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl_14268e890 : UnwindBase
+struct FixedVectorBase
 {
 	void* m_p0;
 	void* m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl_14268e890 : FixedVectorBase
+{
 	void* m_p3;
 
 	FixedVectorImpl_14268e890(void* apFirst, void* apLast);
@@ -772,9 +772,6 @@ void FUN_14268fcf0(void* apThis, void* apFirst, void* apLast);
 
 FixedVectorImpl_14268e890::FixedVectorImpl_14268e890(void* apFirst, void* apLast)
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	FUN_14268fcf0(this, apFirst, apLast);
 }
@@ -783,16 +780,18 @@ FixedVectorImpl_14268e890::FixedVectorImpl_14268e890(void* apFirst, void* apLast
 // @f4 0x14268e8d0
 namespace f4m_14268e8d0 {
 // src: PC_PDB_2019 0x14268e8d0
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl_14268e8d0 : UnwindBase
+struct FixedVectorBase
 {
 	void* m_p0;
 	void* m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl_14268e8d0 : FixedVectorBase
+{
 	void* m_p3;
 
 	FixedVectorImpl_14268e8d0(void* apFirst, void* apLast);
@@ -802,9 +801,6 @@ void FUN_14268fdb0(void* apThis, void* apFirst, void* apLast);
 
 FixedVectorImpl_14268e8d0::FixedVectorImpl_14268e8d0(void* apFirst, void* apLast)
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	FUN_14268fdb0(this, apFirst, apLast);
 }

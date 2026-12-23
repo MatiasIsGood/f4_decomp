@@ -177,16 +177,18 @@ _FUN_14263f580* CreateAllocatedObject(void* a1, void* a2, void** a3, void** a4, 
 // @f4 0x1425e2780
 namespace f4m_1425e2780 {
 // src: PC_PDB_2019 0x1425e2780
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_1425e2780 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_1425e2780 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -197,9 +199,6 @@ void FUN_1425942c0(void* apThis);
 
 FixedVectorImpl2_1425e2780::FixedVectorImpl2_1425e2780()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;

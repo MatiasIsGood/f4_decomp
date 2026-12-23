@@ -8,11 +8,9 @@ namespace f4m_1426282b0 {
 extern "C" {
     extern const wchar_t DAT_143050698[];
     extern void (*DAT_1465a34c0)(void*);
-    void* FUN_1426088d0(void* out, const void* globalInfo);
     unsigned long long FUN_14259b760(const wchar_t* s);
 }
 void FUN_14260cfb0(void* fixedStr, const wchar_t* s, unsigned long long len);
-void FUN_142607f90(void* req, void* name, void* val);
 
 struct NetString2000_1426282b0 {
     void* ptr;
@@ -24,28 +22,34 @@ struct NetString2000_1426282b0 {
     }
 };
 
-struct NetString48_1426282b0 {
+struct NetStringBase_1426282b0 {
     void* ptr;
     unsigned long long unk08;
     unsigned long long len;
     unsigned long long cap;
+    NetStringBase_1426282b0() : ptr(0), len(0) {}
+    ~NetStringBase_1426282b0() {
+        if (ptr) {
+            DAT_1465a34c0(ptr);
+        }
+    }
+};
+
+struct NetString48_1426282b0 : NetStringBase_1426282b0 {
     wchar_t buf[48];
 
     NetString48_1426282b0(const wchar_t* s) {
-        ptr = 0;
-        len = 0;
         cap = 0;
         buf[0] = 0;
         unk08 = 0;
         unsigned long long l = FUN_14259b760(s);
         FUN_14260cfb0(this, s, l);
     }
-    ~NetString48_1426282b0() {
-        if (ptr) {
-            DAT_1465a34c0(ptr);
-        }
-    }
+    ~NetString48_1426282b0() {}
 };
+
+NetString2000_1426282b0 FUN_1426088d0(const void* globalInfo);
+void FUN_142607f90(void* req, const NetString48_1426282b0& name, const NetString2000_1426282b0& val);
 
 struct HttpRequest_1426282b0 {
     void AddUserAgentHeader(const void* globalInfo);
@@ -53,10 +57,7 @@ struct HttpRequest_1426282b0 {
 
 // src: PDB 1.10.155
 void HttpRequest_1426282b0::AddUserAgentHeader(const void* globalInfo) {
-    NetString2000_1426282b0 ua;
-    void* ua_ptr = FUN_1426088d0(&ua, globalInfo);
-    NetString48_1426282b0 hdr(DAT_143050698);
-    FUN_142607f90(this, &hdr, ua_ptr);
+    FUN_142607f90(this, NetString48_1426282b0(DAT_143050698), FUN_1426088d0(globalInfo));
 }
 }   // namespace f4m_1426282b0
 
@@ -73,26 +74,27 @@ void FUN_142628c30(void* self, size_t newLen) throw(...);
 void FUN_142577820(int level, const char* fmt, ...);
 }
 
-struct FixedStringTmp_1426287e0 {
+struct FixedStringBase_1426287e0 {
     char* heap;
     char* end;
     char* cap;
+    FixedStringBase_1426287e0() : heap(0), cap(0) {}
+    ~FixedStringBase_1426287e0() {
+        if (heap) {
+            DAT_1465a34c0(heap);
+        }
+    }
+};
+struct FixedStringTmp_1426287e0 : FixedStringBase_1426287e0 {
     size_t len;
     char inlineBuf[4048];
-
     FixedStringTmp_1426287e0(const char* s, size_t n) {
-        heap = 0;
-        cap = 0;
         len = 0;
         inlineBuf[0] = 0;
         end = heap;
         FUN_142628390(this, s, n);
     }
-    ~FixedStringTmp_1426287e0() {
-        if (heap) {
-            DAT_1465a34c0(heap);
-        }
-    }
+    ~FixedStringTmp_1426287e0() {}
     const char* CStr() const {
         return (static_cast<size_t>(cap - heap) > 0) ? heap : inlineBuf;
     }

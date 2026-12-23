@@ -630,23 +630,12 @@ bnet::HttpRequest<bnet::Callback<bnet::UniquePtr<bnet::BeamUserData>, bnet::Http
 
 // @f4 0x1426c1df0
 namespace f4m_1426c1df0 {
-extern "C" {
-    extern void* DAT_143070388;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
-}
-
 struct Member_1426c1df0 {
-    ~Member_1426c1df0() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_1426c1df0();   // 0x14260c2a0
 };
 
 struct Base_1426c1df0 {
-    void* vftable;
-    ~Base_1426c1df0() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_1426c1df0();   // 0x14260c030
 };
 
 struct HttpRequest_1426c1df0 : public Base_1426c1df0 {
@@ -656,12 +645,11 @@ struct HttpRequest_1426c1df0 : public Base_1426c1df0 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_1426c1df0();
+    virtual ~HttpRequest_1426c1df0();
 };
 
 // src: PDB 1.10.155
 HttpRequest_1426c1df0::~HttpRequest_1426c1df0() {
-    vftable = &DAT_143070388;
     if (m_cb_fn) {
         m_cb_fn(m_cb_ctx);
     }
@@ -671,23 +659,12 @@ HttpRequest_1426c1df0::~HttpRequest_1426c1df0() {
 
 // @f4 0x1426c1e50
 namespace f4m_1426c1e50 {
-extern "C" {
-    extern void* DAT_143070388;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
-}
-
 struct Member_1426c1e50 {
-    ~Member_1426c1e50() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_1426c1e50();   // 0x14260c2a0
 };
 
 struct Base_1426c1e50 {
-    void* vftable;
-    ~Base_1426c1e50() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_1426c1e50();   // 0x14260c030
 };
 
 struct HttpRequest_1426c1e50 : public Base_1426c1e50 {
@@ -697,12 +674,11 @@ struct HttpRequest_1426c1e50 : public Base_1426c1e50 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_1426c1e50();
+    virtual ~HttpRequest_1426c1e50();
 };
 
 // src: PDB 1.10.155
 HttpRequest_1426c1e50::~HttpRequest_1426c1e50() {
-    vftable = &DAT_143070388;
     if (m_cb_fn) {
         m_cb_fn(m_cb_ctx);
     }
@@ -713,23 +689,15 @@ HttpRequest_1426c1e50::~HttpRequest_1426c1e50() {
 // @f4 0x1426c1ed0
 namespace f4m_1426c1ed0 {
 extern "C" {
-    extern void* DAT_143070388;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
     void FUN_140003110(void* p);
 }
 
 struct Member_1426c1ed0 {
-    ~Member_1426c1ed0() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_1426c1ed0();   // 0x14260c2a0
 };
 
 struct Base_1426c1ed0 {
-    void* vftable;
-    ~Base_1426c1ed0() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_1426c1ed0();   // 0x14260c030
 };
 
 struct HttpRequest_1426c1ed0 : public Base_1426c1ed0 {
@@ -739,8 +707,7 @@ struct HttpRequest_1426c1ed0 : public Base_1426c1ed0 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_1426c1ed0() {
-        vftable = &DAT_143070388;
+    virtual ~HttpRequest_1426c1ed0() {
         if (m_cb_fn) {
             m_cb_fn(m_cb_ctx);
         }
@@ -750,7 +717,7 @@ struct HttpRequest_1426c1ed0 : public Base_1426c1ed0 {
 
 // src: PDB 1.10.155
 void* scalar_dtor_1426c1ed0(HttpRequest_1426c1ed0* p, unsigned int flags) {
-    p->~HttpRequest_1426c1ed0();
+    p->HttpRequest_1426c1ed0::~HttpRequest_1426c1ed0();
     if (flags & 1) {
         FUN_140003110(p);
     }
@@ -761,23 +728,15 @@ void* scalar_dtor_1426c1ed0(HttpRequest_1426c1ed0* p, unsigned int flags) {
 // @f4 0x1426c1f50
 namespace f4m_1426c1f50 {
 extern "C" {
-    extern void* DAT_143070388;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
     void FUN_140003110(void* p);
 }
 
 struct Member_1426c1f50 {
-    ~Member_1426c1f50() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_1426c1f50();   // 0x14260c2a0
 };
 
 struct Base_1426c1f50 {
-    void* vftable;
-    ~Base_1426c1f50() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_1426c1f50();   // 0x14260c030
 };
 
 struct HttpRequest_1426c1f50 : public Base_1426c1f50 {
@@ -787,8 +746,7 @@ struct HttpRequest_1426c1f50 : public Base_1426c1f50 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_1426c1f50() {
-        vftable = &DAT_143070388;
+    virtual ~HttpRequest_1426c1f50() {
         if (m_cb_fn) {
             m_cb_fn(m_cb_ctx);
         }
@@ -798,7 +756,7 @@ struct HttpRequest_1426c1f50 : public Base_1426c1f50 {
 
 // src: PDB 1.10.155
 void* scalar_dtor_1426c1f50(HttpRequest_1426c1f50* p, unsigned int flags) {
-    p->~HttpRequest_1426c1f50();
+    p->HttpRequest_1426c1f50::~HttpRequest_1426c1f50();
     if (flags & 1) {
         FUN_140003110(p);
     }

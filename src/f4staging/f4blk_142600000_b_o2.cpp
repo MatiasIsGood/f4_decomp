@@ -635,23 +635,12 @@ void FUN_14260bce0(uint64_t arg1)
 namespace f4m_14260bd40 {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-extern "C" {
-    extern void* DAT_143050228;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
-}
-
 struct Member_142624a70 {
-    ~Member_142624a70() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142624a70();   // 0x14260c2a0
 };
 
 struct Base_142624a70 {
-    void* vftable;
-    ~Base_142624a70() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142624a70();   // 0x14260c030
 };
 
 struct HttpRequest_14260bd40 : public Base_142624a70 {
@@ -661,12 +650,11 @@ struct HttpRequest_14260bd40 : public Base_142624a70 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_14260bd40();
+    virtual ~HttpRequest_14260bd40();
 };
 
 // src: PDB 1.10.155
 HttpRequest_14260bd40::~HttpRequest_14260bd40() {
-    vftable = &DAT_143050228;
     if (m_cb_fn) {
         m_cb_fn(m_cb_ctx);
     }

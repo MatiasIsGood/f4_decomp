@@ -539,10 +539,7 @@ bnet::UniquePtr<bnet::BaseCallback> FUN_1425fbb70(
     bnet::UniquePtr<bnet::BaseCallback>&& ptr,
     void (*newDeleter)(bnet::BaseCallback*))
 {
-    bnet::UniquePtr<bnet::BaseCallback> tmp(ptr.Release(), newDeleter);
-    bnet::UniquePtr<bnet::BaseCallback> result;
-    result.Swap(tmp);
-    return result;
+    return bnet::UniquePtr<bnet::BaseCallback>(bnet::UniquePtr<bnet::BaseCallback>(ptr.Release(), newDeleter));
 }
 }   // namespace f4m_1425fbb70
 

@@ -564,16 +564,18 @@ Request142627b30* Request142627b30::FUN_142627b30(void* name, void* unused, void
 // @f4 0x142627ba0
 namespace f4m_142627ba0 {
 // src: PC_PDB_2019 0x142627ba0
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_142627ba0 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_142627ba0 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -584,9 +586,6 @@ void FUN_142628390(void* apThis);
 
 FixedVectorImpl2_142627ba0::FixedVectorImpl2_142627ba0()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -597,16 +596,18 @@ FixedVectorImpl2_142627ba0::FixedVectorImpl2_142627ba0()
 // @f4 0x142627be0
 namespace f4m_142627be0 {
 // src: PC_PDB_2019 0x142627be0
-struct UnwindBase
-{
-	~UnwindBase();
-};
-
-struct FixedVectorImpl2_142627be0 : UnwindBase
+struct FixedVectorBase
 {
 	void* volatile m_p0;
 	void* volatile m_p1;
 	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2_142627be0 : FixedVectorBase
+{
 	void* m_p3;
 	unsigned char m_b0;
 
@@ -617,9 +618,6 @@ void FUN_142628390(void* apThis);
 
 FixedVectorImpl2_142627be0::FixedVectorImpl2_142627be0()
 {
-	m_p0 = 0;
-	m_p1 = 0;
-	m_p2 = 0;
 	m_p3 = 0;
 	m_b0 = 0;
 	m_p1 = m_p0;
@@ -864,23 +862,12 @@ void FUN_142627f00(Object* apArg1)
 
 // @f4 0x142627f30
 namespace f4m_142627f30 {
-extern "C" {
-    extern void* DAT_143053548;
-    void FUN_14260c2a0(void* p);
-    void FUN_14260c030(void* p);
-}
-
 struct Member_142627f30 {
-    ~Member_142627f30() {
-        FUN_14260c2a0(this);
-    }
+    ~Member_142627f30();   // 0x14260c2a0
 };
 
 struct Base_142627f30 {
-    void* vftable;
-    ~Base_142627f30() {
-        FUN_14260c030(this);
-    }
+    virtual ~Base_142627f30();   // 0x14260c030
 };
 
 struct HttpRequest_142627f30 : public Base_142627f30 {
@@ -890,12 +877,11 @@ struct HttpRequest_142627f30 : public Base_142627f30 {
     void* m_cb_ctx;
     void (*m_cb_fn)(void*);
 
-    ~HttpRequest_142627f30();
+    virtual ~HttpRequest_142627f30();
 };
 
 // src: PDB 1.10.155
 HttpRequest_142627f30::~HttpRequest_142627f30() {
-    vftable = &DAT_143053548;
     if (m_cb_fn) {
         m_cb_fn(m_cb_ctx);
     }
