@@ -21,5 +21,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [mastro11](https://github.com/mastro11) | 8,898 | 899,533 |
 | [WozzySalmon](https://github.com/WozzySalmon) | 9,194 | 797,681 |
 | [SamG-Coder](https://github.com/SamG-Coder) | 10,805 | 660,657 |
+| [fo4sf](https://github.com/fo4sf) | 1,100 | 642,050 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
