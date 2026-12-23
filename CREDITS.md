@@ -92,5 +92,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [clooster](https://github.com/clooster) | 83 | 23,497 |
 | [mlody1212](https://github.com/mlody1212) | 670 | 23,201 |
 | [Neriere](https://github.com/Neriere) | 20 | 22,851 |
+| [HUNK2](https://github.com/HUNK2) | 101 | 21,942 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
