@@ -121,5 +121,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [Bryant-21](https://github.com/Bryant-21) | 5 | 474 |
 | [Septron](https://github.com/Septron) | 5 | 411 |
 | [manny2000-404](https://github.com/manny2000-404) | 4 | 356 |
+| [hendy643](https://github.com/hendy643) | 3 | 242 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
