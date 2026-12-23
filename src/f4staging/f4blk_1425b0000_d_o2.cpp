@@ -499,6 +499,7 @@ public:
     T* _Myfirst;
     T* _Mylast;
     T* _Myend;
+    vector() : _Myfirst(0), _Mylast(0), _Myend(0) {}
     ~vector();
 };
 }
@@ -519,10 +520,8 @@ public:
     unsigned __int64 m_length;
     char m_buffer[N];
 
+    ~FixedString();
     FixedString() {
-        m_dynamicBuffer._Myfirst = 0;
-        m_dynamicBuffer._Mylast = 0;
-        m_dynamicBuffer._Myend = 0;
         m_length = 0;
         m_buffer[0] = 0;
         ((std::_Container_base0*)&m_dynamicBuffer)->_Orphan_all();

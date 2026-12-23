@@ -710,25 +710,10 @@ void** FUN_142661930(void** apThis)
 
 // @f4 0x142661be0
 namespace f4m_142661be0 {
-// src: RTTI 0x142661be0 (vtables in the code)
-// The destructor of bnet::BaseCallbackJob<bnet::Sequence<bnet::ta::ThreadSafe, bnet::ta::ErrorPropagation>,
-// bnet::Callback<bnet::UniquePtr<bnet::ExternalAccountInfo>, bnet::HttpResponseInfo>, bnet::ta::ThreadSafe>:
-// releases the callback, destroys the job queue, then runs the base destructor.
-
-// bnet::BaseCallbackJob<...> vftables (for its Job and IJobCollection bases)
-extern const void* const DAT_14305d708[];
-extern const void* const DAT_14305d760[];
-// bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job>> vftable
-extern const void* const DAT_143043068[];
-
-// `eh vector destructor iterator'
 void FUN_1429372a8(void* apArray, unsigned __int64 auiSize, int aiCount, void (*apDtor)(void*));
-// the destructor of one queue slot
 void FUN_1425afd50(void* apSlot);
 
 namespace bnet {
-
-// src: RTTI (bnet::UniquePtr<T>)
 template <class T>
 class UniquePtr {
 public:
@@ -739,69 +724,46 @@ public:
         pObject = 0;
     }
 
-    T* pObject;               // 00
-    void (*pDeleter)(T*);     // 08
+    T* pObject;
+    void (*pDeleter)(T*);
 };
 
 class ExternalAccountInfo;
+class Job;
+struct JobStorage { virtual ~JobStorage(); unsigned __int64 field08, field10; };
+struct JobCollectionStorage { virtual ~JobCollectionStorage(); unsigned __int64 field20[25]; };
+struct JobBase_FUN_1425ec3a0 : JobStorage, JobCollectionStorage { virtual ~JobBase_FUN_1425ec3a0(); };
+template <class T> class IProducerConsumerQueue { public: virtual ~IProducerConsumerQueue() {} unsigned __int64 head; };
+struct JobQueueSlot { char Storage[0x40]; };
+struct JobQueue {
+    IProducerConsumerQueue<Job> Interface;
+    JobQueueSlot Slots[2];
 
-// src: RTTI (bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job>>, vftable only)
-struct IProducerConsumerQueueJob {
-    ~IProducerConsumerQueueJob() { pVftable = DAT_143043068; }
-
-    const void* const* pVftable;   // 00
-};
-
-// One slot of the queue (0x40 bytes).
-struct JobQueueSlot {
-    char Storage[0x40];
-};
-
-// src: RTTI (the fixed two-slot producer/consumer job queue)
-struct JobQueue : public IProducerConsumerQueueJob {
     ~JobQueue() { FUN_1429372a8(Slots, sizeof(JobQueueSlot), 2, FUN_1425afd50); }
+};
+// Never the final class, so it has no tables of its own.
+struct __declspec(novtable) JobHolder : JobBase_FUN_1425ec3a0 { virtual ~JobHolder() {} };
+struct __declspec(novtable) QueueJobBase : JobHolder {
+    JobQueue Jobs;
 
-    void* pHead;              // 08
-    JobQueueSlot Slots[2];    // 10
+    virtual ~QueueJobBase() {}
 };
 
-class ExternalAccountInfoCallbackJob;
-
-// the base destructor
-void FUN_1425ec3a0(void* apThis);
-
-// src: RTTI (bnet::BaseCallbackJob's base part, destroyed out of line)
-struct CallbackJobBase {
-    ~CallbackJobBase() { FUN_1425ec3a0(this); }
-
-    const void* const* pJobVftable;             // 000
-    char unk008[0x18 - 0x08];
-    const void* const* pJobCollectionVftable;   // 018
-    char unk020[0xe8 - 0x20];
-};
-
-// src: RTTI (bnet::BaseCallbackJob<..., Callback<UniquePtr<ExternalAccountInfo>, HttpResponseInfo>, ...>)
-class ExternalAccountInfoCallbackJob : public CallbackJobBase {
+class ExternalAccountInfoCallbackJob_FUN_142661be0 : public QueueJobBase {
 public:
-    __forceinline ~ExternalAccountInfoCallbackJob()
-    {
-        pJobVftable = DAT_14305d708;
-        pJobCollectionVftable = DAT_14305d760;
-    }
+    virtual ~ExternalAccountInfoCallbackJob_FUN_142661be0();
 
-    void FUN_142661be0();
-
-    JobQueue Jobs;                              // 0e8
     char unk178[0x188 - 0x178];
-    UniquePtr<ExternalAccountInfo> Result;      // 188
+    UniquePtr<ExternalAccountInfo> Result;
 };
 
-// The destructor body (the target has no symbol of its own).
-void ExternalAccountInfoCallbackJob::FUN_142661be0()
-{
-    this->ExternalAccountInfoCallbackJob::~ExternalAccountInfoCallbackJob();
-}
-
+// src: RTTI 0x142661be0 (vtables in the code)
+// src: RTTI (bnet::UniquePtr<T>)
+// src: RTTI (bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job>>, vftable only)
+// src: RTTI (the fixed two-slot producer/consumer job queue)
+// src: RTTI (bnet::BaseCallbackJob's base part, destroyed out of line)
+// src: RTTI (bnet::BaseCallbackJob<..., Callback<UniquePtr<ExternalAccountInfo>, HttpResponseInfo>, ...>)
+ExternalAccountInfoCallbackJob_FUN_142661be0::~ExternalAccountInfoCallbackJob_FUN_142661be0() {}
 }
 }   // namespace f4m_142661be0
 

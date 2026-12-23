@@ -496,11 +496,17 @@ struct MorphVertexArray : MorphAllocator, MorphCount {
 };
 
 // One difference morph read from a tri file.
-struct FffTriDiffMorphS {
-    FffTriDiffMorphS() : state(2) { state = 0; }
+struct MorphHead {
+    MorphHead() : state(2) {}
+    ~MorphHead();
 
     MorphName name;
     uint8_t state;
+};
+
+struct FffTriDiffMorphS : MorphHead {
+    FffTriDiffMorphS() { state = 0; }
+
     MorphVertexArray vertices;
     float scale;
     uint32_t vertexCount;

@@ -239,16 +239,33 @@ public:
 typedef std::function<void(BNetResult, unsigned __int64, const char*)> DownloadCallback;
 
 // src: PDB 1.10.155
+// Two owned blocks: the download buffer and where the caller wants it.
+struct DownloadBuffer
+{
+    void* pData;
+
+    DownloadBuffer() : pData(0) {}
+    ~DownloadBuffer();
+};
+
+struct StorageTarget
+{
+    void* pData;
+
+    StorageTarget() : pData(0) {}
+    ~StorageTarget();
+};
+
 class BSDownloadRequest : public BSAsyncRequest<DownloadCallback>
 {
 public:
     BSDownloadRequest(bnet::AsyncOperationProxy&& aAsyncProxy, DownloadCallback&& aCallback);
     virtual ~BSDownloadRequest();
 
-    void* upBuffer;
+    DownloadBuffer upBuffer;
     uint64_t uiBufferSize;
     uint64_t uiDownloadSize;
-    void* upStorageOut;
+    StorageTarget upStorageOut;
     BSStringT<char, -1, DynamicMemoryManagementPol> sFileName;
 };
 

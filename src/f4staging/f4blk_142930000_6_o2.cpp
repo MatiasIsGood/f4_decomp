@@ -237,6 +237,13 @@ public:
     const char* pData;
 };
 
+// The name as the morph holds it; its destructor only passes on.
+struct MorphName {
+    BSFixedString sText;
+
+    ~MorphName() {}
+};
+
 // The two base destructors of a BSTArray, as real destructors (BSTArray.h does not declare them yet).
 struct BSTArrayHeapAllocatorBase : public BSTArrayHeapAllocator {
     ~BSTArrayHeapAllocatorBase() { FUN_141b11250(this); }
@@ -260,7 +267,7 @@ public:
 
 // One difference morph of a FaceGen tri file.  src: PC_PDB_2019 (class name).  Reasoned fields.
 struct FffTriDiffMorphS {
-    BSFixedString sName;
+    MorphName sName;
     float fScale;
     float fData0C;
     BSTArray2<unsigned short> kVertices;
@@ -329,6 +336,13 @@ public:
     const char* pData;
 };
 
+// The name as the morph holds it; its destructor only passes on.
+struct MorphName {
+    BSFixedString sText;
+
+    ~MorphName() {}
+};
+
 // The two base destructors of a BSTArray, as real destructors (BSTArray.h does not declare them yet).
 struct BSTArrayHeapAllocatorBase : public BSTArrayHeapAllocator {
     ~BSTArrayHeapAllocatorBase() { FUN_141b11250(this); }
@@ -352,7 +366,7 @@ public:
 
 // One stat morph of a FaceGen tri file.  src: PC_PDB_2019 (class name).  Reasoned fields.
 struct FffTriStatMorphS {
-    BSFixedString sName;
+    MorphName sName;
     float fScale;
     float fData0C;
     uint64_t uiData10;

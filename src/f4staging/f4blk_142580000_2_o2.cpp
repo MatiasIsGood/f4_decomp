@@ -20,12 +20,9 @@ extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 extern uint8_t DAT_1438cc980[];
 extern uint32_t DAT_1438cce00;
-extern void* DAT_143038348[];
 extern void* DAT_14303b1d0[];
-extern void* DAT_14303b7b8[];
 extern void* DAT_14303b7f0[];
 extern const char DAT_14303b7f8[];
-extern void* DAT_14303b780[];
 }
 extern bool FUN_1425b28d0(const void* acctMgr, bool flag);
 extern void FUN_142583400();
@@ -67,7 +64,6 @@ struct CallbackSub_142582250 {
 };
 
 struct BaseCallback_142582250 {
-    void* volatile vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
@@ -84,12 +80,11 @@ struct BaseCallback_142582250 {
 
     BaseCallback_142582250()
         : m08((uint64_t)-1), m10(0), m18(0), m20(0), m28(0), m30(-1), m34(-1), s1(), s2() {}
-    ~BaseCallback_142582250() { vtbl = DAT_143038348; }
+    virtual ~BaseCallback_142582250() { }
 };
 
 struct MidCallback_142582250 : public BaseCallback_142582250 {
-    ~MidCallback_142582250() {
-        vtbl = DAT_14303b780;
+    virtual ~MidCallback_142582250() {
         if (m20) {
             m20(m18);
         }
@@ -101,7 +96,6 @@ struct CallbackBind_142582250 : public MidCallback_142582250 {
     void* pObj;
     void (*pHandler)();
     CallbackBind_142582250(void* obj, void (*handler)()) : MidCallback_142582250() {
-        vtbl = DAT_14303b7b8;
         pObj = obj;
         pHandler = handler;
     }
@@ -250,12 +244,9 @@ extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 extern uint8_t DAT_1438cc980[];
 extern uint32_t DAT_1438cce00;
-extern void* DAT_143038348[];
 extern void* DAT_14303b1d0[];
-extern void* DAT_14303b858[];
 extern void* DAT_14303b7f0[];
 extern const char DAT_14303b888[];
-extern void* DAT_14303b820[];
 }
 extern bool FUN_1425b28d0(const void* acctMgr, bool flag);
 extern void FUN_142583400();
@@ -297,7 +288,6 @@ struct CallbackSub_1425826c0 {
 };
 
 struct BaseCallback_1425826c0 {
-    void* volatile vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
@@ -314,12 +304,11 @@ struct BaseCallback_1425826c0 {
 
     BaseCallback_1425826c0()
         : m08((uint64_t)-1), m10(0), m18(0), m20(0), m28(0), m30(-1), m34(-1), s1(), s2() {}
-    ~BaseCallback_1425826c0() { vtbl = DAT_143038348; }
+    virtual ~BaseCallback_1425826c0() { }
 };
 
 struct MidCallback_1425826c0 : public BaseCallback_1425826c0 {
-    ~MidCallback_1425826c0() {
-        vtbl = DAT_14303b820;
+    virtual ~MidCallback_1425826c0() {
         if (m20) {
             m20(m18);
         }
@@ -331,7 +320,6 @@ struct CallbackBind_1425826c0 : public MidCallback_1425826c0 {
     void* pObj;
     void (*pHandler)();
     CallbackBind_1425826c0(void* obj, void (*handler)()) : MidCallback_1425826c0() {
-        vtbl = DAT_14303b858;
         pObj = obj;
         pHandler = handler;
     }

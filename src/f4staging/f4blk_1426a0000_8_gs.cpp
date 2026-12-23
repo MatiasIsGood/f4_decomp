@@ -18,7 +18,7 @@ template <class T, class Allocator>
 class vector
 {
 public:
-    void InitializeStorage() { first = 0; capacityEnd = 0; }
+    vector() : first(0), capacityEnd(0) {}
 
     ~vector()
     {
@@ -45,35 +45,23 @@ template <class T, unsigned int Capacity, bool Grow, bool Terminate, class Alloc
 class FixedString
 {
 public:
-    FixedString()
+    FixedString(FixedString&& other)
     {
-        storage.InitializeStorage();
         Clear();
+        MoveFrom(other);
+        other.Clear();
     }
 
     __forceinline void Swap(FixedString& other)
     {
-        FixedString temporary;
-        unsigned __int64 savedLength;
+        FixedString temporary(static_cast<FixedString&&>(*this));
+        const unsigned __int64 savedLength = temporary.length;
 
-        if (storage.HasStorage())
-        {
-            temporary.storage = static_cast<std::vector<T, Allocator>&&>(storage);
-            savedLength = length;
-            temporary.length = savedLength;
-        }
-        else
-        {
-            temporary.Append(local, length);
-            savedLength = temporary.length;
-        }
-
-        Clear();
         Clear();
         MoveFrom(other);
         other.Clear();
-        other.Clear();
 
+        other.Clear();
         if (temporary.storage.HasStorage())
         {
             other.storage = static_cast<std::vector<T, Allocator>&&>(temporary.storage);
@@ -140,7 +128,7 @@ template <class T, class Allocator>
 class vector
 {
 public:
-    void InitializeStorage() { first = 0; capacityEnd = 0; }
+    vector() : first(0), capacityEnd(0) {}
 
     ~vector()
     {
@@ -167,35 +155,23 @@ template <class T, unsigned int Capacity, bool Grow, bool Terminate, class Alloc
 class FixedString
 {
 public:
-    FixedString()
+    FixedString(FixedString&& other)
     {
-        storage.InitializeStorage();
         Clear();
+        MoveFrom(other);
+        other.Clear();
     }
 
     __forceinline void Swap(FixedString& other)
     {
-        FixedString temporary;
-        unsigned __int64 savedLength;
+        FixedString temporary(static_cast<FixedString&&>(*this));
+        const unsigned __int64 savedLength = temporary.length;
 
-        if (storage.HasStorage())
-        {
-            temporary.storage = static_cast<std::vector<T, Allocator>&&>(storage);
-            savedLength = length;
-            temporary.length = savedLength;
-        }
-        else
-        {
-            temporary.Append(local, length);
-            savedLength = temporary.length;
-        }
-
-        Clear();
         Clear();
         MoveFrom(other);
         other.Clear();
-        other.Clear();
 
+        other.Clear();
         if (temporary.storage.HasStorage())
         {
             other.storage = static_cast<std::vector<T, Allocator>&&>(temporary.storage);

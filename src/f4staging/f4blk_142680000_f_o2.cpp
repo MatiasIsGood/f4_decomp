@@ -7,30 +7,35 @@
 
 // @f4 0x14268f020
 namespace f4m_14268f020 {
-struct DynFixedStringBase {
-    const char* m_ptr;
-    const char* m_unk08;
-    size_t m_capacity;
+// The heap block of a string, freed when anything after it fails.
+struct CharBlock
+{
+    char* pFirst;
+    char* pLast;
+    char* pEnd;
+
+    CharBlock() : pFirst(0), pLast(0), pEnd(0) {}
+    ~CharBlock();
+};
+
+struct DynFixedString;
+
+void FUN_1426123e0(DynFixedString* str, const char* text, size_t length);
+
+struct DynFixedString {
+    CharBlock m_data;
     size_t m_length;
     char m_inline[16];
 
-    DynFixedStringBase() {
-        memset(this, 0, 0x21);
-    }
-
-    ~DynFixedStringBase();
-};
-
-void FUN_1426123e0(DynFixedStringBase* str, const char* text, size_t length);
-
-struct DynFixedString : DynFixedStringBase {
-    DynFixedString(const DynFixedString& other) : DynFixedStringBase() {
-        m_unk08 = m_ptr;
-        const char* src = (other.m_capacity == reinterpret_cast<size_t>(other.m_ptr))
+    DynFixedString(const DynFixedString& other) : m_length(0) {
+        m_inline[0] = 0;
+        m_data.pLast = m_data.pFirst;
+        const char* src = (other.m_data.pEnd == other.m_data.pFirst)
             ? other.m_inline
-            : other.m_ptr;
+            : other.m_data.pFirst;
         FUN_1426123e0(this, src, other.m_length);
     }
+    ~DynFixedString();
 };
 
 struct SubObject {
@@ -136,75 +141,73 @@ void* FUN_14268f5c0(void* arg1, void* arg2)
 // @f4 0x14268f600
 namespace f4m_14268f600 {
 // src: reasoned name from the inline character buffer and its allocation state
+// The heap block of a string, freed when copying the text fails.
 struct StringAllocation
 {
-    StringAllocation() : bounds(), capacityEnd(nullptr), length(0) {}
+    StringAllocation() : begin(nullptr), end(nullptr), capacityEnd(nullptr) {}
     ~StringAllocation();
 
-    struct Bounds
-    {
-        Bounds() : begin(nullptr), end(nullptr) {}
-        char* begin;
-        char* end;
-    } bounds;
+    char* begin;
+    char* end;
     char* capacityEnd;
-    size_t length;
 };
 
 // src: reasoned name from the inline character buffer
-class InlineString : private StringAllocation
+class InlineString
 {
 public:
     InlineString(const InlineString& source);
+    ~InlineString();
 
 private:
-    char* Data()
-    {
-        return capacityEnd == bounds.begin ? inlineText : bounds.begin;
-    }
-
     const char* Data() const
     {
-        return capacityEnd == bounds.begin ? inlineText : bounds.begin;
+        return block.capacityEnd == block.begin ? inlineText : block.begin;
     }
 
+    StringAllocation block;
+    size_t length;
     char inlineText[200];
 };
 
 void FUN_1426715f0(InlineString* destination, const char* text, size_t length);
 
 inline InlineString::InlineString(const InlineString& source)
+    : length(0)
 {
     inlineText[0] = 0;
-    bounds.end = bounds.begin;
+    block.end = block.begin;
     FUN_1426715f0(this, source.Data(), source.length);
 }
 
 // src: reasoned name from the inline storage and allocation state
 struct RecordAllocation
 {
-    RecordAllocation() : begin(nullptr), end(nullptr), capacityEnd(nullptr), count(0) {}
+    RecordAllocation() : begin(nullptr), end(nullptr), capacityEnd(nullptr) {}
     ~RecordAllocation();
 
     void* begin;
     void* end;
     void* capacityEnd;
-    size_t count;
 };
 
 // src: reasoned name from the array's inline storage
-class InlineRecordArray : private RecordAllocation
+class InlineRecordArray
 {
 public:
     InlineRecordArray(const InlineRecordArray& source);
+    ~InlineRecordArray();
 
 private:
+    RecordAllocation block;
+    size_t count;
     std::aligned_storage<0x4f8, 8>::type inlineRecords;
 };
 
 void FUN_14268fb70(InlineRecordArray* destination, const InlineRecordArray* source);
 
 inline InlineRecordArray::InlineRecordArray(const InlineRecordArray& source)
+    : count(0)
 {
     FUN_14268fb70(this, &source);
 }

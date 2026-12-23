@@ -1358,7 +1358,6 @@ namespace f4m_142593f90 {
 // src: reasoned names for the logging controls and string length routine
 extern "C"
 {
-extern void (*DAT_142c176f8)(std::_Container_base0*); // src: CRT container iterator invalidation
 extern void* DAT_1465a22c8;
 extern int DAT_1438b09d4;
 extern int DAT_1438b09d8;
@@ -1366,6 +1365,37 @@ extern const char DAT_1430383c0[];
 extern void (*DAT_1465a34c0)(void*);
 size_t FUN_14259b740(const char* text);
 }
+
+namespace std
+{
+struct _Container_base0
+{
+    __declspec(dllimport) void _Orphan_all();
+};
+}
+
+// The heap half of the string: frees its block when anything after it fails.
+struct CharBlock_FUN_142591640 : std::_Container_base0
+{
+    CharBlock_FUN_142591640() : m_begin(0), m_end(0), m_limit(0) {}
+    ~CharBlock_FUN_142591640()
+    {
+        if (m_begin)
+        {
+            _Orphan_all();
+            DAT_1465a34c0(m_begin);
+        }
+    }
+    void Clear()
+    {
+        _Orphan_all();
+        m_end = m_begin;
+    }
+
+    char* m_begin;
+    char* m_end;
+    char* m_limit;
+};
 
 namespace bnet
 {
@@ -1393,28 +1423,17 @@ namespace _detail
 {
 // src: PC_PDB_2019 0x142594c00
 template <class Char, size_t Capacity, bool AllowOverflow, bool LogNull, class Allocator>
-class FixedString : private std::_Container_base0
+class FixedString
 {
 public:
-    explicit FixedString(const Char* text)
+    explicit FixedString(const Char* text) : m_length(0)
     {
-        m_begin = nullptr;
-        m_end = nullptr;
-        m_capacityEnd = nullptr;
-        m_length = 0;
         m_buffer[0] = Char();
-        Clear();
+        m_block.Clear();
         Append(text);
     }
 
-    ~FixedString()
-    {
-        if (m_begin)
-        {
-            DAT_142c176f8(this);
-            DAT_1465a34c0(m_begin);
-        }
-    }
+    ~FixedString() {}
 
 private:
     void Append(const Char* text)
@@ -1430,18 +1449,10 @@ private:
         }
     }
 
-    void Clear()
-    {
-        DAT_142c176f8(this);
-        m_end = m_begin;
-    }
-
     void Append(const Char* text, size_t length);
 
     // src: reasoned names for the string bounds, overflow state and inline buffer
-    Char* m_begin;
-    Char* m_end;
-    Char* m_capacityEnd;
+    CharBlock_FUN_142591640 m_block;
     size_t m_length;
     Char m_buffer[Capacity];
 };
@@ -1469,7 +1480,7 @@ private:
     T* m_end;
     T* m_capacityEnd;
     void* m_allocation;
-    typename std::aligned_storage<sizeof(T) * Capacity, __alignof(T)>::type m_buffer;
+    typename ::std::aligned_storage<sizeof(T) * Capacity, __alignof(T)>::type m_buffer;
 };
 }
 

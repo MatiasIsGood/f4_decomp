@@ -8,50 +8,57 @@
 
 // @f4 0x14260c030
 namespace f4m_14260c030 {
-extern const unsigned char DAT_143050188[];
-
 typedef void (*Deallocator)(void*);
 extern Deallocator DAT_1465a34c0;
 
-extern "C" void FUN_14267d240(void*);
-extern "C" void FUN_14260bba0(void*);
-extern "C" void FUN_14267d1d0(void*);
+void FUN_14267d240(void*);
+void FUN_14260bba0(void*);
+void FUN_14267d1d0(void*);
 
 struct Buffer
 {
     void* begin;
     void* end;
     void* capacity;
+
+    ~Buffer()
+    {
+        if (begin != nullptr)
+        {
+            DAT_1465a34c0(begin);
+            begin = nullptr;
+            end = nullptr;
+            capacity = nullptr;
+        }
+    }
 };
 
-struct BoolGuard
+struct OptionalNumber
 {
+    unsigned value;
     bool flag;
-    ~BoolGuard()
+
+    ~OptionalNumber()
     {
         if (flag)
             flag = false;
     }
 };
 
-struct OwnedBuffer
+struct OptionalText
 {
-    Buffer data;
+    void* begin;
+    void* end;
+    void* capacity;
     char pad[0xa0 - 0x18];
     bool flag;
+    char padA1[0xb0 - 0xa1];
 
-    ~OwnedBuffer()
+    ~OptionalText()
     {
         if (flag)
         {
-            void* value = data.begin;
-            if (value != nullptr)
-            {
-                DAT_1465a34c0(value);
-                data.begin = nullptr;
-                data.end = nullptr;
-                data.capacity = nullptr;
-            }
+            reinterpret_cast<Buffer*>(this)->~Buffer();
             flag = false;
         }
     }
@@ -60,67 +67,61 @@ struct OwnedBuffer
 struct Connection
 {
     char storage[0x28];
+
     ~Connection()
     {
         FUN_14267d1d0(this);
     }
 };
 
+struct Text
+{
+    Buffer data;
+    char pad18[0x1160 - 0x1b8];
+};
+
 struct TailBuffer
 {
     Buffer data;
     void* reserved;
+    char pad20[0x1198 - 0x1180];
+
+    ~TailBuffer()
+    {
+        if (data.begin != data.end)
+            data.end = data.begin;
+        reserved = nullptr;
+    }
+};
+
+struct Headers
+{
+    char storage[0x40];
+
+    ~Headers()
+    {
+        FUN_14260bba0(this);
+    }
 };
 
 struct HttpRequestLayout
 {
-    const unsigned char* vftable;
-    char pad008[0x00c - 0x008];
-    BoolGuard flagC;
-    char pad00d[0x010 - 0x00d];
-    OwnedBuffer owned10;
-    char pad0b8[0x0c0 - 0x0b8];
-    OwnedBuffer ownedC0;
-    char pad168[0x178 - 0x168];
-    Connection connection;
-    Buffer owned1A0;
-    char pad1b8[0x1160 - 0x1b8];
-    TailBuffer tail;
-    char pad1180[0x1198 - 0x1180];
-    char headers[0x40];
+    virtual ~HttpRequestLayout();
 
-    ~HttpRequestLayout();
+    OptionalNumber number08;
+    OptionalText text10;
+    OptionalText textC0;
+    char pad170[0x178 - 0x170];
+    Connection connection;
+    Text text1A0;
+    TailBuffer tail;
+    Headers headers;
 };
 
 // src: PDB 1.10.155 bnet::BaseHttpRequest::~BaseHttpRequest
 HttpRequestLayout::~HttpRequestLayout()
 {
-    vftable = DAT_143050188;
     FUN_14267d240(&connection);
-    __nop();
-    FUN_14260bba0(headers);
-    __nop();
-
-    void* tailValue = tail.data.begin;
-    if (tailValue != tail.data.end)
-        tail.data.end = tailValue;
-    tail.reserved = nullptr;
-    if (tailValue != nullptr)
-    {
-        DAT_1465a34c0(tailValue);
-        tail.data.begin = nullptr;
-        tail.data.end = nullptr;
-        tail.data.capacity = nullptr;
-    }
-
-    void* extraValue = owned1A0.begin;
-    if (extraValue != nullptr)
-    {
-        DAT_1465a34c0(extraValue);
-        owned1A0.begin = nullptr;
-        owned1A0.end = nullptr;
-        owned1A0.capacity = nullptr;
-    }
 }
 }   // namespace f4m_14260c030
 

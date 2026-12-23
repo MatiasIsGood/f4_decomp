@@ -230,6 +230,7 @@ typedef CallbackBind<PurchaseCallback, UgcMtxPurchaseFlow> BoundCallback;
 // The out-of-line destructor is identified by its function placeholder.
 class PurchaseCallbackPtr_dtor_FUN_1425d3b30 {
 public:
+    PurchaseCallbackPtr_dtor_FUN_1425d3b30(PurchaseCallback* object, void (*destroy)(PurchaseCallback*)) : ptr(object), deleter(destroy) {}
     PurchaseCallback* ptr;
     void (*deleter)(PurchaseCallback*);
 
@@ -240,6 +241,13 @@ typedef PurchaseCallbackPtr_dtor_FUN_1425d3b30 PurchaseCallbackPtr;
 template <>
 class UniquePtr<BoundCallback> {
 public:
+    __forceinline explicit UniquePtr(UniquePtr&& other) : ptr(other.ptr), deleter(other.deleter) { other.ptr = 0; }
+    BoundCallback* Release()
+    {
+        BoundCallback* object = ptr;
+        ptr = 0;
+        return object;
+    }
     BoundCallback* ptr;
     void (*deleter)(BoundCallback*);
 
@@ -254,14 +262,8 @@ public:
 // src: PDB 1.10.155
 PurchaseCallbackPtr UniquePtr<BoundCallback>::StaticCast(UniquePtr&& src,
                                                         void (*deleter)(PurchaseCallback*)) {
-    UniquePtr owner = { src.ptr, src.deleter };
-    src.ptr = 0;
-
-    PurchaseCallbackPtr result;
-    result.ptr = owner.ptr;
-    owner.ptr = 0;
-    result.deleter = deleter;
-    return result;
+    UniquePtr owner(static_cast<UniquePtr&&>(src));
+    return PurchaseCallbackPtr(owner.Release(), deleter);
 }
 }
 }   // namespace f4m_1426872a0

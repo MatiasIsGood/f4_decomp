@@ -534,21 +534,20 @@ struct _Container_base0 {
 class FUN_1425bdb50;
 void FUN_1425bfa10(FUN_1425bdb50* apThis, const char* apText, size_t auiLen);
 
-void FUN_1425c1deb(void* apThis);
 struct Storage {
     char* pBegin;
     char* pEnd;
     char* pCap;
-    char* pExtra;
-    Storage() : pBegin(0), pEnd(0), pCap(0), pExtra(0) {}
-    ~Storage() { FUN_1425c1deb(this); }
+    Storage() : pBegin(0), pEnd(0), pCap(0) {}
+    ~Storage();
 };
 // bnet::_impl::FixedString<1024, 1, 1, StdAllocator<char>>, named after its destructor.
 class FUN_1425bdb50 : public std::_Container_base0 {
 public:
     Storage kStorage;
+    char* pExtra;
     char acBuffer[1024];
-    FUN_1425bdb50() : kStorage() {
+    FUN_1425bdb50() : kStorage(), pExtra(0) {
         acBuffer[0] = 0;
         _Orphan_all();
         kStorage.pEnd = kStorage.pBegin;

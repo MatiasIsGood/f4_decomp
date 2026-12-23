@@ -16,44 +16,46 @@ void FUN_1425e74a0(Fingerprint* self, char* text, uint32_t capacity);
 uint64_t FUN_14259b740(const char* text);
 void FUN_142648b60(void* dest, const char* text, uint64_t length);
 
-struct HashString {
+// The hash as text, empty until the hash is known.
+struct HashText {
     volatile uint64_t value;
-    ~HashString() { value = 0; }
+    volatile uint64_t field28;
+    uint64_t field30;
+    uint64_t field38;
+    uint16_t field40;
+
+    HashText()
+    {
+        value = 0;
+        field28 = 0;
+        field30 = 0;
+        field38 = 0;
+        field40 = 0;
+        field28 = value;
+    }
+    ~HashText();
 };
 
 struct HasherBase {
     uint64_t value;
     HasherBase() { FUN_1425e6d40(reinterpret_cast<Fingerprint*>(this)); }
-    ~HasherBase() { }
+    ~HasherBase();
 };
 
 struct Fingerprint : HasherBase {
     uint64_t field08;
     uint64_t field10;
     uint8_t field18;
-    HashString field20;
-    volatile uint64_t field28;
-    uint64_t field30;
-    uint64_t field38;
-    uint16_t field40;
+    HashText field20;
 
-    Fingerprint();  // src: PDB 1.10.155
+    Fingerprint();
 };
 
 Fingerprint::Fingerprint()
+    : field08(0), field10(0), field18(0)
 {
     char hash[48];
 
-    uint64_t zero = 0;
-    this->field08 = zero;
-    this->field10 = zero;
-    this->field18 = static_cast<uint8_t>(zero);
-    this->field20.value = zero;
-    this->field28 = zero;
-    this->field30 = zero;
-    this->field38 = zero;
-    this->field40 = static_cast<uint16_t>(zero);
-    this->field28 = this->field20.value;
 
     FUN_1426496c0(this);
     FUN_142649970(this);

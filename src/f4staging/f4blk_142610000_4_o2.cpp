@@ -733,7 +733,7 @@ extern "C" char DAT_1430510f8[];
 extern "C" char DAT_143051108[];
 typedef void (*Fn20)(void* self, void* out);
 
-namespace FUN_1425fbc90 { struct Obj { Obj() throw(...); }; }
+namespace FUN_1425fbc90 { struct Obj { Obj() throw(...); ~Obj(); }; }
 
 struct Base {
     void* vptr_job;
@@ -745,6 +745,7 @@ struct Base {
         vptr_job = DAT_14304dbf8;
         vptr_collection = DAT_14304dc48;
     }
+    ~Base();
 };
 
 struct LogoutFlow : Base {
@@ -756,7 +757,6 @@ struct LogoutFlow : Base {
     void* src_158;
     unsigned long long scale_160;
     long flags_168;
-    struct Guard { ~Guard() throw(...); } m_guard;
     LogoutFlow(void* arg2, void** arg3);
 };
 

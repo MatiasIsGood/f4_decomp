@@ -33,7 +33,17 @@ struct FixedFormatBuffer
 
 FixedFormatBuffer FUN_142674d40(int value);
 
-class DynamicTextBuffer
+// The growing half of the text, emptied as it is made.
+struct TextBytes
+{
+    TextBytes() : length(0), failed(false) { bytes.clear(); }
+
+    std::vector<char> bytes;
+    size_t length;
+    bool failed;
+};
+
+class DynamicTextBuffer : private TextBytes
 {
 public:
     DynamicTextBuffer(int value);
@@ -54,16 +64,11 @@ private:
         const char* contents = text.GetText();
         FUN_1426074b0(contents, textLength);
     }
-
-    std::vector<char> bytes;
-    size_t length;
-    bool failed;
 };
 
 // src: reasoned from the decimal formatter and buffer initialization
-DynamicTextBuffer::DynamicTextBuffer(int value) : length(0), failed(false)
+DynamicTextBuffer::DynamicTextBuffer(int value)
 {
-    bytes.clear();
     Assign(FUN_142674d40(value));
 }
 }   // namespace f4m_1426068e0

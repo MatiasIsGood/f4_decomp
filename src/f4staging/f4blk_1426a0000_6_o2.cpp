@@ -415,22 +415,22 @@ struct FixedString_1426a9130
 
 struct MediaImageBuffer_1426a6460
 {
-	MediaImageBuffer_1426a6460() : unk00(0), unk08(0), unk10(0), unk18(0) {}
+	MediaImageBuffer_1426a6460() : unk00(0), unk08(0), unk10(0) {}
 	~MediaImageBuffer_1426a6460();
 
 	unsigned long long unk00;
 	unsigned long long unk08;
 	unsigned long long unk10;
-	unsigned long long unk18;
 };
 
 struct MediaImageData_1426a6460
 {
-	MediaImageData_1426a6460(const MediaImageData_1426a6460& a_other) : kBuffer() { FUN_1426aae80(a_other); }
+	MediaImageData_1426a6460(const MediaImageData_1426a6460& a_other) : kBuffer(), unk18(0) { FUN_1426aae80(a_other); }
 	~MediaImageData_1426a6460();
 	MediaImageData_1426a6460& FUN_1426aae80(const MediaImageData_1426a6460& a_other);
 
 	MediaImageBuffer_1426a6460 kBuffer;
+	unsigned long long unk18;
 };
 
 struct MediaImage_1426a6460
@@ -975,13 +975,15 @@ struct FixedString_1426a9130 {
     ~FixedString_1426a9130();
 };
 struct Inner_1426a6770 {
-    __int64 w0, w1, w2, w3;
-    Inner_1426a6770() : w0(0), w1(0), w2(0), w3(0) {}
+    __int64 w0, w1, w2;
+    Inner_1426a6770() : w0(0), w1(0), w2(0) {}
     ~Inner_1426a6770();
 };
 struct Container_1426a6770 {
     Inner_1426a6770 inner;
-    Container_1426a6770(Container_1426a6770&& o) { FUN_1426aae80(o); }
+    __int64 w3;
+
+    Container_1426a6770(Container_1426a6770&& o) : w3(0) { FUN_1426aae80(o); }
     void FUN_1426aae80(Container_1426a6770& o);
 };
 struct Entry_1426a6770 {

@@ -441,6 +441,7 @@ namespace bnet
         bool present;
 
         OptionalValue() : present(false) {}
+        ~OptionalValue();
         OptionalValue(const T& kValue)
         {
             present = true;

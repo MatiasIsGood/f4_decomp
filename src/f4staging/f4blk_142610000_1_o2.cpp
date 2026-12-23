@@ -104,6 +104,20 @@ public:
 };
 }
 
+// What the factory hands back, before it becomes a plain request.
+struct NewRequest
+{
+    void* object;
+    void (*destroy)(void*);
+
+    ~NewRequest()
+    {
+        if (destroy)
+            destroy(object);
+        object = nullptr;
+    }
+};
+
 namespace bnet
 {
     namespace VCCS
@@ -123,7 +137,7 @@ namespace bnet
     class Request
     {
     public:
-        Request(Request&& other)
+        Request(NewRequest&& other)
             : object(other.object), destroy(other.destroy)
         {
             other.object = nullptr;
@@ -161,7 +175,7 @@ extern "C" void* (*DAT_1465a34b8)(size_t);
 extern "C" bnet::RequestDispatcher* DAT_1466a3978;
 
 extern "C" unsigned int FUN_1425de000();
-bnet::Request FUN_142610dc0(bnet::VCCS::Wallet::BalanceRequest* request);
+NewRequest FUN_142610dc0(bnet::VCCS::Wallet::BalanceRequest* request);
 
 // src: reasoned interpretation as the wallet balance request dispatcher
 bnet::AsyncOperationProxy FUN_1426112b0(const void* account, const void* successCallback, const void* errorCallback)
@@ -254,13 +268,27 @@ void operator delete(void*, void*) throw();
 
 
 // src: reasoned from the stored resource and its cleanup function.
+// What the factory hands back, before it becomes a plain request.
+struct NewRequest
+{
+    void* object;
+    void (*destroy)(void*);
+
+    ~NewRequest()
+    {
+        if (destroy)
+            destroy(object);
+        object = nullptr;
+    }
+};
+
 struct RequestOwner {
     void* request;
     void (*destroy)(void*);
 
-    RequestOwner(RequestOwner&& other) : request(other.request), destroy(other.destroy)
+    RequestOwner(NewRequest&& other) : request(other.object), destroy(other.destroy)
     {
-        other.request = nullptr;
+        other.object = nullptr;
         other.destroy = nullptr;
     }
 
@@ -292,7 +320,7 @@ extern void* (*DAT_1465a34b8)(size_t);
 extern RequestDispatcher* DAT_1466a3978;
 }
 
-RequestOwner FUN_142610df0(void* request);
+NewRequest FUN_142610df0(void* request);
 
 struct C_142685f00 {
     C_142685f00(int64_t source, int64_t status, int flags, int64_t payload);

@@ -808,10 +808,17 @@ public:
     char data[0x1f68];
 };
 }
-struct Configuration_1425e8f00 {
-    bool loaded;
+struct ConfigurationHead {
     __int64 a, b, c, d;
     char unset[0x140];
+
+    ConfigurationHead() : a(0), b(0), c(0), d(0) {}
+    ~ConfigurationHead();
+};
+
+struct Configuration_1425e8f00 {
+    bool loaded;
+    ConfigurationHead head;
     bnet::ConfigurationEntryPool<bnet::ConfigurationEntryInteger, int> ints;
     bnet::ConfigurationEntryPool<bnet::ConfigurationEntryLong, __int64> longs;
     bnet::ConfigurationEntryPool<bnet::ConfigurationEntryFloat, float> floats;
@@ -820,7 +827,7 @@ struct Configuration_1425e8f00 {
     Configuration_1425e8f00();
 };
 
-Configuration_1425e8f00::Configuration_1425e8f00() : loaded(false), a(0), b(0), c(0), d(0)
+Configuration_1425e8f00::Configuration_1425e8f00() : loaded(false)
 {
 }
 }   // namespace f4m_1425e8f00

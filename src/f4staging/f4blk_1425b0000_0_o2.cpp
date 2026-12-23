@@ -536,6 +536,11 @@ struct Releaser {
     void (*pfnRelease)(void*);
 
     ~Releaser() { if (pfnRelease) pfnRelease(pData); }
+    void Take(Releaser&& akOther)
+    {
+        Swap(akOther);
+        akOther.Reset();
+    }
     void Swap(Releaser& akOther)
     {
         void (*pfnTemp)(void*) = pfnRelease;
@@ -558,15 +563,12 @@ struct ReleaserSource {
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
-    virtual Releaser* Get(Releaser* apResult);
+    virtual Releaser Get();
 };
 
 void FUN_1425b0910(Releaser* apThis, ReleaserSource* apSource)
 {
-    Releaser kTemp;
-    Releaser* pOther = apSource->Get(&kTemp);
-    apThis->Swap(*pOther);
-    pOther->Reset();
+    apThis->Take(apSource->Get());
 }
 }   // namespace f4m_1425b0910
 

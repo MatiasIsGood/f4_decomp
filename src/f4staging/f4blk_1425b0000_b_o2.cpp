@@ -497,6 +497,7 @@ template <class T>
 class UniquePtr
 {
 public:
+    ~UniquePtr();
     UniquePtr()
         : m_pointer(nullptr)
         , m_control(nullptr)

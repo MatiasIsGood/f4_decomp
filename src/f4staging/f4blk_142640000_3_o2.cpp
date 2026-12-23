@@ -869,34 +869,35 @@ ServerConnections::ServerConnections(const ServerInfo& arInfo)
 // @f4 0x142643f80
 namespace f4m_142643f80 {
 // FixedString: bnet's string with a 0x800-character inline buffer (0x142644e60 is its Append).
-class FixedStringBase
+// The heap block of a string, freed when anything after it fails.
+struct CharBlock
 {
-	public:
-		// Q14: the header and the buffer's terminator are cleared as one block, then the cursor is reset from the data pointer
-		FixedStringBase() { memset( this, 0, 0x21 ); pCur = pData; }
-		~FixedStringBase();
+    char* pFirst;
+    char* pLast;
+    char* pEnd;
 
-		char* pData;          // 00
-		char* pCur;           // 08
-		char* pEnd;           // 10
-		volatile size_t uiLength;      // 18 (Q14: read where the source reads it, before the data pointer is chosen)
-		char acBuffer[0x80];  // 20
+    CharBlock() : pFirst(0), pLast(0), pEnd(0) {}
+    ~CharBlock();
 };
 
-class FixedString : public FixedStringBase
+class FixedString
 {
 	public:
-		// Q14: the length is taken first and kept in a local, so the load precedes the buffer test of c_str()
-		FixedString( const FixedString& arOther )
+		FixedString( const FixedString& arOther ) : uiLength( 0 )
 		{
-			size_t uiLength = arOther.uiLength;
-			Append( arOther.c_str(), uiLength );
+			acBuffer[ 0 ] = 0;
+			kHeap.pLast = kHeap.pFirst;
+			size_t uiOther = arOther.uiLength;
+			Append( arOther.c_str(), uiOther );
 		}
 		~FixedString();
 
-		const char* c_str() const { return pEnd == pData ? acBuffer : pData; }
-		size_t length() const { return uiLength; }
+		const char* c_str() const { return kHeap.pEnd == kHeap.pFirst ? acBuffer : kHeap.pFirst; }
 		void Append( const char* apText, size_t auiLength );
+
+		CharBlock kHeap;
+		volatile size_t uiLength;
+		char acBuffer[0x80];
 };
 
 namespace bnet

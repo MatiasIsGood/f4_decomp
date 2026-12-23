@@ -359,15 +359,15 @@ namespace FUN_14260aed0 {
 struct Base {
     void* pad;
     Base(unsigned int, void*, char const*, unsigned int, void*, unsigned char) throw(...);
+    ~Base();
 };
 }
 
-struct Destructible { ~Destructible(); };
 
 struct UpdateFirstPartyEntitlementRequest : FUN_14260aed0::Base
 {
     void* vftable;
-    Destructible m;
+    void* m;
 
     UpdateFirstPartyEntitlementRequest(void*, void*, unsigned int, void*, void*, void*);
 };

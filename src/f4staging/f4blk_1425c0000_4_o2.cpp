@@ -41,11 +41,8 @@ extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
 extern uint8_t DAT_1438cc980[];
 extern uint32_t DAT_1438cce00;
-extern void* DAT_143038348[];
 extern void* DAT_14303b1d0[];
-extern void* DAT_143048418[];
 extern void* DAT_143048450[];
-extern void* DAT_14303b380[];
 }
 extern bool FUN_1425b28d0(const void* acctMgr, bool flag);
 extern void FUN_1425c8860();
@@ -80,7 +77,6 @@ struct CallbackSub_1425c4160 {
 };
 
 struct BaseCallback_1425c4160 {
-    void* volatile vtbl;
     uint64_t m08;
     uint8_t m10;
     uint8_t pad11[7];
@@ -97,12 +93,11 @@ struct BaseCallback_1425c4160 {
 
     BaseCallback_1425c4160()
         : m08((uint64_t)-1), m10(0), m18(0), m20(0), m28(0), m30(-1), m34(-1), s1(), s2() {}
-    ~BaseCallback_1425c4160() { vtbl = DAT_143038348; }
+    virtual ~BaseCallback_1425c4160() { }
 };
 
 struct MidCallback_1425c4160 : public BaseCallback_1425c4160 {
-    ~MidCallback_1425c4160() {
-        vtbl = DAT_14303b380;
+    virtual ~MidCallback_1425c4160() {
         if (m20) {
             m20(m18);
         }
@@ -114,7 +109,6 @@ struct CallbackBind_1425c4160 : public MidCallback_1425c4160 {
     void* pObj;
     void (*pHandler)();
     CallbackBind_1425c4160(void* obj, void (*handler)()) : MidCallback_1425c4160() {
-        vtbl = DAT_143048418;
         pObj = obj;
         pHandler = handler;
     }

@@ -37,6 +37,11 @@ struct ResponseCallback : bnet::BaseCallback {
     RequestContext* context;
 };
 
+struct PlainResponseCallback : bnet::BaseCallback {
+    unsigned char fields[0x440];
+    RequestContext* context;
+};
+
 struct ServiceState {
     unsigned char beforeHandle[0x5a0];
     void* handle;
@@ -52,7 +57,7 @@ struct Services {
     ServiceHandle FUN_14264bc60();
 };
 ResponseCallback FUN_1425fd8f0(const RequestCapture&);
-ResponseCallback FUN_1425fd940(const RequestCapture&);
+PlainResponseCallback FUN_1425fd940(const RequestCapture&);
 OperationObserver FUN_142607b40(unsigned int, void*, const bnet::BaseCallback&);
 OperationObserver FUN_142607c60(unsigned int, const bnet::BaseCallback&);
 

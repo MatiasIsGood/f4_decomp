@@ -262,59 +262,59 @@ struct _Container_base0 {
 namespace bnet {
 namespace _detail {
 
-struct UgcVecBase : public std::_Container_base0 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint8_t  unk20;
+// The heap block of a string, freed when anything after it fails.
+struct CharBlock : public std::_Container_base0 {
+    char* first;
+    char* last;
+    char* limit;
 
-    UgcVecBase() : unk00(0), unk08(0), unk10(0), unk18(0), unk20(0) {}
-    ~UgcVecBase();
+    CharBlock() : first(0), last(0), limit(0) {}
+    ~CharBlock();
 };
 
-struct UgcVec : public UgcVecBase {
-    UgcVec() : UgcVecBase() {
-        _Orphan_all();
-        unk08 = unk00;
+template <int N>
+struct FixedText {
+    CharBlock block;
+    uint64_t length;
+    char text[N];
+
+    FixedText() : length(0) {
+        text[0] = 0;
+        block._Orphan_all();
+        block.last = block.first;
     }
+    ~FixedText();
+};
+
+struct CategoryList {
+    void* first;
+    void* last;
+    void* limit;
+    uint64_t length;
+    uint8_t items[0xf00];
+
+    CategoryList() : first(0), last(0), limit(0), length(0) {}
+    ~CategoryList();
 };
 
 struct UgcFilterInfo {
-    UgcVec first;
-    uint8_t pad028[0xf8];
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint8_t pad140[0xf00];
-    UgcVec second;
-    uint8_t pad1068[0x78];
-    UgcVec third;
-    uint8_t pad1108[0x78];
-    UgcVec fourth;
-    uint64_t unk11a8;
-    UgcVec fifth;
-    uint8_t pad11d8[0x79];
+    FixedText<256> first;
+    CategoryList unk120;
+    FixedText<128> second;
+    FixedText<128> third;
+    FixedText<10> fourth;
+    FixedText<128> fifth;
+    uint8_t unk1250;
     uint8_t unk1251;
     uint8_t unk1252;
     uint8_t unk1253;
 
-    // src: PC_PDB_2019 0x14258fee0
     UgcFilterInfo();
 };
 
+    // src: PC_PDB_2019 0x14258fee0
 UgcFilterInfo::UgcFilterInfo()
-    : first()
-    , unk120(0)
-    , unk128(0)
-    , unk130(0)
-    , unk138(0)
-    , second()
-    , third()
-    , fourth()
-    , fifth()
-    , unk1251(0)
+    : unk1251(0)
     , unk1253(0)
 {
 }

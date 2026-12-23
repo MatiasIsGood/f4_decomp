@@ -311,34 +311,20 @@ void FUN_14264a2b0(OwnerSlot58A* self)
 
 // @f4 0x14264a2f0
 namespace f4m_14264a2f0 {
-// src: RTTI 0x14264a2f0 (vtables in the code)
-// The destructor of bnet::UserProcessor: shuts the processor down, releases its ref-counted member, destroys the
-// job queue, then runs the base destructor.
-
-// bnet::UserProcessor vftables (for its Job and IJobCollection bases)
-extern const void* const DAT_143058cb8[];
-extern const void* const DAT_143058d08[];
-// bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job>> vftable
-extern const void* const DAT_143043068[];
-
-// `eh vector destructor iterator'
 void FUN_1429372a8(void* apArray, unsigned __int64 auiSize, int aiCount, void (*apDtor)(void*));
-// the destructor of one queue slot
 void FUN_1425afd50(void* apSlot);
 
 namespace bnet {
-
-// src: RTTI (a ref-counted object released through its second virtual)
 class RefCountedObject {
 public:
     virtual ~RefCountedObject();
     virtual void Destroy();
 
     char unk08[0x0c - 0x08];
-    volatile long lRefCount;   // 0c
+    volatile long lRefCount;
 };
 
-// src: RTTI (an intrusive reference to it)
+// A counted pointer behind one unused word.
 template <class T>
 class RefPtr {
 public:
@@ -349,70 +335,50 @@ public:
             pOld->Destroy();
     }
 
+    void* unk00;
     T* pObject;
 };
 
-// src: RTTI (bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job>>, vftable only)
-struct IProducerConsumerQueueJob {
-    ~IProducerConsumerQueueJob() { pVftable = DAT_143043068; }
+class Job;
+class UserProcessor_FUN_14264a2f0;
+void FUN_14264ab70(UserProcessor_FUN_14264a2f0* apThis);
+struct JobStorage { virtual ~JobStorage(); unsigned __int64 field08, field10; };
+struct JobCollectionStorage { virtual ~JobCollectionStorage(); unsigned __int64 field20[25]; };
+struct JobBase_FUN_1425ec3a0 : JobStorage, JobCollectionStorage { virtual ~JobBase_FUN_1425ec3a0(); };
+template <class T> class IProducerConsumerQueue { public: virtual ~IProducerConsumerQueue() {} unsigned __int64 head; };
+struct JobQueueSlot { char Storage[0x40]; };
+struct JobQueue {
+    IProducerConsumerQueue<Job> Interface;
+    JobQueueSlot Slots[2];
 
-    const void* const* pVftable;   // 00
-};
-
-// One slot of the queue (0x40 bytes).
-struct JobQueueSlot {
-    char Storage[0x40];
-};
-
-// src: RTTI (the fixed two-slot producer/consumer job queue)
-struct JobQueue : public IProducerConsumerQueueJob {
     ~JobQueue() { FUN_1429372a8(Slots, sizeof(JobQueueSlot), 2, FUN_1425afd50); }
+};
+// Never the final class, so it has no tables of its own.
+struct __declspec(novtable) JobHolder : JobBase_FUN_1425ec3a0 { virtual ~JobHolder() {} };
+struct __declspec(novtable) QueueJobBase : JobHolder {
+    JobQueue Jobs;
 
-    void* pHead;              // 08
-    JobQueueSlot Slots[2];    // 10
+    virtual ~QueueJobBase() {}
 };
 
-class UserProcessor;
-
-// the base destructor
-void FUN_1425ec3a0(void* apThis);
-
-// src: RTTI (bnet::UserProcessor's base part, destroyed out of line)
-struct UserProcessorBase {
-    ~UserProcessorBase() { FUN_1425ec3a0(this); }
-
-    const void* const* pJobVftable;             // 000
-    char unk008[0x18 - 0x08];
-    const void* const* pJobCollectionVftable;   // 018
-    char unk020[0xe8 - 0x20];
-};
-
-// UserProcessor shutdown, run first by the destructor
-void FUN_14264ab70(UserProcessor* apThis);
-
-// src: RTTI (bnet::UserProcessor)
-class UserProcessor : public UserProcessorBase {
+class UserProcessor_FUN_14264a2f0 : public QueueJobBase {
 public:
-    __forceinline ~UserProcessor()
-    {
-        pJobVftable = DAT_143058cb8;
-        pJobCollectionVftable = DAT_143058d08;
-        FUN_14264ab70(this);
-    }
+    virtual ~UserProcessor_FUN_14264a2f0();
 
-    void FUN_14264a2f0();
-
-    JobQueue Jobs;                         // 0e8
-    char unk178[0x180 - 0x178];
-    RefPtr<RefCountedObject> spObject;     // 180
+    RefPtr<RefCountedObject> spObject;
 };
 
-// The destructor body (the target has no symbol of its own).
-void UserProcessor::FUN_14264a2f0()
+// src: RTTI 0x14264a2f0 (vtables in the code)
+// src: RTTI (a ref-counted object released through its second virtual)
+// src: RTTI (an intrusive reference to it)
+// src: RTTI (bnet::IProducerConsumerQueue<bnet::UniquePtr<bnet::Job>>, vftable only)
+// src: RTTI (the fixed two-slot producer/consumer job queue)
+// src: RTTI (bnet::UserProcessor's base part, destroyed out of line)
+// src: RTTI (bnet::UserProcessor)
+UserProcessor_FUN_14264a2f0::~UserProcessor_FUN_14264a2f0()
 {
-    this->UserProcessor::~UserProcessor();
+    FUN_14264ab70(this);
 }
-
 }
 }   // namespace f4m_14264a2f0
 

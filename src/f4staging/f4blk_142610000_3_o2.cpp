@@ -846,6 +846,12 @@ struct MovePtr_142613a60
     void* obj;
     void (*fn)(void*);
 
+    MovePtr_142613a60(TempPtr_142613a60&& other) : obj(other.obj), fn(other.fn)
+    {
+        other.obj = 0;
+        other.fn = 0;
+    }
+
     ~MovePtr_142613a60()
     {
         if (fn)
@@ -858,7 +864,7 @@ struct MovePtr_142613a60
 
 struct CatalogManager_142613a60
 {
-    bnet::AsyncOperationProxy FUN_1425f5910(MovePtr_142613a60&);
+    bnet::AsyncOperationProxy FUN_1425f5910(MovePtr_142613a60&&);
 };
 
 extern "C" {
@@ -887,7 +893,7 @@ struct ListItemsRequest_FUN_14268f1f0
     }
 };
 
-TempPtr_142613a60* FUN_142612c80(TempPtr_142613a60*, ListItemsRequest_FUN_14268f1f0*);
+TempPtr_142613a60 FUN_142612c80(ListItemsRequest_FUN_14268f1f0*);
 
 namespace bnet
 {
@@ -902,17 +908,9 @@ namespace bnet
                 IncludeFulfillmentsT includeFulfillments,
                 const Callback<ListItemsResult, HttpResponseInfo>& callback)
             {
-                TempPtr_142613a60 tmp3;
-                TempPtr_142613a60* p = FUN_142612c80(
-                    &tmp3,
+                return DAT_1466a3978->FUN_1425f5910(MovePtr_142613a60(FUN_142612c80(
                     new (DAT_1465a34b8(sizeof(ListItemsRequest_FUN_14268f1f0)))
-                        ListItemsRequest_FUN_14268f1f0(Tag_142613a60(), path, pageInfo, includeFulfillments, callback));
-                MovePtr_142613a60 tmp4;
-                tmp4.obj = p->obj;
-                tmp4.fn = p->fn;
-                p->obj = 0;
-                p->fn = 0;
-                return DAT_1466a3978->FUN_1425f5910(tmp4);
+                        ListItemsRequest_FUN_14268f1f0(Tag_142613a60(), path, pageInfo, includeFulfillments, callback))));
             }
         }
     }

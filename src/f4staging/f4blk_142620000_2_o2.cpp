@@ -155,19 +155,10 @@ void FUN_1426220c0(Ctx* self)
 
 // @f4 0x142622140
 namespace f4m_142622140 {
-struct FUN_142622140_State
-{
-    void* first;
-    void* last;
-    void* unk10;
-    void* unk18;
-};
-
+struct FUN_142622140_State;
 struct FUN_142622140_Slot
 {
     void* value;
-
-    ~FUN_142622140_Slot() { value = nullptr; }
 };
 
 struct Alloc_142622140
@@ -178,33 +169,49 @@ void FUN_142623550(FUN_142622140_State* state);
 void FUN_142621120(void* first, void* last, void* out, Alloc_142622140 alloc);
 extern void (*DAT_1465a34c0)(void* value);
 
-void FUN_142622140(FUN_142622140_State* self)
+// The block of elements; freed with whatever is still in it.
+struct ElementBlock
 {
-    FUN_142622140_State* state = self;
+    void* first;
+    void* last;
+    void* unk10;
 
-    if (state->first == state->last)
+    ~ElementBlock()
     {
-        FUN_142623550(state);
+        if (first != nullptr)
+        {
+            FUN_142622140_Slot out;
+            Alloc_142622140 alloc;
+            FUN_142621120(first, last, &out, alloc);
+            DAT_1465a34c0(first);
+            first = nullptr;
+            last = nullptr;
+            unk10 = nullptr;
+        }
+    }
+};
+
+struct FUN_142622140_State : ElementBlock
+{
+    void* unk18;
+
+    ~FUN_142622140_State();
+};
+
+FUN_142622140_State::~FUN_142622140_State()
+{
+    if (first == last)
+    {
+        FUN_142623550(this);
     }
     else
     {
         FUN_142622140_Slot out;
         Alloc_142622140 alloc;
-        FUN_142621120(state->first, state->last, &out, alloc);
-        state->last = state->first;
+        FUN_142621120(first, last, &out, alloc);
+        last = first;
     }
-
-    state->unk18 = nullptr;
-
-    if (state->first != nullptr)
-    {
-        Alloc_142622140 alloc2;
-        FUN_142621120(state->first, state->last, &self, alloc2);
-        DAT_1465a34c0(state->first);
-        state->first = nullptr;
-        state->last = nullptr;
-        state->unk10 = nullptr;
-    }
+    unk18 = nullptr;
 }
 }   // namespace f4m_142622140
 
@@ -894,7 +901,7 @@ struct Member118_142622850
 
 struct Value630_142622850
 {
-    static void FUN_1426121d0(Value630_142622850* self); // destructor body
+    static void FUN_1426121d0(Value630_142622850* self) throw(); // destructor body
     char data[0xd8];
 };
 

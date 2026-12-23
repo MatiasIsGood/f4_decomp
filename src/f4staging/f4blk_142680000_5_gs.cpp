@@ -429,7 +429,17 @@ struct Obj_142674d90
     char inlineBuffer[0x710];
 };
 
-class DynamicTextBuffer_142685a00
+// The growing half of the text, emptied as it is made.
+struct TextBytes
+{
+    TextBytes() : length(0), failed(false) { bytes.clear(); }
+
+    std::vector<char> bytes;
+    size_t length;
+    bool failed;
+};
+
+class DynamicTextBuffer_142685a00 : private TextBytes
 {
 public:
     DynamicTextBuffer_142685a00(int value);
@@ -450,16 +460,11 @@ private:
         const char* contents = text.GetText();
         FUN_1426074b0(contents, textLength);
     }
-
-    std::vector<char> bytes;
-    size_t length;
-    bool failed;
 };
 
 // src: reasoned from the formatted-number buffer twin at 0x1426068e0
-DynamicTextBuffer_142685a00::DynamicTextBuffer_142685a00(int value) : length(0), failed(false)
+DynamicTextBuffer_142685a00::DynamicTextBuffer_142685a00(int value)
 {
-    bytes.clear();
     Assign(Obj_142674d90(value));
 }
 }   // namespace f4m_142685a00

@@ -345,6 +345,8 @@ class FixedString
 
     struct Vec : public std::_Container_base0
     {
+        Vec() : _Myfirst(0), _Mylast(0), _Myend(0) {}
+        ~Vec();
         void clear() { _Orphan_all(); _Mylast = _Myfirst; }
         size_t capacity() const { return _Myend - _Myfirst; }
         const C& operator[](size_t pos) const { return _Myfirst[pos]; }
@@ -353,6 +355,12 @@ class FixedString
         C* _Myend;          // 0x10
     };
 
+    FixedString(const FixedString& that) : m_length(0)
+    {
+        m_buffer[0] = 0;
+        m_data.clear();
+        Append(that.c_str(), that.length());
+    }
     ~FixedString() throw();
     void Append(const C* ptr, size_t len);
     const C* c_str() const { return m_data.capacity() ? &m_data[0] : m_buffer; }
@@ -369,25 +377,10 @@ template <int N, int A, int B, class Alloc>
 class FixedString : public _detail::FixedString<char, N, A, B, Alloc>
 {
 public:
-    FixedString()
+    FixedString(const FixedString& that) : _detail::FixedString<char, N, A, B, Alloc>(that)
     {
-        this->m_data._Myfirst = 0;
-        this->m_data._Mylast = 0;
-        this->m_data._Myend = 0;
-        this->m_length = 0;
-        this->m_buffer[0] = 0;
-        this->m_data.clear();
     }
-    FixedString(const FixedString& that)
-    {
-        this->m_data._Myfirst = 0;
-        this->m_data._Mylast = 0;
-        this->m_data._Myend = 0;
-        this->m_length = 0;
-        this->m_buffer[0] = 0;
-        this->m_data.clear();
-        this->Append(that.c_str(), that.length());
-    }
+    ~FixedString();
 };
 
 }

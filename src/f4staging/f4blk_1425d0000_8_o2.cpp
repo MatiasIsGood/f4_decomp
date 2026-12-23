@@ -323,7 +323,6 @@ struct Lambda_1425d8200 {
     unsigned __int64 value;
 };
 
-extern const void* const DAT_143048cf8[];
 
 struct Callable_1425d8200 {
     Lambda_1425d8200 callee;
@@ -339,10 +338,16 @@ struct Allocator_1425d8200 {
     }
 };
 
-struct FuncImpl_1425d8200 {
-    FuncImpl_1425d8200(Callable_1425d8200&& value, const Allocator_1425d8200& al = Allocator_1425d8200()) : vftable(DAT_143048cf8), callee(static_cast<Callable_1425d8200&&>(value)), alloc(al) {}
+struct ImplBase_1425d8200 {
+    ImplBase_1425d8200() {}
+    virtual ~ImplBase_1425d8200();
+};
 
-    const void* const* vftable;
+struct FuncImpl_1425d8200 : ImplBase_1425d8200 {
+    FuncImpl_1425d8200(Callable_1425d8200&& value, const Allocator_1425d8200& al = Allocator_1425d8200()) : callee(static_cast<Callable_1425d8200&&>(value)), alloc(al) {}
+
+    virtual ~FuncImpl_1425d8200();
+
     Callable_1425d8200 callee;
     Allocator_1425d8200 alloc;
 };

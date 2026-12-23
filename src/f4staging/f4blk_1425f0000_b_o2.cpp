@@ -670,13 +670,12 @@ template<> Observable<AsyncOperation, BNetError>::Observable()
 
 // @f4 0x1425fbd20
 namespace f4m_1425fbd20 {
-extern uint8_t DAT_14304db58;
 extern uint8_t DAT_1425fc150;
 extern uint8_t DAT_1425fbec0;
 
 void FUN_142937244(void* lanes, uint64_t itemSize, int count, const void* ctor, const void* dtor);
 
-// One queue lane.
+
 struct Lane_1425fbd20
 {
     void* m0;
@@ -684,30 +683,30 @@ struct Lane_1425fbd20
     void* m10;
 };
 
-// Base holding the vtable; destroyed out of line.
+
 struct QueueBase_1425fbd20
 {
-    QueueBase_1425fbd20(void* vtbl) : vtable(vtbl) {}
-    ~QueueBase_1425fbd20();
-    void* vtable;
+    QueueBase_1425fbd20() {}
+    virtual ~QueueBase_1425fbd20();
 };
+
 
 // src: RTTI (bnet::ProducerConsumerQueue<UniquePtr<Job>, NonThreadSafe>)
 struct Queue_1425fbd20 :QueueBase_1425fbd20
 {
     Queue_1425fbd20();
+    virtual ~Queue_1425fbd20();
 
     int m_count;
     Lane_1425fbd20 m_lanes[2];
 };
 
 Queue_1425fbd20::Queue_1425fbd20()
-    : QueueBase_1425fbd20(&DAT_14304db58)
-    , m_count(0)
+    : m_count(0)
 {
     FUN_142937244(m_lanes, sizeof(Lane_1425fbd20), 2, &DAT_1425fbec0, &DAT_1425fc150);
 }
-}   // namespace f4m_1425fbd20
+}
 
 // @f4 0x1425fbd80
 namespace f4m_1425fbd80 {

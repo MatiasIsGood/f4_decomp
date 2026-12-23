@@ -14,34 +14,29 @@ namespace std
 	};
 }
 
-struct FixedHeaderInit_142594070
+extern void (*DAT_1465a34c0)(void*);
+
+// The heap half of the string: frees its block when anything after it fails.
+struct CharBlock_FUN_142591640 : std::_Container_base0
 {
-	char* m_first;
-	char* m_last;
-	char* m_end;
-	unsigned long long m_length;
-};
+    CharBlock_FUN_142591640() : m_begin(0), m_end(0), m_limit(0) {}
+    ~CharBlock_FUN_142591640()
+    {
+        if (m_begin)
+        {
+            _Orphan_all();
+            DAT_1465a34c0(m_begin);
+        }
+    }
+    void Clear()
+    {
+        _Orphan_all();
+        m_end = m_begin;
+    }
 
-struct FixedHeader_142594070 : std::_Container_base0
-{
-	char* m_first;
-	char* m_last;
-	char* m_end;
-	unsigned long long m_length;
-
-	void Reset(const FixedHeaderInit_142594070& a_init)
-	{
-		m_first = a_init.m_first;
-		m_last = a_init.m_last;
-		m_end = a_init.m_end;
-		m_length = a_init.m_length;
-	}
-
-	void clear()
-	{
-		_Orphan_all();
-		m_last = m_first;
-	}
+    char* m_begin;
+    char* m_end;
+    char* m_limit;
 };
 
 namespace bnet
@@ -92,15 +87,14 @@ template <class C, int N, int A, int B, class Alloc>
 class FixedString
 {
 public:
-    FixedHeader_142594070 m_header;
+    CharBlock_FUN_142591640 m_block;
+    unsigned long long m_length;
     C m_buffer[N];
 
-    FixedString(const C* apData)
+    FixedString(const C* apData) : m_length(0)
     {
-        FixedHeaderInit_142594070 zero = {0, 0, 0, 0};
-        m_header.Reset(zero);
         m_buffer[0] = 0;
-        m_header.clear();
+        m_block.Clear();
         if (apData == 0) {
             if (DAT_1465a22c8 && DAT_1438b09d4.unk00 <= 4 && DAT_1438b09d4.unk04 >= 0)
                 bnet::Logger::Log<bnet::BdkMemoryLogT>(bnet::kSeverityError, DAT_1430383c0, "Appending FixedString with nullptr");
@@ -109,13 +103,7 @@ public:
         }
     }
 
-    ~FixedString()
-    {
-        if (m_header.m_first != 0) {
-            m_header._Orphan_all();
-            DAT_1465a34c0(m_header.m_first);
-        }
-    }
+    ~FixedString() {}
 
 private:
     void Append(const C* apData, size_t auiCount);
@@ -177,6 +165,29 @@ struct _Container_base0
 
 extern void (*DAT_1465a34c0)(char*);
 
+// The heap half of the string: frees its block when anything after it fails.
+struct CharBlock_FUN_142591640 : std::_Container_base0
+{
+    CharBlock_FUN_142591640() : m_begin(0), m_end(0), m_limit(0) {}
+    ~CharBlock_FUN_142591640()
+    {
+        if (m_begin)
+        {
+            _Orphan_all();
+            DAT_1465a34c0(m_begin);
+        }
+    }
+    void Clear()
+    {
+        _Orphan_all();
+        m_end = m_begin;
+    }
+
+    char* m_begin;
+    char* m_end;
+    char* m_limit;
+};
+
 namespace bnet
 {
 namespace _impl
@@ -187,43 +198,29 @@ namespace _detail
 // Layout from Append (0x142594c00): heap vector at 0x00, length at 0x18, inline text at 0x20.
 // Field names, Assign and ClearBuffer are inferred names.
 template<class Char, int Capacity, bool AllowOverflow, bool NullTerminate, class Allocator>
-class FixedString : private std::_Container_base0
+class FixedString
 {
 public:
-    FixedString() : m_begin(0), m_end(0), m_limit(0), m_length(0)
+    FixedString() : m_length(0)
     {
         m_buffer[0] = 0;
-        ClearBuffer();
+        m_block.Clear();
     }
 
-    ~FixedString()
-    {
-        if (m_begin) {
-            _Orphan_all();
-            DAT_1465a34c0(m_begin);
-        }
-    }
+    ~FixedString() {}
 
     void Assign(const Char* value)
     {
         m_length = 0;
         m_buffer[0] = 0;
-        ClearBuffer();
+        m_block.Clear();
         Append(value);
     }
 
 private:
-    void ClearBuffer()
-    {
-        _Orphan_all();
-        m_end = m_begin;
-    }
-
     void Append(const Char* value);
 
-    Char* m_begin;
-    Char* m_end;
-    Char* m_limit;
+    CharBlock_FUN_142591640 m_block;
     size_t m_length;          // characters in m_buffer (Append keeps it)
     Char m_buffer[Capacity];  // inline text, used while m_limit == m_begin
 };

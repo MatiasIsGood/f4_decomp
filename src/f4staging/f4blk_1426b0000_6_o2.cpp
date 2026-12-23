@@ -548,73 +548,71 @@ Obj_1426b68b0::Obj_1426b68b0() : extra(0), flags(0)
 
 // @f4 0x1426b6920
 namespace f4m_1426b6920 {
-// src: RTTI -- bnet::HttpTransport vftables at 0x14306ea78 (Job) and
-// 0x14306eab0 (_impl::Observable<AsyncOperation, BNetError>) identify this ctor.
-extern "C" {
-    extern char DAT_14306ea78[];
-    extern char DAT_14306eab0[];
-}
-
 namespace FUN_142642770 {
-    struct Base { void* vft; Base() throw(...); };
+    struct Base { Base(); virtual ~Base(); void* unk08; void* unk10; };
 }
 namespace FUN_1425fbc90 {
-    struct Obs { void* vft; void* ptr; Obs() throw(...); };
+    struct Obs { Obs(); virtual ~Obs(); void* ptr; void* unk10; void* unk18; void* unk20; };
 }
 
-struct Src2 { void* p0; void* p1; };
-struct Src3 { void* p0; };
-struct Src4 {
+struct OptionalNumber {
+    unsigned value;
+    bool flag;
+
+    OptionalNumber() : flag(false) {}
+    ~OptionalNumber();
+};
+
+// Takes the client over from the caller.
+struct ClientPtr {
     void* p0;
-    unsigned char flag;
-    char pad[7];
-    ~Src4() throw(...) { if (flag) flag = 0; }
+    void* p1;
+
+    ClientPtr(ClientPtr&& other) : p0(other.p0), p1(other.p1)
+    {
+        other.p0 = 0;
+        other.p1 = 0;
+    }
+    ~ClientPtr();
+};
+
+struct Src3 { void* p0; };
+
+struct OptionalPointer {
+    void* p0;
+    bool flag;
+
+    OptionalPointer(const OptionalPointer& other)
+    {
+        flag = other.flag;
+        if (other.flag)
+            p0 = other.p0;
+    }
+    ~OptionalPointer() { if (flag) flag = false; }
 };
 
 typedef void (*PFN)(void*, void*);
 
-// Empty throwing destructors supply the EH try-level frame and the two landing-pad
-// nops after the base and member constructors.
-struct GMem { ~GMem() throw(...); };
-
 namespace FUN_1426b6920 {
-struct HttpTransport : FUN_142642770::Base {
-    GMem m_g1;
-    char  m_pad0[0x10 - sizeof(GMem)];
-    FUN_1425fbc90::Obs m_obs;
-    GMem m_g2;
-    char  m_pad1[0x1c - sizeof(GMem)];
-    unsigned char m_f0;
-    char  m_pad2[3];
-    void* m_a0;
-    void* m_a1;
+struct HttpTransport : FUN_142642770::Base, FUN_1425fbc90::Obs {
+    OptionalNumber m_number;
+    ClientPtr m_client;
     void* m_b0;
-    unsigned char m_f1;
-    char  m_pad3[7];
-    void* m_c0;
-    unsigned char m_f2;
-    HttpTransport(Src2*, Src3*, Src4);
+    bool m_f1;
+    OptionalPointer m_c0;
+
+    HttpTransport(ClientPtr*, Src3*, OptionalPointer);
+    virtual ~HttpTransport();
 };
 }
 
-FUN_1426b6920::HttpTransport::HttpTransport(Src2* a2, Src3* a3, Src4 a4)
-    : Base()
+// src: RTTI -- bnet::HttpTransport vftables at 0x14306ea78 (Job) and
+FUN_1426b6920::HttpTransport::HttpTransport(ClientPtr* a2, Src3* a3, OptionalPointer a4)
+    : m_client(static_cast<ClientPtr&&>(*a2)), m_b0(a3->p0), m_f1(false), m_c0(a4)
 {
-    this->vft = DAT_14306ea78;
-    m_obs.vft = DAT_14306eab0;
-    m_f0 = 0;
-    m_a0 = a2->p0;
-    m_a1 = a2->p1;
-    a2->p0 = 0;
-    a2->p1 = 0;
-    m_b0 = a3->p0;
-    m_f1 = 0;
-    m_f2 = a4.flag;
-    if (a4.flag != 0)
-        m_c0 = a4.p0;
-    void* p = m_a0;
+    void* p = m_client.p0;
     PFN* vt = *(PFN**)p;
-    vt[8](p, m_obs.ptr);
+    vt[8](p, ptr);
 }
 }   // namespace f4m_1426b6920
 

@@ -1862,12 +1862,13 @@ class ForwardingAllocator : public AllocatorBase
 class FixedBufferAllocator : public AllocatorBase
 {
  public:
-    FixedBufferAllocator(void* buffer, size_t size) : AllocatorBase(DAT_14309b400), m_buffer(buffer), m_size(size)
+    FixedBufferAllocator(void* buffer, size_t size) : AllocatorBase(DAT_14309b400), m_buffer(buffer), m_size(size), m_initialized(false)
     {
     }
 
     void* m_buffer;
     size_t m_size;
+    bool m_initialized;
 };
 
 class RuntimeTomeGenerator
@@ -1892,12 +1893,12 @@ class ImpTomeCollection
 {
  public:
     ImpTomeCollection(Allocator* allocator)
-        : m_allocator(allocator), m_bufferAllocator(0, 0), m_initialized(false), m_ownsResult(false)
+        : m_allocator(allocator), m_bufferAllocator(0, 0), m_ownsResult(false)
     {
     }
 
     ImpTomeCollection(void* buffer, size_t size)
-        : m_allocator(0), m_bufferAllocator(buffer, size), m_initialized(false), m_ownsResult(false)
+        : m_allocator(0), m_bufferAllocator(buffer, size), m_ownsResult(false)
     {
     }
 
@@ -1910,8 +1911,6 @@ class ImpTomeCollection
  private:
     ForwardingAllocator m_allocator;
     FixedBufferAllocator m_bufferAllocator;
-    bool m_initialized;
-    unsigned char m_pad29[7];
     bool m_ownsResult;
     RuntimeTomeGenerator::Result m_result;
 };

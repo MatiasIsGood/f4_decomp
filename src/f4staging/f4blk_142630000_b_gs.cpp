@@ -18,7 +18,7 @@ template <class T, class Allocator>
 class vector
 {
 public:
-    void InitializeStorage() { first = 0; capacityEnd = 0; }
+    vector() : first(0), capacityEnd(0) {}
 
     ~vector()
     {
@@ -45,35 +45,23 @@ template <class T, unsigned int Capacity, bool Grow, bool Terminate, class Alloc
 class FixedString
 {
 public:
-    FixedString()
+    FixedString(FixedString&& other)
     {
-        storage.InitializeStorage();
         Clear();
+        MoveFrom(other);
+        other.Clear();
     }
 
     __forceinline void Swap(FixedString& other)
     {
-        FixedString temporary;
-        unsigned __int64 savedLength;
+        FixedString temporary(static_cast<FixedString&&>(*this));
+        const unsigned __int64 savedLength = temporary.length;
 
-        if (storage.HasStorage())
-        {
-            temporary.storage = static_cast<std::vector<T, Allocator>&&>(storage);
-            savedLength = length;
-            temporary.length = savedLength;
-        }
-        else
-        {
-            temporary.Append(local, length);
-            savedLength = temporary.length;
-        }
-
-        Clear();
         Clear();
         MoveFrom(other);
         other.Clear();
-        other.Clear();
 
+        other.Clear();
         if (temporary.storage.HasStorage())
         {
             other.storage = static_cast<std::vector<T, Allocator>&&>(temporary.storage);
@@ -229,26 +217,32 @@ struct HttpHeaderValue
 
 extern HttpHeaderValue FUN_1426088d0(const GlobalInfo& info);
 
+// The heap block of the header's name.
+struct WideBlock
+{
+    void* mFirst;
+    void* mLast;
+    void* mEnd;
+
+    WideBlock() : mFirst(0), mLast(0), mEnd(0) {}
+    ~WideBlock()
+    {
+        if (mFirst)
+            DAT_1465a34c0(mFirst);
+    }
+};
+
 struct HttpHeaderName
 {
-    void* mData;                     // +0x00
-    unsigned long long mLength;      // +0x08
-    wchar_t* mStorage;               // +0x10
-    unsigned long long mCapacity;    // +0x18
-    wchar_t mBuffer[48];             // +0x20
+    WideBlock mData;
+    unsigned long long mLength;
+    wchar_t mBuffer[48];
 
-    explicit HttpHeaderName(const wchar_t* text)
-        : mData(0), mStorage(0), mCapacity(0)
+    explicit HttpHeaderName(const wchar_t* text) : mLength(0)
     {
         mBuffer[0] = 0;
-        mLength = 0;
+        mData.mLast = mData.mFirst;
         FUN_14260cfb0(this, text, FUN_14259b760(text));
-    }
-
-    ~HttpHeaderName()
-    {
-        if (mData)
-            DAT_1465a34c0(mData);
     }
 };
 

@@ -437,10 +437,9 @@ bnet::AsyncOperationProxy DoCollectLogData(char* pszEventData, EventLogType::Env
     char const* pszProductId = pProduct->pszProductId;
     char* pszProductName = pProduct->szName;
     FUN_14259b740(pszProductName);
-    bnet::AsyncOperationProxy kHandle = DAT_1466a3978->FUN_1425f5910(FUN_1425e0700(
+    return DAT_1466a3978->FUN_1425f5910(FUN_1425e0700(
         new (DAT_1465a34b8(sizeof(CollectLogRequest))) CollectLogRequest(&kAllocator, pszProductId,
             pszProductName, pszEventData, environment, pszDataA, pszDataB, arCallback)));
-    return kHandle;
 }
 }
 }

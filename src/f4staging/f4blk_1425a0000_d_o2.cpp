@@ -729,19 +729,31 @@ struct SharedRef
     SharedBlock* pBlock;
 };
 
-struct Handle
+// The part of the handle that is destroyed when reading the value fails.
+struct HandleBase
+{
+    HandleBase(Handle* apHandle, Source* apSource)
+        : pSource(apSource), kShared(apHandle, apSource)
+    {
+    }
+    ~HandleBase();
+
+    Source* pSource;         // 0x00
+    void* pNext;             // 0x08
+    SharedRef kShared;       // 0x10
+};
+
+struct Handle : HandleBase
 {
     Handle(Source* apSource);
+
     LockedRef FUN_1425add00();
 
-    Source* pSource;         // +00
-    void* pNext;             // +08 (not used here)
-    SharedRef kShared;       // +10
-    void* pValue;            // +18
+    void* pValue;            // 0x18
 };
 
 Handle::Handle(Source* apSource)
-    : pSource(apSource), kShared(this, apSource), pValue(apSource ? FUN_1425add00().pSource->pData : 0)
+    : HandleBase(this, apSource), pValue(apSource ? FUN_1425add00().pSource->pData : 0)
 {
 }
 }   // namespace f4m_1425ada70

@@ -972,18 +972,22 @@ struct FixedStringBuffer
 };
 
 // src: reasoned name for the common inline and heap storage.
-template <size_t Capacity>
-struct FixedStringStorage
+struct DynFixedString_1426715f0;
+void FUN_1426715f0(DynFixedString_1426715f0* string, const char* text, size_t length);
+
+struct DynFixedString_1426715f0
 {
     FixedStringBuffer dynamicBuffer;
     size_t length;
-    char buffer[Capacity];
+    char buffer[200];
 
-    FixedStringStorage() : length(0)
+    DynFixedString_1426715f0(const DynFixedString_1426715f0& other) : length(0)
     {
         buffer[0] = '\0';
         dynamicBuffer.Clear();
+        FUN_1426715f0(this, other.Data(), other.length);
     }
+    ~DynFixedString_1426715f0();
 
     const char* Data() const
     {
@@ -994,23 +998,16 @@ struct FixedStringStorage
     }
 };
 
-struct DynFixedString_1426715f0;
-void FUN_1426715f0(DynFixedString_1426715f0* string, const char* text, size_t length);
-
-// src: reasoned name for the tag string.
-struct DynFixedString_1426715f0 : FixedStringStorage<200>
+struct DynFixedString_142691140
 {
-    DynFixedString_1426715f0(const DynFixedString_1426715f0& other)
-    {
-        FUN_1426715f0(this, other.Data(), other.length);
-    }
-};
+    FixedStringBuffer dynamicBuffer;
+    size_t length;
+    char buffer[1000];
 
-// src: reasoned name for the URL string.
-struct DynFixedString_142691140 : FixedStringStorage<1000>
-{
-    DynFixedString_142691140(const DynFixedString_142691140& other)
+    DynFixedString_142691140(const DynFixedString_142691140& other) : length(0)
     {
+        buffer[0] = '\0';
+        dynamicBuffer.Clear();
         const size_t count = other.length;
         const char* text = other.dynamicBuffer.begin;
         if (other.dynamicBuffer.capacityEnd != text)
@@ -1018,7 +1015,7 @@ struct DynFixedString_142691140 : FixedStringStorage<1000>
         else
             Append(other.buffer, count);
     }
-
+    ~DynFixedString_142691140();
     // src: reasoned name for appending a range of characters.
     void Append(const char* text, size_t count);
 };

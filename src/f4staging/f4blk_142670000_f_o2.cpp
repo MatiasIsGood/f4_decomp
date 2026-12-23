@@ -186,28 +186,33 @@ namespace FUN_142643c60
             , pEnd(0)
         {
         }
-
-        ~BNetHeapBuffer();
     };
 
-    struct BNetFixedString
+    // The empty string, complete before the text is copied in.
+    struct BNetStorage
     {
         BNetHeapBuffer m_heap;
         void* pAlloc;
         uint16_t usInline;
 
-        BNetFixedString()
+        BNetStorage()
             : pAlloc(0)
             , usInline(0)
         {
             m_heap.pLast = m_heap.pFirst;
         }
+        ~BNetStorage();
+    };
+
+    struct BNetFixedString : BNetStorage
+    {
+
+        BNetFixedString()
+        {
+        }
 
         BNetFixedString(const char* apStr)
-            : pAlloc(0)
-            , usInline(0)
         {
-            m_heap.pLast = m_heap.pFirst;
             uint64_t uiLen = FUN_14259b740(apStr);
             FUN_142645630(this, apStr, uiLen + 1);
         }

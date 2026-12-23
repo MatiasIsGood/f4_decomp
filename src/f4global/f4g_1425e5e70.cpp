@@ -62,16 +62,17 @@ struct AsyncRequestBase {
           iCreateTime(0), sName(), uNameCrc32(0)
     {
         iCreateTime = _Xtime_get_ticks() / 10000;
-        vftable = DAT_14303b1e0;
     }
 };
 
 struct AsyncRequest : AsyncRequestBase {
     CallbackFunc callback;
 
+    CallbackFunc& SetTable(CallbackFunc& cb) { vftable = DAT_14303b1e0; return cb; }
+
     __forceinline AsyncRequest(AsyncProxyStorage&& proxy, CallbackFunc&& cb)
         : AsyncRequestBase(static_cast<AsyncProxyStorage&&>(proxy)),
-          callback(static_cast<CallbackFunc&&>(cb))
+          callback(static_cast<CallbackFunc&&>(SetTable(cb)))
     {
     }
 };

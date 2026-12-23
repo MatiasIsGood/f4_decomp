@@ -815,8 +815,8 @@ void FUN_14264fc60(void)
 namespace f4m_14264fc70 {
 extern "C" void* (*DAT_1465a34b8)(unsigned long long);
 
-// The moved-from base string subobject (global C++ struct -> exact decorated name
-// ??0FixedString_1426501b0@@QEAA@$$QEAU0@@Z, bound to 0x1426501b0).
+
+
 struct FixedString_1426501b0 {
     FixedString_1426501b0(FixedString_1426501b0&&);
     unsigned char m_pad[0x470];
@@ -825,8 +825,8 @@ struct FixedString_1426501b0 {
 namespace bnet { namespace _impl {
 template <class T> class StdAllocator {};
 namespace _detail {
-// 4 non-type/type params then Alloc. Declared as a CLASS (V in the mangled
-// self-type V0123@@) to match ??0?$FixedString@D$0EAA@$00$00V?$StdAllocator...
+
+
 template <class C, int N, int A, int B, class Alloc>
 class FixedString {
 public:
@@ -837,27 +837,37 @@ public:
 
 typedef bnet::_impl::_detail::FixedString<char,1024,1,1,bnet::_impl::StdAllocator<char> > FS1024;
 
-// The object allocated by this function: a FixedString base (0x470), a dword,
-// a 4-byte pad, and an FS1024 at 0x478. Its constructor is inline so the member
-// ctors are called directly, matching the original.
+
+
+
+// The first string together with the number behind it.
+struct MsgHead {
+    FixedString_1426501b0 m_text;
+    unsigned int          m_field;
+
+    MsgHead(MsgHead&& other)
+      : m_text(static_cast<FixedString_1426501b0&&>(other.m_text)),
+        m_field(other.m_field) {}
+    ~MsgHead();
+};
+
 struct Msg {
-    FixedString_1426501b0 m_base;   // +0x000 .. +0x46f
-    unsigned int         m_field;   // +0x470
-    unsigned char        m_pad[4];  // +0x474
-    FS1024               m_str;     // +0x478
-    Msg(FixedString_1426501b0&& a, FS1024&& b)
-      : m_base(static_cast<FixedString_1426501b0&&>(a)),
-        m_field(*(unsigned int*)((char*)&a + 0x470)),
+    MsgHead m_head;
+    unsigned int m_pad;
+    FS1024  m_str;
+
+    Msg(MsgHead&& a, FS1024&& b)
+      : m_head(static_cast<MsgHead&&>(a)),
         m_str(static_cast<FS1024&&>(b)) {}
 };
 
-// FUN_14264fc70: allocate 0x898 bytes, construct a Msg from two moved strings.
+
 // src: reasoned
-Msg* FUN_14264fc70(FixedString_1426501b0&& a, FS1024&& b)
+Msg* FUN_14264fc70(MsgHead&& a, FS1024&& b)
 {
-    return new (DAT_1465a34b8(0x898)) Msg(static_cast<FixedString_1426501b0&&>(a), static_cast<FS1024&&>(b));
+    return new (DAT_1465a34b8(0x898)) Msg(static_cast<MsgHead&&>(a), static_cast<FS1024&&>(b));
 }
-}   // namespace f4m_14264fc70
+}
 
 // @f4 0x14264fcf0
 namespace f4m_14264fcf0 {

@@ -835,7 +835,6 @@ namespace f4m_1425febf0 {
 void FUN_142594c00(void* self, const char* data, unsigned __int64 length);
 void FUN_1425bf7b0(void* self, const char* data, unsigned __int64 length);
 void FUN_1425ab850(void* self, const char* data, unsigned __int64 length);
-void FUN_cleanup(void* self);
 
 template <int K>
 struct Callee;
@@ -858,48 +857,40 @@ struct Callee<2>
 	static void call(void* self, const char* data, unsigned __int64 length) { FUN_1425ab850(self, data, length); }
 };
 
-template <int N>
-struct Buf
+// The heap block of a string, freed when copying the text fails.
+struct HeapBlock
 {
-	char bytes[N];
-	~Buf() { FUN_cleanup(this); }
+	char* volatile data;
+	char* volatile end;
+	char* cap;
+
+	HeapBlock() { data = 0; end = 0; cap = 0; }
+	~HeapBlock();
 };
 
 template <int N, int K>
 struct FS
 {
-	char* volatile data;
-	char* volatile end;
-	char* cap;
+	HeapBlock heap;
 	unsigned __int64 len;
-	Buf<N> buf;
+	char bytes[N];
 
-	~FS() { FUN_cleanup(this); }
-
-	FS(const FS& other)
+	~FS();
+	FS(const FS& other) : len(0)
 	{
-		data = 0;
-		end = 0;
-		cap = 0;
-		len = 0;
-		buf.bytes[0] = 0;
-		end = data;
-		char* source = other.data;
-		const char* p = (other.cap == source) ? other.buf.bytes : source;
+		bytes[0] = 0;
+		heap.end = heap.data;
+		char* source = other.heap.data;
+		const char* p = (other.heap.cap == source) ? other.bytes : source;
 		Callee<K>::call(this, p, other.len);
 	}
-
-	FS(const FS& other, bool)
+	FS(const FS& other, bool) : len(0)
 	{
-		data = 0;
-		end = 0;
-		cap = 0;
-		len = 0;
-		buf.bytes[0] = 0;
-		end = data;
+		bytes[0] = 0;
+		heap.end = heap.data;
 		unsigned __int64 n = other.len;
-		char* source = other.data;
-		const char* p = (other.cap == source) ? other.buf.bytes : source;
+		char* source = other.heap.data;
+		const char* p = (other.heap.cap == source) ? other.bytes : source;
 		Callee<K>::call(this, p, n);
 	}
 };

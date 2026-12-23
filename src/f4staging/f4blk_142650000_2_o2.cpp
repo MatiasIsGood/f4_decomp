@@ -421,15 +421,20 @@ void Vec_142652a90::FUN_142652a90() {
 
 // @f4 0x142652b00
 namespace f4m_142652b00 {
-extern char DAT_14305a508[],DAT_14305a558[],DAT_14305a568[];
 extern void FUN_1425fc630(void*);
 extern void FUN_1426befa0(void*);
-struct OperationView { void* vtable; unsigned __int64 field08,field10,field18,field20; };
-struct AuthenticationStorage { void* jobVtable; __int64 field08; unsigned __int64 field10; void* collectionVtable;  unsigned __int64 field020; unsigned __int64 field028; unsigned __int64 field030; unsigned __int64 field038; unsigned __int64 field040; unsigned __int64 field048; unsigned __int64 field050; unsigned __int64 field058; unsigned __int64 field060; unsigned __int64 field068; unsigned __int64 field070; unsigned __int64 field078; unsigned __int64 field080; unsigned __int64 field088; unsigned __int64 field090; unsigned __int64 field098; unsigned __int64 field0a0; unsigned __int64 field0a8; unsigned __int64 field0b0; unsigned __int64 field0b8; unsigned __int64 field0c0; unsigned __int64 field0c8; unsigned __int64 field0d0; unsigned __int64 field0d8; unsigned __int64 field0e0; unsigned __int64 field0e8; unsigned __int64 field0f0; unsigned __int64 field0f8; unsigned __int64 field100; unsigned __int64 field108; unsigned __int64 field110; unsigned __int64 field118; OperationView operation;  unsigned __int64 field148; unsigned __int64 field150; unsigned __int64 field158; unsigned __int64 field160; unsigned __int64 field168; unsigned __int64 field170; unsigned __int64 field178; unsigned __int64 field180; unsigned __int64 field188; ~AuthenticationStorage(){FUN_1426befa0(this);} };
+struct JobStorage { virtual ~JobStorage(); __int64 field08; unsigned __int64 field10; };
+struct JobCollectionStorage { virtual ~JobCollectionStorage(); unsigned __int64 field020[32]; };
+struct OperationStorage { virtual ~OperationStorage(); unsigned __int64 field08, field10, field18, field20; };
+struct AuthenticationStorage_FUN_1426befa0 : JobStorage, JobCollectionStorage, OperationStorage { unsigned __int64 field148[9]; virtual ~AuthenticationStorage_FUN_1426befa0(); };
 struct CallbackHandle { void* pointer; void(*destroy)(void*); ~CallbackHandle(){if(destroy)destroy(pointer);pointer=0;} };
-class FUN_142652b00:public AuthenticationStorage { public: CallbackHandle callback; ~FUN_142652b00(); };
+class FUN_142652b00 : public AuthenticationStorage_FUN_1426befa0 { public: CallbackHandle callback; virtual ~FUN_142652b00(); };
 // src: RTTI AccountQuickCreateFlow destructor and AuthenticationFlow base cleanup, 0x142652b00
-FUN_142652b00::~FUN_142652b00(){jobVtable=DAT_14305a508;collectionVtable=DAT_14305a558;operation.vtable=DAT_14305a568;operation.field20=static_cast<unsigned __int64>(_InterlockedOr64(&field08,0));FUN_1425fc630(&operation);}
+FUN_142652b00::~FUN_142652b00()
+{
+    field20 = static_cast<unsigned __int64>(_InterlockedOr64(&static_cast<JobStorage*>(this)->field08, 0));
+    FUN_1425fc630(static_cast<OperationStorage*>(this));
+}
 }   // namespace f4m_142652b00
 
 // @f4 0x142652b90

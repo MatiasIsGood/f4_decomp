@@ -25,32 +25,40 @@ namespace bnet
         };
 
         // Text with inline storage for N chars; a heap block is used once one is allocated.
-        template <unsigned N, bool B1, bool B2, class A>
-        class FixedString
+        // The storage empties itself as it is made, before the string owns it.
+        template <unsigned N>
+        struct TextStorage
         {
-        public:
             HeapText kHeap;
             uint64_t uiSize;
-            char aStorage[N];   // inline text, used while no heap block is held
+            char aStorage[N];
 
-            FixedString() : uiSize(0)
+            TextStorage() : uiSize(0)
             {
                 aStorage[0] = 0;
                 kHeap.clear();
             }
+        };
+
+        template <unsigned N, bool B1, bool B2, class A>
+        class FixedString : public TextStorage<N>
+        {
+        public:
+            
+            FixedString() {}
             ~FixedString()
             {
-                if (kHeap.pFirst)
-                    DAT_1465a34c0(kHeap.pFirst);
+                if (this->kHeap.pFirst)
+                    DAT_1465a34c0(this->kHeap.pFirst);
             }
 
-            const char* c_str() const { return kHeap.pEnd != kHeap.pFirst ? kHeap.pFirst : aStorage; }
-            uint64_t size() const { return uiSize; }
+            const char* c_str() const { return this->kHeap.pEnd != this->kHeap.pFirst ? this->kHeap.pFirst : this->aStorage; }
+            uint64_t size() const { return this->uiSize; }
             void clear()
             {
-                uiSize = 0;
-                aStorage[0] = 0;
-                kHeap.clear();
+                this->uiSize = 0;
+                this->aStorage[0] = 0;
+                this->kHeap.clear();
             }
             FixedString& operator=(const FixedString& arOther);
         };
@@ -60,7 +68,7 @@ namespace bnet
 // N = 0x708: the append callee caps inline text at 0x707 chars. The two bool arguments are a guess.
 typedef bnet::_impl::FixedString<0x708, true, true, bnet::_impl::StdAllocator<char> > String_1426c3a90;
 
-void FUN_1426074b0(String_1426c3a90* apString, const char* apText, uint64_t auiLength);   // append
+void FUN_1426074b0(bnet::_impl::TextStorage<0x708>* apString, const char* apText, uint64_t auiLength);   // append
 String_1426c3a90 FUN_142674d40(unsigned int auiValue);                                   // format the value
 
 template <unsigned N, bool B1, bool B2, class A>
@@ -72,9 +80,26 @@ inline bnet::_impl::FixedString<N, B1, B2, A>& bnet::_impl::FixedString<N, B1, B
 }
 
 // src: reasoned name, 0x1426c3a90. Object whose first member is the text of a formatted value.
+struct ResultText_1426c3a90 : bnet::_impl::TextStorage<0x708>
+{
+    ~ResultText_1426c3a90()
+    {
+        if (kHeap.pFirst)
+            DAT_1465a34c0(kHeap.pFirst);
+    }
+    ResultText_1426c3a90& operator=(const String_1426c3a90& arOther)
+    {
+        uiSize = 0;
+        aStorage[0] = 0;
+        kHeap.clear();
+        FUN_1426074b0(this, arOther.c_str(), arOther.size());
+        return *this;
+    }
+};
+
 struct Result_1426c3a90
 {
-    String_1426c3a90 kText;
+    ResultText_1426c3a90 kText;
 
     Result_1426c3a90(unsigned int auiValue);
 };

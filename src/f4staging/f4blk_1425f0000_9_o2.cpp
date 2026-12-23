@@ -69,7 +69,6 @@ Request1425f9070* Request1425f9070::FUN_1425f9070(void* name, void* unused, void
 
 // @f4 0x1425f92f0
 namespace f4m_1425f92f0 {
-void FUN_1425ec320(void* collection);
 void FUN_142649ad0(void* lock);
 void FUN_1425f1b20(void* buffer);
 void FUN_1425afd50(void* buffer);
@@ -162,15 +161,12 @@ namespace bnet
         };
 
         // src: RTTI
-        class __declspec(novtable) Composite : public Job, public IJobCollection
+        class __declspec(novtable) Composite_FUN_1425ec320 : public Job, public IJobCollection
         {
         public:
-            Composite()
-            {
-                FUN_1425ec320(this);
-            }
+            Composite_FUN_1425ec320();
 
-            virtual ~Composite();
+            virtual ~Composite_FUN_1425ec320();
 
         private:
             uint64_t reserved20;
@@ -201,7 +197,7 @@ namespace bnet
 
         // src: RTTI
         template <class ThreadingPolicy>
-        class implComposite : public Composite
+        class implComposite : public Composite_FUN_1425ec320
         {
         public:
             virtual ~implComposite();
