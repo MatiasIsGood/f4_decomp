@@ -109,5 +109,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [Sinanmilo](https://github.com/Sinanmilo) | 34 | 5,695 |
 | [CP-6PO](https://github.com/CP-6PO) | 7 | 5,060 |
 | [Nickwasused](https://github.com/Nickwasused) | 24 | 4,761 |
+| [Yeet-Masta](https://github.com/Yeet-Masta) | 46 | 4,380 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
