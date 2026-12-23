@@ -51,5 +51,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [MatiasIsGood](https://github.com/MatiasIsGood) | 664 | 195,584 |
 | [CurtisJ123](https://github.com/CurtisJ123) | 5,000 | 183,414 |
 | [ImSoHM02](https://github.com/ImSoHM02) | 1,151 | 164,449 |
+| [B1tBandit](https://github.com/B1tBandit) | 561 | 162,836 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
