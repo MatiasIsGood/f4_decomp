@@ -116,5 +116,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [Sagara42](https://github.com/Sagara42) | 4 | 2,672 |
 | [DontTouchMyHentai](https://github.com/DontTouchMyHentai) | 3 | 2,269 |
 | [harrisonfishco](https://github.com/harrisonfishco) | 3 | 1,113 |
+| [Xcat2000](https://github.com/Xcat2000) | 3 | 1,066 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
