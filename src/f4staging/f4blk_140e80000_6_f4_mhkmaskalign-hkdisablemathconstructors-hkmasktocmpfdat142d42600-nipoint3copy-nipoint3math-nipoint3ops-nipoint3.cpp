@@ -8,6 +8,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFaceGenAnimationData.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "NiRefObject.h"
@@ -976,7 +977,6 @@ struct HighProcessData;
 
 // src: PDB 1.10.155 (members pMiddleLow, pMiddleHigh and pHigh, DoKnockExplosion, ComputeLastTimeProcessed
 // and the member template ForEachEquippedItem with their parameters; the size, 0xE8)
-class BSFaceGenAnimationData;
 
 class AIProcessX
 {
@@ -995,16 +995,6 @@ public:
 };
 
 // src: PDB 1.10.155 (member bDead at its offset, SetDead and its parameters; the size, 0x2E8)
-class BSFaceGenAnimationData
-{
-public:
-    void SetDead(bool abDead, bool abUpdateMorphs);
-
-    uint8_t unknown000[0x2db];
-    bool bDead;
-    uint8_t unknown2dc[0x2e8 - 0x2dc];
-};
-
 // src: PDB 1.10.155 (struct hknpBodyId: the member, the size 0x4)
 struct hknpBodyId
 {

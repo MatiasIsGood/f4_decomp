@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "BSFaceGenAnimationData.h"
 #include "BSTArray.h"
 
 // @f4 0x140e78010
@@ -992,12 +993,6 @@ void FUN_140e78c30()
 
 // @f4 0x140e78c70
 namespace f4m_140e78c70 {
-class BSFaceGenAnimationData
-{
-public:
-    void SetDead(bool abDead, bool abInstant);
-};
-
 class BSFaceGenNiNode
 {
 public:

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400e0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFaceGenAnimationData.h"
 #include <intrin.h>
 #include <new>
 
@@ -45,7 +46,6 @@ typedef volatile long interlocked_long;
 
 class NiAVObject;
 class TESObjectREFR;
-class BSFaceGenAnimationData;
 
 class BSFixedString {
 public:
@@ -86,11 +86,6 @@ public:
     void* vtable;
     unsigned char pad[0x168];
     BSFaceGenAnimationData* faceGenData;
-};
-
-class BSFaceGenAnimationData {
-public:
-    void SetDead(bool, bool);
 };
 
 class BSFaceGenPendingHeadData {

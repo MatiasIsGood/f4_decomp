@@ -322,84 +322,6 @@ void FUN_140668170(BSFaceGenAnimationData *face, float delta) {
 }
 }   // namespace f4m_140668170
 
-// @f4 0x140668430
-namespace f4m_140668430 {
-class BSFaceGenAnimationData {
-public:
-    BSFaceGenAnimationData();
-    unsigned char storage[744];
-};
-
-extern "C" unsigned int DAT_1459de7f8;
-extern "C" unsigned int DAT_1458d4178;
-extern "C" char DAT_1459de7f0[8];
-extern "C" char DAT_1458d4170[8];
-extern "C" char DAT_142cea420[];
-extern "C" char DAT_142ce9c58[];
-extern "C" char DAT_142bb6e90[];
-extern "C" char DAT_142c4bb83[];
-extern "C" char DAT_142b57d10[];
-extern "C" char* DAT_143733488;
-extern "C" float DAT_143733398;
-extern "C" float DAT_1437333b0;
-extern "C" float DAT_1437334b8;
-
-extern "C" void FUN_141b41d40(void*, const char*);
-extern "C" void FUN_141b41ca0(void*);
-extern "C" void FUN_141b41e70(void*, const char*);
-extern "C" void FUN_141b41ed0(void*, const void*);
-extern "C" void FUN_141b96610(void*, const void*);
-extern "C" void FUN_142936bcc(void*);
-extern "C" void FUN_1409c1030(void*);
-extern "C" int FUN_1409c10b0(void*);
-extern "C" int FUN_1409c10e0(const void*, const void*, float);
-extern "C" float FUN_141b12e50(float, float);
-struct VolView68430 { volatile uint64_t value; };
-extern "C" void* FUN_142936d38(void*, int, unsigned __int64);
-
-// src: PC_PDB_2019 0x140668430
-
-BSFaceGenAnimationData::BSFaceGenAnimationData()
-{
-    if (!(DAT_1459de7f8 & 1)) {
-        DAT_1459de7f8 |= 1;
-        FUN_141b41d40(&DAT_1459de7f0, DAT_142cea420);
-        FUN_142936bcc(&DAT_142bb6e90);
-    }
-    FUN_141b96610(this, &DAT_1459de7f0);
-    uint64_t z = 0;
-    (*(uintptr_t*)((char*)this + 0)) = (uintptr_t)DAT_142ce9c58;
-    (*(uint32_t*)((char*)this + 0x2a0)) = 0;
-    FUN_1409c1030((char*)this + 0x2a4);
-    ((uint32_t*)((char*)this + 0x2a8))[0] = 0;
-    (*(uint64_t*)((char*)this + 0x2b0)) = z;
-    (*(uint32_t*)((char*)this + 0x2b8)) = 0;
-    uint64_t observed = ((VolView68430*)((char*)this + 0x2b4))->value;
-    (void)observed;
-    ((uint64_t*)((char*)this + 0x2c0))[0] = z;
-    (*(uint32_t*)((char*)this + 0x2c8)) = 0xffffffff;
-    (*(uint16_t*)((char*)this + 0x2cc)) = 0;
-    FUN_141b41ca0((char*)this + 0x2d0);
-    ((uint64_t*)((char*)this + 0x2d8))[0] = 0;
-    ((uint32_t*)((char*)this + 0x2e0))[0] = 3;
-    FUN_142936d38((char*)this + 0xf0, 0, 0xd8);
-    FUN_142936d38((char*)this + 0x18, 0, 0xd8);
-    FUN_142936d38((char*)this + 0x1c8, 0, 0xd8);
-    float blink = FUN_141b12e50(DAT_143733398, DAT_1437333b0);
-    (*(float*)((char*)this + 0x2ac)) = blink;
-    FUN_1409c10b0((char*)this + 0x2a4);
-    FUN_141b41e70((char*)this + 0x2d0, DAT_143733488);
-    if (FUN_1409c10e0((char*)this + 0x2d0, (char*)this + 0x2a4, DAT_1437334b8) != 0) {
-        if (!(DAT_1458d4178 & 1)) {
-            DAT_1458d4178 |= 1;
-            FUN_141b41d40(&DAT_1458d4170, DAT_142c4bb83);
-            FUN_142936bcc(&DAT_142b57d10);
-        }
-        FUN_141b41ed0((char*)this + 0x2d0, &DAT_1458d4170);
-    }
-}
-}   // namespace f4m_140668430
-
 // @f4 0x1406685f0
 namespace f4m_1406685f0 {
 // src: RTTI vtable ??_7BSFaceGenAnimationData@@6B@
@@ -500,37 +422,6 @@ void* FUN_140668690()
 }
 }   // namespace f4m_140668690
 
-// @f4 0x1406686f0
-namespace f4m_1406686f0 {
-extern unsigned char DAT_143733360[];
-extern unsigned char DAT_143733378[];
-extern unsigned char DAT_143733390[];
-extern unsigned char DAT_1437333a8[];
-extern unsigned char DAT_143733450[];
-void FUN_1406694e0();
-void FUN_140669560();
-void FUN_1406695e0();
-void FUN_140669660();
-void FUN_141c91bd0(void*, void (*)());
-
-void FUN_1406686f0()
-{
-    FUN_141c91bd0(DAT_143733360, FUN_140669560);
-    FUN_141c91bd0(DAT_143733378, FUN_1406695e0);
-    FUN_141c91bd0(DAT_143733450, FUN_140669660);
-    FUN_141c91bd0(DAT_143733390, FUN_1406694e0);
-    FUN_141c91bd0(DAT_1437333a8, FUN_1406694e0);
-}
-}   // namespace f4m_1406686f0
-
-// @f4 0x140668760
-namespace f4m_140668760 {
-// Does nothing (an empty override or callback).
-void FUN_140668760()
-{
-}
-}   // namespace f4m_140668760
-
 // @f4 0x140668770
 namespace f4m_140668770 {
 extern float DAT_143733350;
@@ -562,105 +453,6 @@ void FUN_140668800(Object* apThis, float afArg1)
 	apThis->f2ac = afArg1;
 }
 }   // namespace f4m_140668800
-
-// @f4 0x140668840
-namespace f4m_140668840 {
-// Reference: FNV bsfacegenanimationdata.cpp SetStateFlags. Target mode/blend stores, state bytes and direct helper independently traced.
-struct FaceState {
-unsigned __int64 field0;
-unsigned __int64 field8;
-unsigned __int64 field10;
-unsigned __int64 field18;
-unsigned __int64 field20;
-unsigned __int64 field28;
-unsigned __int64 field30;
-unsigned __int64 field38;
-unsigned __int64 field40;
-unsigned __int64 field48;
-unsigned __int64 field50;
-unsigned __int64 field58;
-unsigned __int64 field60;
-unsigned __int64 field68;
-unsigned __int64 field70;
-unsigned __int64 field78;
-unsigned __int64 field80;
-unsigned __int64 field88;
-unsigned __int64 field90;
-unsigned __int64 field98;
-unsigned __int64 fielda0;
-unsigned __int64 fielda8;
-unsigned __int64 fieldb0;
-unsigned __int64 fieldb8;
-unsigned __int64 fieldc0;
-unsigned __int64 fieldc8;
-unsigned __int64 fieldd0;
-unsigned __int64 fieldd8;
-unsigned __int64 fielde0;
-unsigned __int64 fielde8;
-unsigned __int64 fieldf0;
-unsigned __int64 fieldf8;
-unsigned __int64 field100;
-unsigned __int64 field108;
-unsigned __int64 field110;
-unsigned __int64 field118;
-unsigned __int64 field120;
-unsigned __int64 field128;
-unsigned __int64 field130;
-unsigned __int64 field138;
-unsigned __int64 field140;
-unsigned __int64 field148;
-unsigned __int64 field150;
-unsigned __int64 field158;
-unsigned __int64 field160;
-unsigned __int64 field168;
-unsigned __int64 field170;
-unsigned __int64 field178;
-unsigned __int64 field180;
-unsigned __int64 field188;
-unsigned __int64 field190;
-unsigned __int64 field198;
-unsigned __int64 field1a0;
-unsigned __int64 field1a8;
-unsigned __int64 field1b0;
-unsigned __int64 field1b8;
-unsigned __int64 field1c0;
-unsigned __int64 field1c8;
-unsigned __int64 field1d0;
-unsigned __int64 field1d8;
-unsigned __int64 field1e0;
-unsigned __int64 field1e8;
-unsigned __int64 field1f0;
-unsigned __int64 field1f8;
-unsigned __int64 field200;
-unsigned __int64 field208;
-unsigned __int64 field210;
-unsigned __int64 field218;
-unsigned __int64 field220;
-unsigned __int64 field228;
-unsigned __int64 field230;
-unsigned __int64 field238;
-unsigned __int64 field240;
-unsigned __int64 field248;
-unsigned __int64 field250;
-unsigned __int64 field258;
-unsigned __int64 field260;
-unsigned __int64 field268;
-unsigned __int64 field270;
-unsigned __int64 field278;
-unsigned __int64 field280;
-unsigned __int64 field288;
-unsigned __int64 field290;
-unsigned __int64 field298;
-unsigned __int64 field2a0;
-unsigned int mode;float blend;
-unsigned __int64 field2b0;
-unsigned __int64 field2b8;
-unsigned __int64 field2c0;
-unsigned __int64 field2c8;
-unsigned __int64 field2d0;
-bool dirty;unsigned char field2d9,field2da;bool dead;void FUN_140668780(float);void FUN_140668840(bool,bool);};
-void FaceState::FUN_140668840(bool state,bool immediate){if(state&&!dead){float value=immediate?0.0f:1.0f;FUN_140668780(value);blend=value;mode=5;dead=state;dirty=true;}else if(!state&&dead){dead=state;mode=0;FUN_140668780(immediate?0.0f:1.0f);dirty=true;}}
-}   // namespace f4m_140668840
 
 // @f4 0x140668900
 namespace f4m_140668900 {
@@ -714,31 +506,6 @@ void FUN_140668980(Object* apArg1)
     FUN_1409c1690(&apArg1->m8);
 }
 }   // namespace f4m_140668980
-
-// @f4 0x140668da0
-namespace f4m_140668da0 {
-uint64_t FUN_1409c1070(uint64_t, uint64_t);
-uint64_t FUN_141b41ed0(uint64_t, uint64_t);
-
-void FUN_140668da0(uint64_t arg1, uint64_t arg2)
-{
-    if (arg2 == 0) {
-        return;
-    }
-    FUN_1409c1070((arg1 + 0x2a4), (arg2 + 0x2a4));
-    FUN_141b41ed0(arg1 + 0x2d0, arg2 + 0x2d0);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x2a8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x2a8) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x2ac);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x2ac) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg2 + 0x2b0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x2b0) = value7;
-    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(arg1 + 0xf0), static_cast<size_t>(0xd8), reinterpret_cast<const void*>(arg2 + 0xf0), static_cast<size_t>(0xd8)));
-    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(arg1 + 0x18), static_cast<size_t>(0xd8), reinterpret_cast<const void*>(arg2 + 0x18), static_cast<size_t>(0xd8)));
-    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(arg1 + 0x1c8), static_cast<size_t>(0xd8), reinterpret_cast<const void*>(arg2 + 0x1c8), static_cast<size_t>(0xd8)));
-    return;
-}
-}   // namespace f4m_140668da0
 
 // @f4 0x140668e70
 namespace f4m_140668e70 {

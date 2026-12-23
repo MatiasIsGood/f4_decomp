@@ -61608,7 +61608,7 @@
 "?GetWorldTESModel@TESBipedModelForm@f4m_1400e69c0@@QEAAPEAVBGSModelMaterialSwap@2@W4SEX@2@@Z":"0x14014db90",
 "?LockForRead@BSReadWriteLock@f4m_1400e6890@@QEAAXXZ":"0x141b10930",
 "?ResolveHandle_14000ac90@f4m_1400e6130@@YA_NPEBIAEAUSmartPtr_14000ac90@1@@Z":"0x14000ac90",
-"?SetDead@BSFaceGenAnimationData@f4m_1400e6130@@QEAAX_N0@Z":"0x140668840",
+"?SetDead@BSFaceGenAnimationData@@QEAAX_N0@Z":"0x140668840",
 "?SetFlagRecurse@BSShaderProperty@f4m_1400e6130@@SA_NPEAVNiAVObject@2@W4EShaderPropertyFlag@12@_N21@Z":"0x1427bc790",
 "?UnlockRead@BSReadWriteLock@f4m_1400e6890@@QEAAXXZ":"0x141b10bf0",
 "?UpdateInitState@MemoryManager@f4m_1400e64e0@@KAXPEADPEAI@Z":"0x141b0f450",
