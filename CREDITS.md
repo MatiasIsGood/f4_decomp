@@ -114,5 +114,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [mauselol](https://github.com/mauselol) | 12 | 2,902 |
 | [zapziy](https://github.com/zapziy) | 14 | 2,831 |
 | [Sagara42](https://github.com/Sagara42) | 4 | 2,672 |
+| [DontTouchMyHentai](https://github.com/DontTouchMyHentai) | 3 | 2,269 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
