@@ -77,5 +77,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [Lostcai](https://github.com/Lostcai) | 1,387 | 51,262 |
 | [lifedespite](https://github.com/lifedespite) | 169 | 48,719 |
 | [NomadsReach](https://github.com/NomadsReach) | 68 | 48,515 |
+| [XinSysVTT](https://github.com/XinSysVTT) | 283 | 47,869 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
