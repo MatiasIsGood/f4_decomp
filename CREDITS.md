@@ -40,5 +40,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [Loken87](https://github.com/Loken87) | 2,100 | 293,284 |
 | [NoahBPeterson](https://github.com/NoahBPeterson) | 3,158 | 276,168 |
 | [kris999n](https://github.com/kris999n) | 353 | 269,628 |
+| [cultleaderdave-sys](https://github.com/cultleaderdave-sys) | 6,549 | 267,898 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
