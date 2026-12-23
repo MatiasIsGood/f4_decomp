@@ -36,5 +36,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [zander2k1](https://github.com/zander2k1) | 2,333 | 346,499 |
 | [BakirSubic](https://github.com/BakirSubic) | 310 | 334,869 |
 | [greenviper126](https://github.com/greenviper126) | 844 | 327,782 |
+| [suttonwilliamd](https://github.com/suttonwilliamd) | 4,888 | 309,530 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
