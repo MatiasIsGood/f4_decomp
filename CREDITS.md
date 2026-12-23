@@ -42,5 +42,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [kris999n](https://github.com/kris999n) | 353 | 269,628 |
 | [cultleaderdave-sys](https://github.com/cultleaderdave-sys) | 6,549 | 267,898 |
 | [hondasasimo](https://github.com/hondasasimo) | 1,369 | 265,322 |
+| [Naebun](https://github.com/Naebun) | 1,538 | 259,833 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
