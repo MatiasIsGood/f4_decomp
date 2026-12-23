@@ -108,5 +108,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [V1ktorss](https://github.com/V1ktorss) | 33 | 6,249 |
 | [Sinanmilo](https://github.com/Sinanmilo) | 34 | 5,695 |
 | [CP-6PO](https://github.com/CP-6PO) | 7 | 5,060 |
+| [Nickwasused](https://github.com/Nickwasused) | 24 | 4,761 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
