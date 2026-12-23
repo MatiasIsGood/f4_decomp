@@ -64,5 +64,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [facundosterzerforino](https://github.com/facundosterzerforino) | 727 | 114,565 |
 | [PatrickJnr](https://github.com/PatrickJnr) | 444 | 114,365 |
 | [avamatic](https://github.com/avamatic) | 618 | 100,633 |
+| [CurtCh](https://github.com/CurtCh) | 581 | 99,177 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
