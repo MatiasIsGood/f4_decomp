@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Actor.h"
 #include "AIProcess.h"
+#include "BSFaceGenAnimationData.h"
 #include "BSPointerHandle.h"
 #include "BSTArray_inst.h"
 #include "Setting.h"
@@ -12,7 +13,6 @@
 namespace f4m_14083c460 {
 class BGSCameraPath;
 class BGSCameraShot;
-class BSFaceGenAnimationData;
 class ImageSpaceModifierInstanceForm;
 class NiNode;
 class TESQuest;
@@ -101,13 +101,6 @@ class BGSScene {
     const BSTArray<unsigned int, BSTArrayHeapAllocator> &GetActors() const;
     char sceneData[0xa8];
     TESQuest *pParentQuest;
-};
-
-class BSFaceGenAnimationData {
-  public:
-    enum LIP_SYNC_STATE { LIP_SYNC_PLAYING = 1 };
-    char animationData[0x2e0];
-    LIP_SYNC_STATE ucLipSynchState;
 };
 
 // GetFaceAnimationData takes the process as its receiver and the actor by reference.
@@ -250,7 +243,7 @@ void DialogueCameraState::UpdateActorsAndAction(BGSScene *apScene) {
         if (pactor && pactor->pCurrentProcess) {
             BSFaceGenAnimationData *pfaceData = FUN_140e703c0(pactor->pCurrentProcess, *pactor);
             if (pfaceData) {
-                if (pfaceData->ucLipSynchState != BSFaceGenAnimationData::LIP_SYNC_PLAYING)
+                if (pfaceData->ucLipSynchState != BSFaceGenAnimationData::LS_START)
                     bwait = true;
             } else if (pactor->fVoiceTimer == -1.0f) {
                 bwait = true;

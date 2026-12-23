@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140520000_6_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFaceGenAnimationData.h"
 #include <intrin.h>
 #include <string.h>
 
@@ -16,11 +17,6 @@ class BSFaceGenNiNode {
 public:
   char nodeData[0x17c];
   unsigned short flags;
-};
-class BSFaceGenAnimationData {
-public:
-  char animationState[0xf0];
-  float morphs[54];
 };
 struct FaceMethods {
   void *baseMethods[0x82];
@@ -146,7 +142,7 @@ bool Script::ModifyFaceGen(const SCRIPT_PARAMETER *apParameters,
       } else if (!_stricmp(input, "morphs")) {
         float weight = value * 0.01f;
         if (static_cast<unsigned>(type) < 54 && weight >= 0 && weight <= 1)
-          animation->morphs[static_cast<unsigned>(type)] = weight;
+          animation->CurrentSpeechMorphData[static_cast<unsigned>(type)] = weight;
       }
     }
   }

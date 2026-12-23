@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140680000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFaceGenAnimationData.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -195,7 +196,6 @@ namespace f4m_14068e210 {
 class AIProcess;
 class Actor;
 class BGSHeadPart;
-class BSFaceGenAnimationData;
 class BSFaceGenNiNode;
 class NiAVObject;
 class NiNode;
@@ -359,11 +359,6 @@ private:
 
 static_assert(sizeof(NiAVObject) == 0x120, "Scene object layout");
 static_assert(sizeof(NiNode) == 0x140, "Scene node layout");
-
-class BSFaceGenAnimationData {
-public:
-    void ResetCurrentMorphs(float amount);
-};
 
 class BSFaceGenNiNode : public NiNode {
 public:
@@ -623,7 +618,6 @@ namespace
 
 // @f4 0x14068e6f0
 namespace f4m_14068e6f0 {
-class BSFaceGenAnimationData;
 class BGSHeadPart;
 class TESNPC;
 class NiCloningProcess;

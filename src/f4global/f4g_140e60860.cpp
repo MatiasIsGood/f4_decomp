@@ -3,6 +3,7 @@
 #include "AIProcess.h"
 #include "Actor.h"
 #include "BSExtraData.h"
+#include "BSFaceGenAnimationData.h"
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
@@ -101,12 +102,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x140e60860
-class BSFaceGenAnimationData
-{
-public:
-    void SetDead(bool, bool);
-};
-
 class TESObjectCELL
 {
 public:

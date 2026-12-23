@@ -45025,14 +45025,14 @@
 "?DAT_145a5d750@f4m_1409c0410@@3PAV?$NiPointer@VNiNode@f4m_1409c0410@@@@A":"0x145a5d750",
 "?DAT_145a5d840@f4m_1409c0410@@3PAVNiPoint2@@A":"0x145a5d840",
 "?DAT_145a5d930@f4m_1409c0410@@3PAVNiPoint3@@A":"0x145a5d930",
-"?DAT_145a5daa0@f4m_1409c0410@@3PAPEAVBSFaceGenAnimationData@1@A":"0x145a5daa0",
+"?DAT_145a5daa0@f4m_1409c0410@@3PAPEAVBSFaceGenAnimationData@@A":"0x145a5daa0",
 "?DAT_145c08fd8@f4m_1409c0410@@3VNiPoint2@@A":"0x145c08fd8",
 "?DAT_146721cc4@f4m_1409c0410@@3IA":"0x146721cc4",
 "?FUN_1409be340@f4m_1409c0410@@YAXPEBV?$NiPointer@VBSGeometry@f4m_1409c0410@@@@PEBV?$NiPointer@VNiNode@f4m_1409c0410@@@@IPEAVNiPoint3@@PEAPEBVNiMatrix3@@@Z":"0x1409be340",
 "?FUN_1409be500@f4m_1409c0410@@YAXPEBV?$NiPointer@VNiAVObject@f4m_1409c0410@@@@PEBVNiPoint3@@PEAPEBVNiMatrix3@@IPEAV3@@Z":"0x1409be500",
 "?FUN_1409bf0e0@f4m_1409c0410@@YAXMPEB_NPEBVNiPoint2@@PEAGPEAMPEAV2@PEAVNiPoint3@@I@Z":"0x1409bf0e0",
 "?Lock@BSSpinLock@@QEAAXPEBD@Z":"0x1400244d0",
-"?SetLidsToFollowEyes@BSFaceGenAnimationData@f4m_1409c0410@@QEAAXM@Z":"0x1406689a0",
+"?SetLidsToFollowEyes@BSFaceGenAnimationData@@QEAAXM@Z":"0x1406689a0",
 "__xmm@7fffffff7fffffff7fffffff7fffffff":"0x142c48f30"
 }
 },
