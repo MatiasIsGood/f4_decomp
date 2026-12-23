@@ -8,5 +8,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 |---|---:|---:|
 | [mathisto](https://github.com/mathisto) | 12,617 | 5,582,419 |
 | [chaosen3](https://github.com/chaosen3) | 16,133 | 3,371,642 |
+| [APeachyPurplePlatypus](https://github.com/APeachyPurplePlatypus) | 22,693 | 3,221,271 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
