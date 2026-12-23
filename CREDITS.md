@@ -82,5 +82,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [SataStrike](https://github.com/SataStrike) | 367 | 38,531 |
 | [GrewsomeC](https://github.com/GrewsomeC) | 378 | 37,190 |
 | [Dead-Lemon](https://github.com/Dead-Lemon) | 61 | 36,094 |
+| [LiberatorCR](https://github.com/LiberatorCR) | 182 | 31,241 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
