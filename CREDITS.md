@@ -38,5 +38,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [greenviper126](https://github.com/greenviper126) | 844 | 327,782 |
 | [suttonwilliamd](https://github.com/suttonwilliamd) | 4,888 | 309,530 |
 | [Loken87](https://github.com/Loken87) | 2,100 | 293,284 |
+| [NoahBPeterson](https://github.com/NoahBPeterson) | 3,158 | 276,168 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
