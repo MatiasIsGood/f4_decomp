@@ -46,5 +46,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [JosephMc-SWOSU](https://github.com/JosephMc-SWOSU) | 2,441 | 251,156 |
 | [jzl1](https://github.com/jzl1) | 983 | 249,985 |
 | [lukad](https://github.com/lukad) | 775 | 245,515 |
+| [2-CD](https://github.com/2-CD) | 420 | 214,199 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
