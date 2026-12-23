@@ -89,5 +89,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [MattNelGerva](https://github.com/MattNelGerva) | 168 | 28,543 |
 | [xaser101](https://github.com/xaser101) | 64 | 27,464 |
 | [EsotericRyoushi](https://github.com/EsotericRyoushi) | 91 | 23,685 |
+| [clooster](https://github.com/clooster) | 83 | 23,497 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
