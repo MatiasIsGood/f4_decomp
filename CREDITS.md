@@ -55,5 +55,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [allisonworks](https://github.com/allisonworks) | 737 | 149,489 |
 | [JonBons](https://github.com/JonBons) | 568 | 147,869 |
 | [Crazyteddy00](https://github.com/Crazyteddy00) | 1,224 | 146,702 |
+| [Ophanima](https://github.com/Ophanima) | 531 | 141,385 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
