@@ -86,5 +86,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [largen-l](https://github.com/largen-l) | 167 | 30,796 |
 | [Cogential](https://github.com/Cogential) | 2,841 | 29,885 |
 | [SeatownSin](https://github.com/SeatownSin) | 61 | 28,928 |
+| [MattNelGerva](https://github.com/MattNelGerva) | 168 | 28,543 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
