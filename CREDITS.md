@@ -124,5 +124,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [hendy643](https://github.com/hendy643) | 3 | 242 |
 | [pauliusmed](https://github.com/pauliusmed) | 23 | 236 |
 | [Blake019](https://github.com/Blake019) | 10 | 64 |
+| [Crimson7077](https://github.com/Crimson7077) | 1 | 50 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
