@@ -111,5 +111,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [Nickwasused](https://github.com/Nickwasused) | 24 | 4,761 |
 | [Yeet-Masta](https://github.com/Yeet-Masta) | 46 | 4,380 |
 | [EgoraWyn](https://github.com/EgoraWyn) | 9 | 3,310 |
+| [mauselol](https://github.com/mauselol) | 12 | 2,902 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
