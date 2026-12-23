@@ -44,5 +44,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [hondasasimo](https://github.com/hondasasimo) | 1,369 | 265,322 |
 | [Naebun](https://github.com/Naebun) | 1,538 | 259,833 |
 | [JosephMc-SWOSU](https://github.com/JosephMc-SWOSU) | 2,441 | 251,156 |
+| [jzl1](https://github.com/jzl1) | 983 | 249,985 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
