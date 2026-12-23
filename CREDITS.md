@@ -33,5 +33,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [DeathbaseTURBO](https://github.com/DeathbaseTURBO) | 4,518 | 359,545 |
 | [asdfmonster261](https://github.com/asdfmonster261) | 3,656 | 351,818 |
 | [TeeFynster](https://github.com/TeeFynster) | 1,152 | 348,911 |
+| [zander2k1](https://github.com/zander2k1) | 2,333 | 346,499 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
