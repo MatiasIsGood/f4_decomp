@@ -18,5 +18,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [DovaSinS](https://github.com/DovaSinS) | 1,997 | 930,814 |
 | [ryfraley](https://github.com/ryfraley) | 5,424 | 926,665 |
 | [kylechoidev](https://github.com/kylechoidev) | 8,193 | 911,748 |
+| [mastro11](https://github.com/mastro11) | 8,898 | 899,533 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
