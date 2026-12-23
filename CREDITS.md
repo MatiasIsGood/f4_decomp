@@ -58,5 +58,6 @@ contributors chose to be named; the numbers are the functions and bytes of verif
 | [Ophanima](https://github.com/Ophanima) | 531 | 141,385 |
 | [pachete](https://github.com/pachete) | 468 | 137,816 |
 | [ichxorya](https://github.com/ichxorya) | 170 | 134,115 |
+| [5aaee9](https://github.com/5aaee9) | 82 | 128,119 |
 
 The rest of the code was matched by the project's own tools, for example copies of functions contributors had already matched.
