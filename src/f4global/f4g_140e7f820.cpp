@@ -2,6 +2,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#include "BSFaceGenAnimationData.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
@@ -40,7 +41,6 @@ bool FUN_14000ab60(ObjectHandle &aHandle, NiPointer<TESObjectREFR> &spSmartPoint
 }
 
 class ActorEquipManager;
-class BSFaceGenAnimationData;
 class PackageLocation;
 class PlayerCharacter;
 extern const __m128 DAT_142c4a520;
@@ -194,12 +194,6 @@ extern ActorEquipManager *DAT_1459d75c8;
 extern PlayerCharacter *DAT_145aa4388;
 extern float DAT_14371afb8;
 
-class BSFaceGenAnimationData {
-public:
-  char pad[0x2db];
-  bool dead;
-};
-
 extern bool FUN_14047c9a0(const TESObjectREFR *);
 extern bool FUN_14047bc70(TESObjectREFR *, unsigned, bool);
 // Both handle arguments use the same caller-owned result slot.
@@ -334,7 +328,7 @@ void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage
             FUN_140e2a770(apActor->pCurrentProcess, 1);
             FUN_140e700a0(apActor->pCurrentProcess, apActor, false);
             BSFaceGenAnimationData *face = FUN_140e703c0(self, *apActor);
-            if (face && !face->dead)
+            if (face && !face->bDead)
               FUN_140668840(face, true, false);
             FUN_140e749c0(self, apActor, 7);
           } else {

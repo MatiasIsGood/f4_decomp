@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdint.h>
+#include "BSFaceGenAnimationData.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -1212,10 +1213,6 @@ public:
     virtual void nodeSlot59();
     virtual void nodeSlot60();
     virtual void DetachChild(NiAVObject*);
-};
-class BSFaceGenAnimationData {
-public:
-    void CopyDataForCharGen(BSFaceGenAnimationData*);
 };
 class BSFaceGenNiNode : public NiNode {
 public:

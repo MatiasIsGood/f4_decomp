@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "BSFaceGenAnimationData.h"
 #include "MemoryManager.h"
 
 // @f4 0x1400fd120
@@ -347,10 +348,6 @@ struct Unknown1400fdfd0ContextScope {
 };
 
 // src: f4decomp_symbols.json (the InitSDM functions and constructors)
-class BSFaceGenAnimationData {
-public:
-    static void InitSDM();
-};
 class BSFaceGenModelExtraData {
 public:
     static void InitSDM();
