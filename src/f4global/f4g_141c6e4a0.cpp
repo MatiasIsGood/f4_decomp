@@ -4,6 +4,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include <DirectXMath.h>
@@ -14,8 +15,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiQuaternion;
 class NiColorA;
-class NiObject : public NiRefObject {};
-
 class NiObjectNET : public NiObject
 {
 public:

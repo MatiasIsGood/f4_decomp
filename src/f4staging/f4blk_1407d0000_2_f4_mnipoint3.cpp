@@ -3,6 +3,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 
@@ -12,7 +13,6 @@ namespace f4m_1407d2b00 {
 #define NIPOINT3_SPECIAL_MEMBERS
 extern const float DAT_142c4b1a0;
 
-class NiObject : public NiRefObject {};
 class BSMultiBoundShape : public NiObject
 {
 public:

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 
@@ -97,8 +98,6 @@ public:
     unsigned int m_uiUsed;
 };
 
-class NiObject : public NiRefObject {
-};
 class NiInterpolator : public NiObject {
 };
 class NiBlendInterpolator : public NiInterpolator {

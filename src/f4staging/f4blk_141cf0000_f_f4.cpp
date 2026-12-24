@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141cf0000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -117,9 +118,6 @@ class NiCollisionObject;
 class NiProperty;
 
 // src: PC_PDB_2019 NiObject
-class NiObject : public NiRefObject {
-};
-
 // src: PC_PDB_2019 NiObjectNET
 class NiObjectNET : public NiObject {
 public:

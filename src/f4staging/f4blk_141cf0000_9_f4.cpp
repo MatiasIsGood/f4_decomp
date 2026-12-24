@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiObject.h"
 #include <new>
 
 // @f4 0x141cf9110
@@ -153,9 +154,6 @@ struct MemoryContextScope {
 };
 
 // The base of Gamebryo's streamable objects.  src: RTTI
-class NiObject {
-};
-
 // src: RTTI
 class BSMasterParticleSystem : public NiObject {
 public:

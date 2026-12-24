@@ -5,6 +5,7 @@
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "NiPoint3.h"
@@ -83,11 +84,6 @@ public:
     unsigned int Flags;
     unsigned int RenderObjects;
     unsigned int FadeNodeDepth;
-};
-
-class NiObject : public NiRefObject
-{
-public:
 };
 
 class NiObjectNET : public NiObject

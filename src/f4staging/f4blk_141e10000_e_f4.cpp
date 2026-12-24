@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "hkPlanarPrelude.h"
@@ -53,10 +54,6 @@ private:
 };
 
 // src: PC_PDB_2019
-class NiObject : public NiRefObject
-{
-};
-
 // src: PC_PDB_2019
 class bhkCharacterRigidBody : public NiObject
 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140480000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 
@@ -42,11 +43,6 @@ class NiCloningProcess;
 class NiAVObject;
 class bhkNPCollisionObject;
 class TESObjectREFR;
-
-class NiObject : public NiRefObject {
-public:
-    virtual NiObject* CreateClone(NiCloningProcess& arCloneData);
-};
 
 class NiTimeController : public NiObject {
 public:

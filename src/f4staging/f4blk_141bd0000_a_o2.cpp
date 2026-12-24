@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NiObject.h"
 
 // @f4 0x141bda090
 namespace f4m_141bda090 {
@@ -706,14 +707,6 @@ struct ScopedMemoryContext_141bda870
     ~ScopedMemoryContext_141bda870() throw() { DAT_146a8c9c0 = saved; }
 
     uint32_t saved;
-};
-
-class NiObject
-{
-public:
-    virtual void Slot0();
-    long references;
-    char unknown0c[4];
 };
 
 class NiAccumulator : public NiObject

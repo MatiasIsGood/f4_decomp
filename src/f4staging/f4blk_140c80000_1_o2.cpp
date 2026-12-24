@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c80000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "TESForm.h"
 #include <stddef.h>
 #include <stdint.h>
@@ -55,14 +56,6 @@ namespace f4m_140c812d0 {
 
 // Private stand-ins until include/ has the types.
 // src: RTTI (NiObject)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (ShaderReferenceEffect; bases ReferenceEffect, BSTempEffect)
 class ShaderReferenceEffect : public NiObject
 {

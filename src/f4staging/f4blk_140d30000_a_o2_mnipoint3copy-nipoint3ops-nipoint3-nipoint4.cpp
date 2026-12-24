@@ -8,6 +8,7 @@
 #include <new>
 #include <stdlib.h>
 #include <emmintrin.h>
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiPoint4.h"
 #include "NiMatrix3.h"
@@ -40,8 +41,6 @@ int FormatTextBuffer(char *apBuffer, unsigned __int64 auiBufferSize, const char 
 class NiCamera;
 class NiNode;
 class NiTimeController;
-
-class NiObject : public NiRefObject {};
 
 class NiObjectNET : public NiObject {
 public:

@@ -101121,7 +101121,7 @@
 "functions":[
 {
 "address":"0x140487670",
-"symbol":"?CreateClone@REFRSyncController@TESObjectREFRSync@f4m_140487670@@UEAAPEAVNiObject@3@AEAVNiCloningProcess@3@@Z",
+"symbol":"?CreateClone@REFRSyncController@TESObjectREFRSync@f4m_140487670@@UEAAPEAVNiObject@@AEAVNiCloningProcess@3@@Z",
 "size":228
 }
 ],
@@ -146838,7 +146838,7 @@
 },
 {
 "address":"0x140550b30",
-"symbol":"?FUN_140550b30@NiStream@f4m_140550b30@@QEAAXPEBVNiObject@2@@Z",
+"symbol":"?FUN_140550b30@NiStream@f4m_140550b30@@QEAAXPEBVNiObject@@@Z",
 "size":56
 },
 {

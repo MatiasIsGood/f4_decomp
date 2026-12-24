@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -54,12 +55,6 @@ extern const float DAT_142c4b1f4;   // -FLT_MAX
 // src: PC_PDB_2019 (NiPoint3A: an aligned NiPoint3, 16 bytes)
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
-};
-
-class NiObject : public NiRefObject
-{
-protected:
-    NiObject();
 };
 
 class BSMultiBoundShape : public NiObject

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "BSSpinLock.h"
+#include "NiObject.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -508,10 +509,6 @@ void ExtraDataList::SetEditorLocation(BGSLocation* apLoc)
 // @f4 0x140090920
 namespace f4m_140090920 {
 // src: PDB 1.10.155 (base)
-class NiObject : public NiRefObject
-{
-};
-
 // src: PDB 1.10.155 (base)
 class BSMultiBound : public NiObject
 {
@@ -845,10 +842,6 @@ void ExtraDataList::SetOcclusionShape(BSOcclusionShape* apPlane)
 // @f4 0x140090c80
 namespace f4m_140090c80 {
 // src: PDB 1.10.155 (base)
-class NiObject : public NiRefObject
-{
-};
-
 // src: PDB 1.10.155 (base)
 class BSOcclusionShape : public NiObject
 {

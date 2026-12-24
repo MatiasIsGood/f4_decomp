@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NiObject.h"
 
 // @f4 0x141c55020
 namespace f4m_141c55020 {
@@ -174,10 +175,6 @@ public:
 
 private:
     volatile long m_refCount;
-};
-
-class NiObject : public NiRefObject
-{
 };
 
 class NiExtraData : public NiObject
@@ -826,7 +823,6 @@ void FUN_141c55690(void)
 
 // @f4 0x141c556a0
 namespace f4m_141c556a0 {
-class NiObject;
 
 // src: PC_PDB_2019 0x141c1f950
 class NiSingleInterpController

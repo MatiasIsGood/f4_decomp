@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 
 // @f4 0x141c68020
@@ -204,14 +205,6 @@ namespace f4m_141c68120 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (NiPSysModifier); the field as the NIF format names it (src: nif.xml (NifTools), Active).
 class NiPSysModifier : public NiObject
 {
@@ -403,7 +396,6 @@ struct Point3_FUN_141c68230
 	float z;
 };
 
-struct NiObject;
 struct NiCloningProcess;
 
 struct NiPSysAirFieldModifier
@@ -689,7 +681,6 @@ namespace f4m_141c68f80 {
 // NiPSysAirFieldModifier::ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
 
-struct NiObject;
 
 void FUN_141b10830(uint32_t* out, uint64_t value, uint32_t seed);
 void FUN_141c65080(NiObject* self, void* cloning);

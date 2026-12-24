@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "NiObject.h"
 
 // @f4 0x140f3f1a0
 namespace f4m_140f3f1a0 {
@@ -127,8 +128,6 @@ public:
     NiPoint3 m_Translate;
     float m_fScale;
 };
-
-class NiObject : public NiRefObject {};
 
 class NiObjectNET : public NiObject
 {

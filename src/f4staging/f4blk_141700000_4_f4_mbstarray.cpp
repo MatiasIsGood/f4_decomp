@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
 #include "NiExtraData.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <string.h>
 #include <new>
@@ -25,9 +26,6 @@ public:
     const char* QString() const;
 
     BSStringPool::Entry* pData;
-};
-
-class NiObject : public NiRefObject {
 };
 
 class NiObjectNET : public NiObject {

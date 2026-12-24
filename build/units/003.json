@@ -56539,7 +56539,7 @@
 },
 {
 "address":"0x1400d20f0",
-"symbol":"?FUN_1400d20f0@f4m_1400d20f0@@YAPEAVNiObject@1@PEAV21@00@Z",
+"symbol":"?FUN_1400d20f0@f4m_1400d20f0@@YAPEAVNiObject@@PEAV2@00@Z",
 "size":47
 },
 {
@@ -56637,7 +56637,7 @@
 "?FUN_141b41ca0@f4m_1400d2120@@YAXPEAX@Z":"0x141b41ca0",
 "?FUN_141b41ca0@f4m_1400d2870@@YAXPEAX@Z":"0x141b41ca0",
 "?FUN_141b41d70@f4m_1400d20a0@@YAXPEAX0@Z":"0x141b41d70",
-"?FUN_141b41d70@f4m_1400d20f0@@YAXPEAVNiObject@1@0@Z":"0x141b41d70",
+"?FUN_141b41d70@f4m_1400d20f0@@YAXPEAVNiObject@@0@Z":"0x141b41d70",
 "FUN_140044040":"0x140044040",
 "FUN_141b10fc0":"0x141b10fc0",
 "FUN_141b11be0":"0x141b11be0",
@@ -96355,6 +96355,7 @@
 ],
 "symbols":{
 "??0NiNode@f4m_14018a690@@QEAA@I@Z":"0x141b98920",
+"??1NiNode@f4m_14018a690@@UEAA@XZ":"0x141b989c0",
 "??1NiNode@f4m_14018a790@@UEAA@XZ":"0x141b989c0",
 "??_7BGSDecalNode@f4m_14018a690@@6B@":"0x142c5b778",
 "??_7BGSDecalNode@f4m_14018a790@@6B@":"0x142c5b778",

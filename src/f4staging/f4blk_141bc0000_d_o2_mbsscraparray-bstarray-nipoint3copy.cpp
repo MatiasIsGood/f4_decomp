@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include <new>
 
@@ -45,13 +46,6 @@ public:
 
     NiPoint3 m_kCenter;
     float m_fRadius;
-};
-
-class NiObject {
-public:
-    virtual ~NiObject();
-
-    uint32_t m_uiRefCount;
 };
 
 template <class T, class Allocator>

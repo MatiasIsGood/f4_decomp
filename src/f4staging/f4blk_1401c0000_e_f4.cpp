@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "NiExtraData.h"
+#include "NiObject.h"
 #include <intrin.h>
 
 // @f4 0x1401cec80
@@ -61,8 +62,6 @@ public:
     }
     operator T*() const { return m_pObject; }
 };
-
-class NiObject : public NiRefObject {};
 
 class NiIntegerExtraData : public NiExtraData
 {

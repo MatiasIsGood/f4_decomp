@@ -6,6 +6,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "NiMatrix3.h"
@@ -107,7 +108,6 @@ class NiNode;
 class NiCollisionObject;
 class NiTimeController;
 class NiExtraDataContainer;
-class NiObject : public NiRefObject {};
 class NiObjectNET : public NiObject
 {
 public:

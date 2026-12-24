@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 
 // @f4 0x141be1000
@@ -482,13 +483,6 @@ class NiBound
 public:
     NiPoint3 m_kCenter;
     float m_fRadius;
-};
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    uint32_t m_uiRefCount;  // +0x08
 };
 
 class NiCollisionObject : public NiObject

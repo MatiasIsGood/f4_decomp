@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
+#include "NiObject.h"
 
 // @f4 0x140debcb0
 namespace f4m_140debcb0 {
@@ -105,14 +106,6 @@ class hknpBSWorld : public hknpWorld {};
 class hkTaskQueue;
 class bhkIWorldStepListener;
 class hkbnpPhysicsInterface;
-
-class NiObject {
-public:
-    virtual ~NiObject();
-
-private:
-    hkUint32 uiRefCount;
-};
 
 class BSReadWriteLock {
     hkUint32 writerThread;

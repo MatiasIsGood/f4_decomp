@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
@@ -50,10 +51,6 @@ public:
         float m_fRadius;
         int m_iRadius;
     };                    // 0xc
-};
-
-class NiObject : public NiRefObject
-{
 };
 
 class NiObjectNET : public NiObject

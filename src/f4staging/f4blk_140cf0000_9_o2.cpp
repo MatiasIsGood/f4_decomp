@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include "havok_base.h"
+#include "NiObject.h"
 
 // @f4 0x140cf9020
 namespace f4m_140cf9020 {
@@ -502,7 +503,6 @@ private:
     volatile long refCount;
 };
 
-class NiObject : public NiRefObject {};
 class NiCollisionObject : public NiObject {};
 class bhkNPCollisionObjectBase : public NiCollisionObject {};
 class bhkNPCollisionObject : public bhkNPCollisionObjectBase {};

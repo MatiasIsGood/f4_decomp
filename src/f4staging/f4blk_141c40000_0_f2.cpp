@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c40000_0_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 
 
 // @f4 0x141c408d0
@@ -15,22 +16,6 @@ namespace f4m_141c408d0 {
 // Base class of every game object: a vtable pointer and a reference count. The engine's
 // object base declares thirty virtual functions ahead of IsEqual, so IsEqual sits in
 // slot 31 (vtable offset 0xf8).
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void vBase01(); virtual void vBase02(); virtual void vBase03(); virtual void vBase04(); virtual void vBase05();
-    virtual void vBase06(); virtual void vBase07(); virtual void vBase08(); virtual void vBase09(); virtual void vBase10();
-    virtual void vBase11(); virtual void vBase12(); virtual void vBase13(); virtual void vBase14(); virtual void vBase15();
-    virtual void vBase16(); virtual void vBase17(); virtual void vBase18(); virtual void vBase19(); virtual void vBase20();
-    virtual void vBase21(); virtual void vBase22(); virtual void vBase23(); virtual void vBase24(); virtual void vBase25();
-    virtual void vBase26(); virtual void vBase27(); virtual void vBase28(); virtual void vBase29(); virtual void vBase30();
-    virtual bool IsEqual(NiObject* pkObject);
-
-    uint32_t m_uiRefCount;      // 0x08
-    uint32_t m_uiUnknown;       // 0x0c
-};
-
 // Base class of the animation controllers: object identity plus the controller state
 // (target, blend state, phase and frequency).
 class NiTimeController : public NiObject

@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 
 // @f4 0x14281a010
@@ -848,50 +849,6 @@ public:
     virtual void UnknownVirtual08();
 
     unsigned int uiRefCount;
-};
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual void UnknownVirtual18();
-    virtual void UnknownVirtual20();
-    virtual void UnknownVirtual28();
-    virtual void UnknownVirtual30();
-    virtual void UnknownVirtual38();
-    virtual void UnknownVirtual40();
-    // Intervening virtual entries in the NiObject interface (not used here).
-    virtual void UnknownVirtual48();
-    virtual void UnknownVirtual50();
-    virtual void UnknownVirtual58();
-    virtual void UnknownVirtual60();
-    virtual void UnknownVirtual68();
-    virtual void UnknownVirtual70();
-    virtual void UnknownVirtual78();
-    virtual void UnknownVirtual80();
-    virtual void UnknownVirtual88();
-    virtual void UnknownVirtual90();
-    virtual void UnknownVirtual98();
-    virtual void UnknownVirtualA0();
-    virtual void UnknownVirtualA8();
-    virtual void UnknownVirtualB0();
-    virtual void UnknownVirtualB8();
-    virtual void UnknownVirtualC0();
-    virtual void UnknownVirtualC8();
-    virtual NiObject* CreateClone(NiCloningProcess&);
-    virtual void LoadBinary(NiStream&);
-    virtual void LinkObject(NiStream&);
-    virtual bool RegisterStreamables(NiStream&);
-    virtual void SaveBinary(NiStream&);
-    virtual bool IsEqual(NiObject*);
-    virtual void ProcessClone(NiCloningProcess&);
-    virtual void PostLinkObject(NiStream&);
-    virtual void UnknownVirtual110();
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual void UnknownVirtual120();
-    virtual void UnknownVirtual128();
-    virtual void UnknownVirtual130();
-    virtual void UnknownVirtual138();
 };
 
 class NiObjectNET : public NiObject

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409c0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -716,7 +717,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 struct BSStringPool { struct Entry; };
 class BSFixedString { public: BSStringPool::Entry* pData; };
-class NiObject : public NiRefObject {};
 class NiObjectNET : public NiObject {
 public:
     BSFixedString name;   // field names inferred

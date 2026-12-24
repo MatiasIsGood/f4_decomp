@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "NiObject.h"
 #include <stddef.h>
 #include <intrin.h>
 #include <new>
@@ -173,7 +174,6 @@ public:
     }
     void* Allocate(uint64_t, unsigned int, bool);
 };
-class NiObject { public: virtual ~NiObject(); uint64_t refCount; };
 class NiExtraData : public NiObject {
 public:
     NiExtraData(const BSFixedString&);

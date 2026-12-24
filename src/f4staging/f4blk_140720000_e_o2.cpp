@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NiObject.h"
 
 // @f4 0x14072e040
 namespace f4m_14072e040 {
@@ -408,14 +409,6 @@ namespace f4m_14072e620 {
 // Private stand-ins until include/ has the types.
 
 // src: RTTI (NiObject)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (BSTempEffect); the fields are named in our own words
 class BSTempEffect : public NiObject
 {

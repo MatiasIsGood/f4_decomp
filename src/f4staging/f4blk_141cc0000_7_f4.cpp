@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 
@@ -99,8 +100,6 @@ public:
     unsigned int m_uiActivePlanes; // Name inferred from DisablePlane.
     unsigned int uiUnknown64; // meaning unknown
 };
-
-class NiObject : public NiRefObject {};
 
 class NiMatrix3
 {

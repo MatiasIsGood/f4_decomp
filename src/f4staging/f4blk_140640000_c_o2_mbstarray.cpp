@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 
@@ -28,7 +29,6 @@ class NiCullingProcess;
 class NiGeometry;
 class NiLight;
 class NiNode;
-class NiObject;
 class NiObjectGroup;
 class NiParticleSystem;
 class NiParticles;
@@ -45,47 +45,6 @@ class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
-class NiObject : public NiRefObject {
-public:
-    virtual NiRTTI const * GetRTTI() const;
-    virtual NiNode * IsNode();
-    virtual NiNode const * IsNode() const;
-    virtual NiSwitchNode * IsSwitchNode();
-    virtual BSFadeNode * IsFadeNode();
-    virtual BSMultiBoundNode * IsMultiBoundNode();
-    virtual BSGeometry * IsGeometry();
-    virtual NiTriStrips * IsTriStrips();
-    virtual BSTriShape * IsTriShape();
-    virtual BSDynamicTriShape * IsDynamicTriShape();
-    virtual BSSegmentedTriShape * IsSegmentedTriShape();
-    virtual BSSubIndexTriShape * IsSubIndexTriShape();
-    virtual NiGeometry * IsNiGeometry();
-    virtual NiTriBasedGeom * IsNiTriBasedGeom();
-    virtual NiTriShape * IsNiTriShape();
-    virtual NiParticles * IsParticlesGeom();
-    virtual NiParticleSystem * IsParticleSystem();
-    virtual BSLines * IsLinesGeom();
-    virtual NiLight * IsLight();
-    virtual bhkNiCollisionObject * IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject * IsBhkBlendCollisionObject();
-    virtual bhkRigidBody * IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint * IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject * IsbhkNPCollisionObject();
-    virtual NiObject * CreateClone(NiCloningProcess &);
-    virtual void LinkObject(NiStream &);
-    virtual void unresolved_vfunc_28();
-    virtual bool RegisterStreamables(NiStream & stream);
-    virtual void SaveBinary(NiStream &);
-    virtual bool IsEqual(NiObject * pObject);
-    virtual void ProcessClone(NiCloningProcess & kCloning);
-    virtual unsigned int GetBlockAllocationSize() const;
-    virtual void PostLinkObject(NiStream &);
-    virtual NiRTTI const * GetStreamableRTTI() const;
-    virtual void SetGroup(NiObjectGroup *);
-    virtual NiObjectGroup * GetGroup() const;
-    virtual NiControllerManager * IsNiControllerManager();
-    virtual void unresolved_vfunc_39();
-};
 class NiObjectNET : public NiObject {
 public:
     char namedObjectState[0x18];

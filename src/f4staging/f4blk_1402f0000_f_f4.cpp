@@ -4,6 +4,7 @@
 #include "MemoryManager.h"
 #include "BSTArray.h"
 #include "NiExtraData.h"
+#include "NiObject.h"
 #include <new>
 #include <intrin.h>
 #include <emmintrin.h>
@@ -342,8 +343,6 @@ public:
     uint32_t m_uiRefCount;
 };
 
-class NiObject : public NiRefObject {
-};
 class NiObjectNET : public NiObject {
 public:
     char m_reserved[0x50];

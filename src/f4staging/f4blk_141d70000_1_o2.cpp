@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "NiExtraData.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
@@ -51,10 +52,6 @@ unsigned char FUN_141d71050(unsigned __int64 auiArg0, unsigned char auiArg1, uns
 // @f4 0x141d710a0
 namespace f4m_141d710a0 {
 struct NiRTTI;
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 class NiObjectNET : public NiObject {};
 class NiCollisionObject;
 class NiAVObject : public NiObjectNET {
@@ -543,10 +540,6 @@ void bhkWorld::Init(const hknpWorldCinfo &arhknpWInfo) throw() {
 // @f4 0x141d71b20
 namespace f4m_141d71b20 {
 struct NiRTTI;
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 class NiObjectNET : public NiObject {};
 class NiAVObject : public NiObjectNET {};
 

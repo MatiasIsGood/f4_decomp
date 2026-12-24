@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c70000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "Setting.h"
 #include "NiRefObject.h"
 
@@ -106,37 +107,6 @@ class BSFadeNode;
 class NiCloningProcess;
 class NiAVObject;
 class NiPSysSpawnModifier;
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual class BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    // Intervening virtual entries in the NiObject interface (not used here).
-    virtual void UnknownVirtual48();
-    virtual void UnknownVirtual50();
-    virtual void UnknownVirtual58();
-    virtual void UnknownVirtual60();
-    virtual void UnknownVirtual68();
-    virtual void UnknownVirtual70();
-    virtual void UnknownVirtual78();
-    virtual void UnknownVirtual80();
-    virtual void UnknownVirtual88();
-    virtual void UnknownVirtual90();
-    virtual void UnknownVirtual98();
-    virtual void UnknownVirtualA0();
-    virtual void UnknownVirtualA8();
-    virtual void UnknownVirtualB0();
-    virtual void UnknownVirtualB8();
-    virtual void UnknownVirtualC0();
-    virtual void UnknownVirtualC8();
-    virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-};
 
 // Layout from the NiPSysCollider constructor (0x141c812b0) and CopyMembers (0x141c80c40); field names unknown.
 class NiPSysCollider : public NiObject
@@ -246,8 +216,6 @@ extern const NiPoint3 DAT_1438487b0; // NiPoint3::UNIT_Y
 
 class NiPSysSpawnModifier;
 class NiAVObject;
-
-class NiObject : public NiRefObject {};
 
 class NiPSysCollider : public NiObject {
 private:

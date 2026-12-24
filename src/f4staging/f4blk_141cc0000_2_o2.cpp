@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <cstdint>
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 
@@ -313,10 +314,6 @@ public:
     }
 
     long uiRefCount;
-};
-
-class NiObject : public NiRefObject
-{
 };
 
 class NiAVObject : public NiObject
@@ -892,53 +889,6 @@ public:
     uint32_t activePlanes;     // 60
 };
 
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-
-    uint32_t refCount;  // 08
-};
-
 class NiCamera : public NiObject
 {
 public:
@@ -1208,12 +1158,6 @@ public:
     Allocator allocator;
     BSTArrayBase count;
     BSTArray() { FUN_141b10fd0(&allocator); FUN_141b10d00(&count); }
-};
-
-class NiObject {
-public:
-    virtual ~NiObject();
-    uint32_t refCount;
 };
 
 struct NiTransform {

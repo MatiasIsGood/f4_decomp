@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 
 // @f4 0x141d7f260
@@ -1237,7 +1238,6 @@ bool FUN_141d7fe00(Object* apArg1, void* apArg2)
 // @f4 0x141d7fe90
 namespace f4m_141d7fe90 {
 class NiAVObject;
-class NiObject : public NiRefObject {};
 class NiCollisionObject : public NiObject {
 protected:
     NiAVObject* m_pkSceneObject;

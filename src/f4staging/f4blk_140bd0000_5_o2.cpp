@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
@@ -536,10 +537,6 @@ private:
 };
 
 // src: PDB 1.10.155 (base; the size, 0x10)
-class NiObject : public NiRefObject
-{
-};
-
 // src: PDB 1.10.155 (base; the size, 0x28)
 class NiObjectNET : public NiObject
 {

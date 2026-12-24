@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141bb0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -797,14 +798,6 @@ namespace f4m_141bb79d0 {
 
 // Private stand-ins until include/ has the types.
 // Gamebryo's base object (only its size matters here).
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
 class NiBinaryStream
 {
@@ -909,14 +902,6 @@ namespace f4m_141bb7a40 {
 
 // Private stand-ins until include/ has the types.
 // Gamebryo's base object (only its size matters here).
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
 class NiBinaryStream
 {
@@ -999,14 +984,6 @@ namespace f4m_141bb7a90 {
 
 // Private stand-ins until include/ has the types.
 // Gamebryo's base object (only its size matters here).
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
 class NiBinaryStream
 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "NiExtraData.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <new>
 #include <string.h>
@@ -305,10 +306,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
-class NiObject : public NiRefObject
-{
-};
-
 // src: PC_PDB_2019 (class name)
 // src: PC_PDB_2019 (class name)
 class NiTextKeyExtraData : public NiExtraData

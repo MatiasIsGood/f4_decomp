@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "NiObject.h"
 #include "NiPoint3.h"
 
 // @f4 0x141c720d0
@@ -309,7 +310,6 @@ extern int DAT_1438cce00;
 extern char DAT_1438cc980;
 extern void* DAT_142e2aa68;  // NiPSysFieldMaxDistanceCtlr vtable
 
-struct NiObject;
 struct NiCloningProcess;
 
 struct ContextSave_FUN_141c723a0
@@ -513,14 +513,6 @@ namespace f4m_141c72690 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (NiPSysModifier); the field as the NIF format names it (src: nif.xml (NifTools), Active).
 class NiPSysModifier : public NiObject
 {
@@ -659,7 +651,6 @@ struct Point3_FUN_141c72760
 	float z;
 };
 
-struct NiObject;
 struct NiCloningProcess;
 
 struct NiPSysGravityFieldModifier
@@ -870,7 +861,6 @@ namespace f4m_141c72e60 {
 // NiPSysGravityFieldModifier::ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
 
-struct NiObject;
 
 void FUN_141b10830(uint32_t* out, uint64_t value, uint32_t seed);
 void FUN_141c65080(NiObject* self, void* cloning);

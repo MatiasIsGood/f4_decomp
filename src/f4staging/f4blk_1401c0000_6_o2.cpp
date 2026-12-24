@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "NiExtraData.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
@@ -488,10 +489,6 @@ class NiTimeController;
 class NiCollisionObject;
 class NiNode;
 class TESObjectREFR;
-
-class NiObject : public NiRefObject
-{
-};
 
 class NiObjectNET : public NiObject
 {

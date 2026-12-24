@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 
@@ -149,14 +150,6 @@ namespace f4m_141c750b0 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (NiPSysModifier); the field as the NIF format names it (src: nif.xml (NifTools), Active).
 class NiPSysModifier : public NiObject
 {

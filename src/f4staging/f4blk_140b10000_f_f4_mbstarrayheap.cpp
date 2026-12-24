@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 
@@ -16,10 +17,6 @@ namespace f4m_140b1f640 {
 // named by their offset)
 
 // src: PDB 1.10.155 (base; the size, 0x10)
-class NiObject : public NiRefObject
-{
-};
-
 // src: PDB 1.10.155 (base; the size, 0x28)
 class NiObjectNET : public NiObject
 {

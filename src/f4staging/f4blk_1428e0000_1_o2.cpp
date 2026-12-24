@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <type_traits>
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <stdint.h>
 #include "NiPoint3.h"
@@ -367,8 +368,6 @@ void FUN_1428e13a0(ShaderResourceManager*, ShaderResource* resource)
 
 // @f4 0x1428e1400
 namespace f4m_1428e1400 {
-class NiObject : public NiRefObject {};
-
 class BSTSmartPointerIntrusiveRefCount;
 template<class T, class Manager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer { T* pPtr; };
@@ -576,10 +575,6 @@ struct NiTransform
     float scale;
 };
 
-class NiObject : public NiRefObject
-{
-};
-
 class NiObjectNET : public NiObject
 {
 private:
@@ -705,7 +700,6 @@ protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence); // src: PC_PDB_2019 0x141b0f450
 };
 
-class NiObject;
 class NiCloningProcess;
 
 // src: RTTI

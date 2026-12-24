@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403f0000_2_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <float.h>
@@ -50,48 +51,6 @@ public:
 };
 
 // The root of the scene-graph classes.  src: RTTI (NiObject); virtual function names: modding community
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual const NiNode* IsNode() const;
-    virtual NiNode* IsNode();
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual NiLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody();
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-    virtual void LoadBinary(NiStream& kStream);
-    virtual void LinkObject(NiStream& kStream);
-    virtual bool RegisterStreamables(NiStream& kStream);
-    virtual void SaveBinary(NiStream& kStream);
-    virtual bool IsEqual(NiObject* pkObject);
-    virtual void ProcessClone(NiCloningProcess& kCloning);
-    virtual void PostLinkObject(NiStream& kStream);
-    virtual bool StreamCanSkip();
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual void SetGroup(NiObjectGroup* pkGroup);
-    virtual NiObjectGroup* GetGroup() const;
-    virtual const NiControllerManager* IsNiControllerManager() const;
-    virtual NiControllerManager* IsNiControllerManager();
-};
-
 // src: PC_PDB_2019 (NiUpdateData)
 class NiUpdateData {
 public:

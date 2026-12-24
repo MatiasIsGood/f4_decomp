@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
+#include "NiObject.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
@@ -661,13 +662,6 @@ public:
 };
 
 // The base of every reference-counted scene object.  src: PC_PDB_2019 NiObject (NiRefObject)
-class NiObject {
-public:
-    virtual ~NiObject();
-
-    uint32_t m_uiRefCount;
-};
-
 // src: PC_PDB_2019 bhkTrapListener
 class bhkTrapListener {
 public:

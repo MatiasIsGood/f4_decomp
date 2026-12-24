@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NiObject.h"
 #include <string.h>
 #include <stdlib.h>
 
@@ -94,7 +95,6 @@ public:
 };
 
 class BSValueNode;
-struct NiObject;
 
 class BSNiNode
 {
@@ -114,10 +114,6 @@ public:
     uint8_t unknown141[0x3];
     uint32_t iValue;
     NiPointer<NiObject> spReservedObject;
-};
-
-struct NiObject : NiRefObject
-{
 };
 
 // src: PC_PDB_2019 0x141cae0b0 (function name)

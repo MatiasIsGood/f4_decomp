@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "NiTransform.h"
@@ -22,7 +23,6 @@ public:
 };
 
 template<class T, class Owner> class NiTFlags { public: T Flags; };
-class NiObject : public NiRefObject {};
 class NiTimeController;
 class NiExtraDataContainer;
 class NiExtraData : public NiObject { public: BSFixedString m_kName; };

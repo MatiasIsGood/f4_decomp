@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiObject.h"
 #include <intrin.h>
 
 // @f4 0x14073acb0
@@ -294,12 +295,6 @@ public:
 };
 
 // src: RTTI
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
 // src: RTTI
 class NiAVObject : public NiObject
 {

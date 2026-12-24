@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdlib.h>
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "OBJ_REFR.h"
@@ -21,19 +22,6 @@ struct LOADED_REF_DATA;
 template<class TFlagStorage, class TFlagTag> struct NiTFlags
 {
     TFlagStorage Flags;
-};
-
-class NiObject : public NiRefObject
-{
-public:
-    // src: PDB 1.10.155 (member layout)
-    virtual const NiRTTI* GetRTTI() const;   // slot 2 (+0x10)
-    virtual const NiNode* IsNode() const;   // slot 3 (+0x18)
-    virtual NiNode* IsNode();   // slot 4 (+0x20)
-    virtual NiSwitchNode* IsSwitchNode();   // slot 5 (+0x28)
-    virtual BSFadeNode* IsFadeNode();   // slot 6 (+0x30)
-    virtual BSMultiBoundNode* IsMultiBoundNode();   // slot 7 (+0x38)
-    virtual BSGeometry* IsGeometry();   // slot 8 (+0x40)
 };
 
 class NiObjectNET : public NiObject

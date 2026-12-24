@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint4.h"
 #include "NiTransform.h"
@@ -742,7 +743,6 @@ namespace f4m_141ba1e40 {
 
 // Forward declarations
 class NiRefObject;
-class NiObject;
 class NiObjectNET;
 class NiAVObject;
 class NiNode;
@@ -763,9 +763,6 @@ public:
 };
 
 // NiObject: empty extension of NiRefObject
-class NiObject : public NiRefObject {
-};
-
 // NiObjectNET: adds name and controllers
 class NiObjectNET : public NiObject {
 public:

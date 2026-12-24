@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140820000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 
@@ -17,10 +18,6 @@ public:
 };
 
 int BSsprintf(char* pBuffer, size_t uiSize, const char* pFormat, ...);   // src: PC_PDB_2019 0x1400431d0
-
-class NiObject : public NiRefObject
-{
-};
 
 class NiObjectNET : public NiObject
 {

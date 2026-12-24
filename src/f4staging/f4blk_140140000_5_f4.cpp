@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
+#include "NiObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -135,13 +136,6 @@ class NiObjectNET;
 class NiUpdateData;
 
 // The base of every Gamebryo object.  src: PC_PDB_2019 NiObject (via NiRefObject)
-class NiObject {
-public:
-    virtual ~NiObject();
-
-    uint32_t m_uiRefCount;
-};
-
 // An object that animates its target over time.  src: PC_PDB_2019 NiTimeController
 class NiTimeController : public NiObject {
 public:

@@ -4,6 +4,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "NiMatrix3.h"
@@ -20,15 +21,6 @@ class NiCamera;
 class bhkWorld;
 struct bhkIAddToWorld;
 class NiControllerSequence;
-
-class NiObject : public NiRefObject {
-public:
-    virtual const void* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-};
 
 class NiObjectNET : public NiObject {
 public:

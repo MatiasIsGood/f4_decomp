@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <emmintrin.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
@@ -36,10 +37,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
     T& operator[](unsigned int uiIndex) { return static_cast<T*>(Allocator::QBuffer())[uiIndex]; }
-};
-
-class NiObject : public NiRefObject
-{
 };
 
 class NiObjectNET : public NiObject

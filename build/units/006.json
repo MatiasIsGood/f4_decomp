@@ -1899,7 +1899,7 @@
 },
 {
 "address":"0x1408914d0",
-"symbol":"?FUN_1408914d0@f4m_1408914d0@@YAXPEAVNiObject@1@PEAX@Z",
+"symbol":"?FUN_1408914d0@f4m_1408914d0@@YAXPEAVNiObject@@PEAX@Z",
 "size":43
 },
 {
@@ -1958,7 +1958,7 @@
 "?Enter@CombatBehaviorGunFireCharge@f4m_140891510@@QEAAXXZ":"0x1408911b0",
 "?Execute@CombatAnimation@f4m_140891880@@SA_NPEAVActor@2@W4ANIM@12@UData@ActionInput@2@@Z":"0x140ffa0d0",
 "?FUN_140e8f060@f4m_140891490@@YAXPEAX0@Z":"0x140e8f060",
-"?FUN_140e8f110@f4m_1408914d0@@YAXPEAVNiObject@1@PEAX@Z":"0x140e8f110",
+"?FUN_140e8f110@f4m_1408914d0@@YAXPEAVNiObject@@PEAX@Z":"0x140e8f110",
 "?Fail@CombatBehaviorAccessors@f4m_140891360@@SAXXZ":"0x140870280",
 "?Float0To1@BSRandom@f4m_140891880@@YAMXZ":"0x141b12ec0",
 "?GetCurrentAmmoCount@Actor@f4m_140891880@@QEAAIUBGSEquipIndex@2@@Z":"0x140d8ea40",
@@ -85221,7 +85221,7 @@
 },
 {
 "address":"0x140a6bf70",
-"symbol":"?FUN_140a6bf70@f4m_140a6bf70@@YAPEAVNiObject@1@PEAV21@0@Z",
+"symbol":"?FUN_140a6bf70@f4m_140a6bf70@@YAPEAVNiObject@@PEAV2@0@Z",
 "size":48
 },
 {
@@ -85301,7 +85301,7 @@
 "?FUN_141b41d70@f4m_140a6b310@@YAXPEAUOptionalInPlaceF8@1@@Z":"0x141b41d70",
 "?FUN_141b426a0@Object_140a6bfa0@f4m_140a6bfa0@@QEAAXXZ":"0x141b426a0",
 "?FUN_141b426a0@Part_140a6bfa0@f4m_140a6bfa0@@QEAAXXZ":"0x141b426a0",
-"?FUN_141b42770@f4m_140a6bf70@@YAXPEAVNiObject@1@0@Z":"0x141b42770",
+"?FUN_141b42770@f4m_140a6bf70@@YAXPEAVNiObject@@0@Z":"0x141b42770",
 "DAT_142d176a0":"0x142d176a0",
 "DAT_142d176d0":"0x142d176d0",
 "DAT_142d17700":"0x142d17700",
@@ -85625,7 +85625,7 @@
 },
 {
 "address":"0x140a6db40",
-"symbol":"?FUN_140a6db40@f4m_140a6db40@@YAPEAVNiObject@1@PEAV21@0@Z",
+"symbol":"?FUN_140a6db40@f4m_140a6db40@@YAPEAVNiObject@@PEAV2@0@Z",
 "size":48
 },
 {
@@ -85855,7 +85855,7 @@
 "?FUN_141b427e0@f4m_140a6d990@@YAXPEAUObject@1@@Z":"0x141b427e0",
 "?FUN_141b427e0@f4m_140a6d9b0@@YAXPEAD@Z":"0x141b427e0",
 "?FUN_141b427e0@f4m_140a6d9e0@@YA_K_K@Z":"0x141b427e0",
-"?FUN_141b42850@f4m_140a6db40@@YAXPEAVNiObject@1@0@Z":"0x141b42850",
+"?FUN_141b42850@f4m_140a6db40@@YAXPEAVNiObject@@0@Z":"0x141b42850",
 "?FUN_141b42850@f4m_140a6db70@@YAXPEAXPEBX@Z":"0x141b42850",
 "DAT_142c4b900":"0x142c4b900",
 "DAT_142d176e8":"0x142d176e8",
@@ -108935,7 +108935,7 @@
 },
 {
 "address":"0x140ad6c30",
-"symbol":"?FUN_140ad6c30@f4m_140ad6c30@@YAPEAVNiObject@1@PEAV21@0@Z",
+"symbol":"?FUN_140ad6c30@f4m_140ad6c30@@YAPEAVNiObject@@PEAV2@0@Z",
 "size":48
 },
 {
@@ -109118,7 +109118,7 @@
 "?FUN_141b11250@f4m_140ad6e50@@YAXPEAVBSTArrayHeapAllocator@@@Z":"0x141b11250",
 "?FUN_141b42770@f4m_140ad6780@@YAXPEAXPEBX@Z":"0x141b42770",
 "?FUN_141b42770@f4m_140ad6bd0@@YAXPEAXPEBX@Z":"0x141b42770",
-"?FUN_141b42770@f4m_140ad6c30@@YAXPEAVNiObject@1@0@Z":"0x141b42770",
+"?FUN_141b42770@f4m_140ad6c30@@YAXPEAVNiObject@@0@Z":"0x141b42770",
 "?FUN_141b427e0@f4m_140ad6ef0@@YAXPEAD@Z":"0x141b427e0",
 "FUN_140a41b80":"0x140a41b80",
 "FUN_1420b9c30":"0x1420b9c30",
@@ -109272,7 +109272,7 @@
 },
 {
 "address":"0x140ad7310",
-"symbol":"?FUN_140ad7310@f4m_140ad7310@@YAPEAVNiObject@1@PEAV21@0@Z",
+"symbol":"?FUN_140ad7310@f4m_140ad7310@@YAPEAVNiObject@@PEAV2@0@Z",
 "size":48
 },
 {
@@ -109443,7 +109443,7 @@
 "?FUN_141b427e0@f4m_140ad7b70@@YAXPEAD@Z":"0x141b427e0",
 "?FUN_141b427e0@f4m_140ad7dd0@@YAXPEAUPooledStringValue@1@@Z":"0x141b427e0",
 "?FUN_141b42850@f4m_140ad7280@@YAXPEAXPEBX@Z":"0x141b42850",
-"?FUN_141b42850@f4m_140ad7310@@YAXPEAVNiObject@1@0@Z":"0x141b42850",
+"?FUN_141b42850@f4m_140ad7310@@YAXPEAVNiObject@@0@Z":"0x141b42850",
 "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z":"0x141b10d10",
 "?g_145a66960@f4m_140ad7e00@@3PEAVBSTGlobalEvent_EventSourceBSTValueRequestEventHUDSubtitleDisplayEvent@1@EA":"0x145a66960",
 "?g_145a66960@f4m_140ad7e60@@3PEAVBSTGlobalEvent_EventSourceBSTValueRequestEventHUDSubtitleDisplayEvent@1@EA":"0x145a66960",
@@ -142516,7 +142516,7 @@
 },
 {
 "address":"0x140b84250",
-"symbol":"?FUN_140b84250@f4m_140b84250@@YAPEAVNiObject@1@PEAV21@0@Z",
+"symbol":"?FUN_140b84250@f4m_140b84250@@YAPEAVNiObject@@PEAV2@0@Z",
 "size":48
 },
 {
@@ -142713,7 +142713,7 @@
 "?FUN_141b11250@f4m_140b843a0@@YAX_K@Z":"0x141b11250",
 "?FUN_141b41ca0@Object_140b84280@f4m_140b84280@@QEAAXXZ":"0x141b41ca0",
 "?FUN_141b41ca0@Part_140b84280@f4m_140b84280@@QEAAXXZ":"0x141b41ca0",
-"?FUN_141b41d70@f4m_140b84250@@YAXPEAVNiObject@1@0@Z":"0x141b41d70",
+"?FUN_141b41d70@f4m_140b84250@@YAXPEAVNiObject@@0@Z":"0x141b41d70",
 "?FUN_141b41e60@f4m_140b843a0@@YAX_K@Z":"0x141b41e60",
 "?FUN_141b41e60@f4m_140b84440@@YAXPEAUObject@1@@Z":"0x141b41e60",
 "?FUN_141b41e60@f4m_140b84860@@YAX_K@Z":"0x141b41e60",

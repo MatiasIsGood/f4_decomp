@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NiObject.h"
 #include <new>
 #include <float.h>
 
@@ -73,14 +74,6 @@ typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 extern ObjectRefHandle DAT_1438cce04;   // the null handle
 
 // src: RTTI (NiObject)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (ReferenceEffect; base BSTempEffect)
 class ReferenceEffect : public NiObject
 {

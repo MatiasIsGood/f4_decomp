@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NiObject.h"
 
 // @f4 0x141c200d0
 namespace f4m_141c200d0 {
@@ -164,14 +165,6 @@ namespace f4m_141c20490 {
 
 // Private stand-ins until include/ has the types; the key groups as the NIF format describes them (NifTools
 // nif.xml: number of keys, key type, keys), with the size in bytes of one key.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (NiTransformData)
 class NiTransformData : public NiObject
 {
@@ -231,14 +224,6 @@ namespace f4m_141c204e0 {
 
 // Private stand-ins until include/ has the types; the key groups as the NIF format describes them (NifTools
 // nif.xml: number of keys, key type, keys), with the size in bytes of one key.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (NiTransformData)
 class NiTransformData : public NiObject
 {
@@ -296,14 +281,6 @@ namespace f4m_141c20530 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (NiTransformInterpolator)
 class NiTransformInterpolator : public NiObject
 {
@@ -330,14 +307,6 @@ namespace f4m_141c20560 {
 
 // Private stand-ins until include/ has the types; the key groups as the NIF format describes them (NifTools
 // nif.xml: number of keys, key type, keys), with the size in bytes of one key.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (NiTransformData)
 class NiTransformData : public NiObject
 {
@@ -397,14 +366,6 @@ namespace f4m_141c205b0 {
 
 // Private stand-ins until include/ has the types; the key groups as the NIF format describes them (NifTools
 // nif.xml: number of keys, key type, keys), with the size in bytes of one key.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (NiTransformData)
 class NiTransformData : public NiObject
 {
@@ -462,14 +423,6 @@ namespace f4m_141c20b10 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (NiTransformData)
 class NiTransformData : public NiObject
 {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -42,49 +43,6 @@ struct bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 struct bhkNiCollisionObject;
 struct bhkRigidBody;
-class NiObject : public NiRefObject
-{
-public:
-    virtual ~NiObject();
-    virtual NiRTTI const * GetRTTI() const;
-    virtual NiNode const * IsNode() const;
-    virtual NiNode * IsNode();
-    virtual NiSwitchNode * IsSwitchNode();
-    virtual BSFadeNode * IsFadeNode();
-    virtual BSMultiBoundNode * IsMultiBoundNode();
-    virtual BSGeometry * IsGeometry();
-    virtual NiTriStrips * IsTriStrips();
-    virtual BSTriShape * IsTriShape();
-    virtual BSDynamicTriShape * IsDynamicTriShape();
-    virtual BSSegmentedTriShape * IsSegmentedTriShape();
-    virtual BSSubIndexTriShape * IsSubIndexTriShape();
-    virtual NiGeometry * IsNiGeometry();
-    virtual NiTriBasedGeom * IsNiTriBasedGeom();
-    virtual NiTriShape * IsNiTriShape();
-    virtual NiParticles * IsParticlesGeom();
-    virtual NiParticleSystem * IsParticleSystem();
-    virtual BSLines * IsLinesGeom();
-    virtual NiLight * IsLight();
-    virtual bhkNiCollisionObject * IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject * IsBhkBlendCollisionObject();
-    virtual bhkRigidBody * IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint * IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject * IsbhkNPCollisionObject();
-    virtual NiObject * CreateClone(NiCloningProcess & __formal);
-    virtual void LinkObject(NiStream & __formal);
-    virtual void unresolved_vfunc_28();
-    virtual bool RegisterStreamables(NiStream & stream);
-    virtual void SaveBinary(NiStream & __formal);
-    virtual bool IsEqual(NiObject * pObject);
-    virtual void ProcessClone(NiCloningProcess & kCloning);
-    virtual unsigned int GetBlockAllocationSize() const;
-    virtual void PostLinkObject(NiStream & __formal);
-    virtual NiRTTI const * GetStreamableRTTI() const;
-    virtual void SetGroup(NiObjectGroup * __formal);
-    virtual NiObjectGroup * GetGroup() const;
-    virtual NiControllerManager * IsNiControllerManager();
-    virtual void unresolved_vfunc_39();
-};
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 class NiAVObject;

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <string.h>
 #include "NiPoint3.h"
@@ -267,50 +268,6 @@ class NiRTTI;
 class BSGeometry;
 class NiSwitchNode;
 class BSFadeNode;
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual class BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    // Intervening virtual entries in the NiObject interface.
-    virtual void UnknownVirtual48();
-    virtual void UnknownVirtual50();
-    virtual void UnknownVirtual58();
-    virtual void UnknownVirtual60();
-    virtual void UnknownVirtual68();
-    virtual void UnknownVirtual70();
-    virtual void UnknownVirtual78();
-    virtual void UnknownVirtual80();
-    virtual void UnknownVirtual88();
-    virtual void UnknownVirtual90();
-    virtual void UnknownVirtual98();
-    virtual void UnknownVirtualA0();
-    virtual void UnknownVirtualA8();
-    virtual void UnknownVirtualB0();
-    virtual void UnknownVirtualB8();
-    virtual void UnknownVirtualC0();
-    virtual void UnknownVirtualC8();
-    virtual NiObject* CreateClone(class NiCloningProcess&);
-    virtual void LoadBinary(class NiStream&);
-    virtual void LinkObject(NiStream&);
-    virtual bool RegisterStreamables(NiStream&);
-    virtual void SaveBinary(NiStream&);
-    virtual bool IsEqual(NiObject*);
-    virtual void ProcessClone(NiCloningProcess&);
-    virtual void PostLinkObject(NiStream&);
-    virtual void UnknownVirtual110();
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual void UnknownVirtual120();
-    virtual void UnknownVirtual128();
-    virtual void UnknownVirtual130();
-    virtual void UnknownVirtual138();
-};
 
 class NiUpdateData
 {
@@ -891,49 +848,6 @@ private:
     enum { UPDATE_CONTROLLERS = 1 };
     unsigned char m_updateContext[0x10];
     unsigned int m_flags;
-};
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* AsNode();
-    virtual const NiNode* AsNode() const;
-    virtual NiObject* AsSwitchNode();
-    virtual NiObject* AsFadeNode();
-    virtual NiObject* AsMultiBoundNode();
-    virtual NiObject* AsGeometry();
-    virtual NiObject* AsTriStrips();
-    virtual NiObject* AsTriShape();
-    virtual NiObject* AsDynamicTriShape();
-    virtual NiObject* AsMeshLODTriShape();
-    virtual NiObject* QueryType13();
-    virtual NiObject* AsSubIndexTriShape();
-    virtual NiObject* QueryType15();
-    virtual NiObject* QueryType16();
-    virtual NiObject* QueryType17();
-    virtual NiObject* QueryType18();
-    virtual NiObject* QueryType19();
-    virtual NiObject* QueryType20();
-    virtual NiObject* QueryType21();
-    virtual NiObject* QueryType22();
-    virtual NiObject* QueryType23();
-    virtual NiObject* QueryType24();
-    virtual NiObject* QueryType25();
-    virtual NiObject* CreateClone(NiCloningProcess& cloning);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* other);
-    virtual void ProcessClone(NiCloningProcess& cloning);
-    virtual void PostLinkObject(NiStream& stream);
-    virtual bool StreamCanSkip() const;
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual void* GetControllerManager();
-    virtual void* GetStreamableBlock();
-    virtual void LinkStreamableBlock(NiStream& stream);
-    virtual void* GetGroup() const;
 };
 
 class NiTimeController : public NiObject

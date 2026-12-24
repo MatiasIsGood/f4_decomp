@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -118,10 +119,6 @@ class BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>
 };
 
 // src: RTTI and PC_PDB_2019 NiTexture layout
-class NiObject : public NiRefObject
-{
-};
-
 class NiTexture : public NiObject
 {
 public:

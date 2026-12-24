@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "BSTArray_inst.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
 
@@ -35,8 +36,6 @@ class NiTimeController;
 class NiExtraDataContainer;
 class NiNode;
 class NiColorA;
-
-class NiObject : public NiRefObject {};
 
 class NiObjectNET : public NiObject
 {

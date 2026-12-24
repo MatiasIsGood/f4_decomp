@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <float.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 
 // @f4 0x141b9d0a0
@@ -501,14 +502,6 @@ public:
 };
 
 // src: PC_PDB_2019 (NiObject, reduced)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned int m_uiRefCount;
-};
-
 // src: PC_PDB_2019 (BSGeometrySegmentData)
 class BSGeometrySegmentData : public NiObject
 {
@@ -574,14 +567,6 @@ bool BSGeometrySegmentData::GetSegmentEnabled(unsigned int auiSegmentIndex, unsi
 // @f4 0x141b9d6c0
 namespace f4m_141b9d6c0 {
 // src: PC_PDB_2019 0x141b9d6c0
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    unsigned int m_uiRefCount;
-    unsigned int m_uiPad0C;
-};
 
 class BSGeometrySegmentSharedData
 {
@@ -746,13 +731,6 @@ public:
     uint32_t uiNumSegments;      // not read here; name guessed
     uint32_t* pSegmentStarts;    // not read here; name guessed
     uint32_t* pSegmentMap;
-};
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    uint32_t m_uiRefCount;
 };
 
 class BSGeometrySegmentData : public NiObject
@@ -1078,12 +1056,6 @@ unsigned int BSGeometrySegmentData::GetSegmentIDFromTriIndex(unsigned int triang
 
 // @f4 0x141b9dae0
 namespace f4m_141b9dae0 {
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    char unk08[8];
-};
 class BSGeometrySegmentSharedData
 {
 public:
@@ -1478,7 +1450,6 @@ void BSGeometrySegmentData::FUN_141b9ded0(unsigned int auiArrayIndex)
 
 // @f4 0x141b9df50
 namespace f4m_141b9df50 {
-class NiObject : public NiRefObject {};
 class BSGeometrySegmentSharedData;
 
 class BSGeometrySegmentData : public NiObject {

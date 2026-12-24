@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "havok_base.h"
 #include "NiTransform.h"
@@ -207,10 +208,6 @@ class hclTransformSet;
 class hclTransformSetDefinition;
 
 // src: PC_PDB_2019 (NiObjectNET 0x28 bytes: m_kName at 0x10 after the NiRefObject part)
-class NiObject : public NiRefObject
-{
-};
-
 class NiObjectNET : public NiObject
 {
 public:

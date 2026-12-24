@@ -146069,7 +146069,7 @@
 },
 {
 "address":"0x140e91340",
-"symbol":"?CreateClone@BSPlayerDistanceCheckController@f4m_140e91340@@UEAAPEAVNiObject@2@AEAVNiCloningProcess@2@@Z",
+"symbol":"?CreateClone@BSPlayerDistanceCheckController@f4m_140e91340@@UEAAPEAVNiObject@@AEAVNiCloningProcess@2@@Z",
 "size":200
 }
 ],

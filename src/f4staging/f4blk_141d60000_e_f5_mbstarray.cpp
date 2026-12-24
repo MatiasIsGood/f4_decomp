@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSReadWriteLock.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <new>
 #include <intrin.h>
@@ -263,8 +264,6 @@ public:
     char systemState[0x40];
     BSJobs::JobList* pJobList;  // 0x40
 };
-
-class NiObject : public NiRefObject {};
 
 class hkTaskQueue;
 class hclBSWorld;

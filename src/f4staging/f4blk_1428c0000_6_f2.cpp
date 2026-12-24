@@ -1,18 +1,11 @@
 // src/f4staging/f4blk_1428c0000_6_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 
 
 // @f4 0x1428c6ef0
 namespace f4m_1428c6ef0 {
-class NiObject {
-public:
-    virtual ~NiObject();
-private:
-    unsigned int m_uiRefCount;
-    unsigned int m_uiPad;
-};
-
 class NiColorA {
 public:
     float m_fRed;

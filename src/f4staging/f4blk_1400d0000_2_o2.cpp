@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400d0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -33,12 +34,6 @@ void* FUN_1400d20d0(void* apThis)
 
 // @f4 0x1400d20f0
 namespace f4m_1400d20f0 {
-class NiObject {
-public:
-    void* vtable;
-    uint64_t refCount;
-};
-
 void FUN_141b41d70(NiObject* object1, NiObject* object2);
 
 NiObject* FUN_1400d20f0(NiObject* object1, NiObject* object2, NiObject* object3)

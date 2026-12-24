@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
@@ -31,49 +32,6 @@ template<class T> class NiPointer
 {
 public:
     T* m_pObject;
-};
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual void UnknownVirtual48();
-    virtual void UnknownVirtual50();
-    virtual void UnknownVirtual58();
-    virtual void UnknownVirtual60();
-    virtual void UnknownVirtual68();
-    virtual void UnknownVirtual70();
-    virtual void UnknownVirtual78();
-    virtual void UnknownVirtual80();
-    virtual void UnknownVirtual88();
-    virtual void UnknownVirtual90();
-    virtual void UnknownVirtual98();
-    virtual void UnknownVirtualA0();
-    virtual void UnknownVirtualA8();
-    virtual void UnknownVirtualB0();
-    virtual void UnknownVirtualB8();
-    virtual void UnknownVirtualC0();
-    virtual void UnknownVirtualC8();
-    virtual NiObject* CreateClone(NiCloningProcess& arCloning);
-    virtual void LoadBinary(NiStream& arStream);
-    virtual void LinkObject(NiStream& arStream);
-    virtual bool RegisterStreamables(NiStream& arStream);
-    virtual void SaveBinary(NiStream& arStream);
-    virtual bool IsEqual(NiObject* apObject);
-    virtual void ProcessClone(NiCloningProcess& arCloning);
-    virtual void PostLinkObject(NiStream& arStream);
-    virtual void UnknownVirtual110();
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual void UnknownVirtual120();
-    virtual void UnknownVirtual128();
-    virtual void UnknownVirtual130();
-    virtual void UnknownVirtual138();
 };
 
 class __declspec(align(16)) NiPoint4

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c60000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include <intrin.h>
 #include <stdint.h>
 
@@ -550,7 +551,6 @@ inline void PairSaveBinary(PairStream& stream, const T& value)
     output->bytesDone += output->Write(&value, sizeof(T));
 }
 
-class NiObject;
 
 // src: modding community (NiStream: SaveLinkID is vtable slot 11; its output stream at +0x3A0)
 class MeshUpdateStream {
@@ -601,18 +601,6 @@ void SaveBinary(MeshUpdateModifierSaveView* modifier, MeshUpdateStream& stream)
 namespace f4m_141c65730 {
 // NiPSysMeshUpdateModifier::IsEqual (vtable slot 31): equal when the base
 // modifier data matches and both hold the same number of equal meshes.
-struct NiObject
-{
-	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-	virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-	virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-	virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-	virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-	virtual void v28(); virtual void v29(); virtual void v30();
-	virtual bool IsEqual(NiObject* other);  // slot 31
-};
 struct NiMeshArray
 {
 	void* vtbl;           // +0x00

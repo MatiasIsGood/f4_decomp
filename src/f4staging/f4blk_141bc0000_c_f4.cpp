@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NiObject.h"
 #include <string.h>
 
 // @f4 0x141bcc810
@@ -45,7 +46,6 @@ struct NiAllocator {
     }
 };
 
-struct NiObject { uint8_t objectState[0x10]; };
 struct NiTransform { float rotation[3][4], translate[3], scale; };
 struct NiBound { float center[3], radius; };
 

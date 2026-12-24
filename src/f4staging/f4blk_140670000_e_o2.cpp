@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -838,10 +839,6 @@ unsigned __int64 FUN_14067eae0(unsigned __int64 auiArg0, unsigned __int64 auiArg
 
 // @f4 0x14067eb10
 namespace f4m_14067eb10 {
-class NiObject : public NiRefObject
-{
-};
-
 namespace BSSkin
 {
     // src: modding community skin instance type

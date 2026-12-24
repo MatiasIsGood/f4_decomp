@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <type_traits>
 
@@ -313,10 +314,6 @@ private:
 };
 
 // src: PC_PDB_2019
-class NiObject : public NiRefObject
-{
-};
-
 // src: PC_PDB_2019
 class NiTexture : public NiObject
 {

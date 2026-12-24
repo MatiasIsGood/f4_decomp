@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
@@ -66,7 +67,6 @@ public:
 template<class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {};
 template<class T> class NiTPrimitiveArray : public NiTArray<T, NiTMallocInterface<T> > {};
 
-class NiObject : public NiRefObject {};
 class __declspec(align(16)) NiBound
 {
     NiPoint3 m_kCenter;

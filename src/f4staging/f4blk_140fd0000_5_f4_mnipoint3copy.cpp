@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiObject.h"
 #include "OBJ_REFR.h"
 #include <math.h>
 #include <intrin.h>
@@ -88,14 +89,6 @@ public:
     virtual void DeleteThis();
 
     unsigned int m_uiRefCount;
-};
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
 };
 
 class NiTimeController;

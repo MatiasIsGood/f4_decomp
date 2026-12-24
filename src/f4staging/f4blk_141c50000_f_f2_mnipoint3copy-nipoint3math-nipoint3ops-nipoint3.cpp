@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiTransform.h"
 #include <xmmintrin.h>
 #include <math.h>
@@ -206,7 +207,6 @@ template <class T, class Owner> class NiTFlags {
 public:
     T Flags;
 };
-class NiObject : public NiRefObject {};
 class NiTimeController;
 class NiExtraDataContainer;
 class NiObjectNET : public NiObject {

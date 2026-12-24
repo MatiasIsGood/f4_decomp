@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 
 // @f4 0x1402230e0
@@ -36,18 +37,6 @@ public:
 #define NIOBJ_VSLOT(n) virtual void VirtualSlot##n();
 
 // NiObject: slots 2..39 (0x10..0x138) are not modelled by name here.
-class NiObject : public NiRefObject
-{
-public:
-    NIOBJ_VSLOT(02) NIOBJ_VSLOT(03) NIOBJ_VSLOT(04) NIOBJ_VSLOT(05) NIOBJ_VSLOT(06) NIOBJ_VSLOT(07)
-    NIOBJ_VSLOT(08) NIOBJ_VSLOT(09) NIOBJ_VSLOT(10) NIOBJ_VSLOT(11) NIOBJ_VSLOT(12) NIOBJ_VSLOT(13)
-    NIOBJ_VSLOT(14) NIOBJ_VSLOT(15) NIOBJ_VSLOT(16) NIOBJ_VSLOT(17) NIOBJ_VSLOT(18) NIOBJ_VSLOT(19)
-    NIOBJ_VSLOT(20) NIOBJ_VSLOT(21) NIOBJ_VSLOT(22) NIOBJ_VSLOT(23) NIOBJ_VSLOT(24) NIOBJ_VSLOT(25)
-    NIOBJ_VSLOT(26) NIOBJ_VSLOT(27) NIOBJ_VSLOT(28) NIOBJ_VSLOT(29) NIOBJ_VSLOT(30) NIOBJ_VSLOT(31)
-    NIOBJ_VSLOT(32) NIOBJ_VSLOT(33) NIOBJ_VSLOT(34) NIOBJ_VSLOT(35) NIOBJ_VSLOT(36) NIOBJ_VSLOT(37)
-    NIOBJ_VSLOT(38) NIOBJ_VSLOT(39)
-};
-
 class NiAVObject;
 class NiCollisionObject : public NiObject
 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c60000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include <intrin.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -684,7 +685,6 @@ extern int DAT_1438cce00;
 extern char DAT_1438cc980;
 extern void* DAT_142e27fc8;  // NiPSysAirFieldAirFrictionCtlr vtable
 
-struct NiObject;
 struct NiCloningProcess;
 
 struct ContextSave_FUN_141c67a40
@@ -1033,14 +1033,6 @@ namespace f4m_141c67d20 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (NiPSysModifier); the field as the NIF format names it (src: nif.xml (NifTools), Active).
 class NiPSysModifier : public NiObject
 {
@@ -1182,7 +1174,6 @@ extern int DAT_1438cce00;
 extern char DAT_1438cc980;
 extern void* DAT_142e28208;  // NiPSysAirFieldInheritVelocityCtlr vtable
 
-struct NiObject;
 struct NiCloningProcess;
 
 struct ContextSave_FUN_141c67e40

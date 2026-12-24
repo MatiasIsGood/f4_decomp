@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
+#include "NiObject.h"
 #include <stdint.h>
 #include <utility>
 
@@ -724,12 +725,6 @@ uint64_t FUN_141615aa0(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 
 // @f4 0x141615ad0
 namespace f4m_141615ad0 {
-class NiObject {
-public:
-    void* vtable;
-    uint64_t refCount;
-};
-
 void FUN_141b41d70(NiObject* object1, NiObject* object2);
 
 NiObject* FUN_141615ad0(NiObject* object1, NiObject* object2, NiObject* object3)

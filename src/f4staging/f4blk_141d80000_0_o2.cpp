@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 
 // @f4 0x141d80350
@@ -398,7 +399,6 @@ CFilter bhkNPCollisionObject::GetCollisionFilterInfo() const
 // @f4 0x141d80740
 namespace f4m_141d80740 {
 class NiAVObject;
-class NiObject : public NiRefObject {};
 class NiCollisionObject : public NiObject {
 protected:
     NiAVObject* m_pkSceneObject;

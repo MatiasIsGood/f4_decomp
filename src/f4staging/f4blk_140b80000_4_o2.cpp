@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiObject.h"
 #include <stdint.h>
 #include <new>
 
@@ -83,12 +84,6 @@ Registration* FUN_140b841f0(Registration* registration, Argument* argument)
 
 // @f4 0x140b84250
 namespace f4m_140b84250 {
-class NiObject {
-public:
-    void* vtable;
-    uint64_t refCount;
-};
-
 void FUN_141b41d70(NiObject* object1, NiObject* object2);
 
 NiObject* FUN_140b84250(NiObject* object1, NiObject* object2)

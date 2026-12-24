@@ -4,25 +4,13 @@
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 
 // @f4 0x141c57220
 namespace f4m_141c57220 {
 class NiStream;
 class BSPointerAllocator;
-
-class NiObject {
-public:
-    virtual ~NiObject() throw();
-    virtual void DeleteThis() throw();
-    long m_uiRefCount;
-    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
-    void Destroy() throw() { DeleteThis(); }
-    void DecRefCount() throw() {
-        unsigned count = _InterlockedDecrement(&m_uiRefCount);
-        if (!count) Destroy();
-    }
-};
 
 class NiParticleSystem;
 
@@ -173,9 +161,6 @@ struct MemoryContextScope {
 };
 
 // The base of Gamebryo's streamable objects.  src: RTTI
-class NiObject {
-};
-
 // src: RTTI
 class NiParticleSystem : public NiObject {
 public:
@@ -344,49 +329,6 @@ class BSGeometry;
 class NiSwitchNode;
 class BSFadeNode;
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual class BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    // Intervening virtual entries in the NiObject interface.
-    virtual void UnknownVirtual48();
-    virtual void UnknownVirtual50();
-    virtual void UnknownVirtual58();
-    virtual void UnknownVirtual60();
-    virtual void UnknownVirtual68();
-    virtual void UnknownVirtual70();
-    virtual void UnknownVirtual78();
-    virtual void UnknownVirtual80();
-    virtual void UnknownVirtual88();
-    virtual void UnknownVirtual90();
-    virtual void UnknownVirtual98();
-    virtual void UnknownVirtualA0();
-    virtual void UnknownVirtualA8();
-    virtual void UnknownVirtualB0();
-    virtual void UnknownVirtualB8();
-    virtual void UnknownVirtualC0();
-    virtual void UnknownVirtualC8();
-    virtual NiObject* CreateClone(class NiCloningProcess&);
-    virtual void LoadBinary(class NiStream&);
-    virtual void LinkObject(NiStream&);
-    virtual bool RegisterStreamables(NiStream&);
-    virtual void SaveBinary(NiStream&);
-    virtual bool IsEqual(NiObject*);
-    virtual void ProcessClone(NiCloningProcess&);
-    virtual void PostLinkObject(NiStream&);
-    virtual void UnknownVirtual110();
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual void UnknownVirtual120();
-    virtual void UnknownVirtual128();
-    virtual void UnknownVirtual130();
-    virtual void UnknownVirtual138();
-};
 class NiObjectNET : public NiObject
 {
 public:

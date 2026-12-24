@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401c0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -44,10 +45,6 @@ public:
 
 // src: reasoned (NiTransform::IDENTITY)
 extern const NiTransform DAT_145c08db0;
-
-class NiObject : public NiRefObject
-{
-};
 
 class NiObjectNET : public NiObject
 {
