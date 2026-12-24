@@ -17106,7 +17106,7 @@
 }
 ],
 "symbols":{
-"?DAT_1458d4be0@@3UNiRTTI@@B":"0x1458d4be0",
+"?DAT_1458d4be0@@3VNiRTTI@@B":"0x1458d4be0",
 "?DAT_145fff0f8@@3VBSFixedString@@A":"0x145fff0f8",
 "?FUN_1400030d0@@YAPEAX_K@Z":"0x1400030d0",
 "?FUN_14008c690@@YA_NPEBVExtraDataList@@AEAVNiTransform@@@Z":"0x14008c690",
@@ -17120,7 +17120,7 @@
 "?FUN_1404858e0@@YAHPEAVNiAVObject@@AEBUMarkDynamicBodies@@@Z":"0x1404858e0",
 "?FUN_141b97a10@@YAPEAVNiExtraData@@PEBVNiObjectNET@@AEBVBSFixedString@@@Z":"0x141b97a10",
 "?FUN_141b97a60@@YA_NPEAVNiObjectNET@@AEBVBSFixedString@@@Z":"0x141b97a60",
-"?FUN_141b97e00@@YAPEAVBSAttachRefController@@PEBVNiObjectNET@@PEBUNiRTTI@@@Z":"0x141b97e00",
+"?FUN_141b97e00@@YAPEAVBSAttachRefController@@PEBVNiObjectNET@@PEBVNiRTTI@@@Z":"0x141b97e00",
 "?FromEulerAnglesXYZ@NiMatrix3@@QEAAXMMM@Z":"0x141b90da0",
 "?g_XMIdentityR3@DirectX@@3UXMVECTORF32@1@B":"0x142c48f50",
 "?g_XMMask3@DirectX@@3UXMVECTORI32@1@B":"0x142c49380",

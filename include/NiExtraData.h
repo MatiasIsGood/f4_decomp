@@ -1,6 +1,7 @@
 // NiExtraData.h: NiExtraData, a named piece of data an NiObjectNET carries (standards Q5: use it, do not redefine it).
-// src: PC_PDB_2019 (class NiExtraData, 0x18 bytes: BSFixedString name at 0x10) and CommonLibF4 (RE::NiExtraData, MIT)
-// for the four virtual functions it adds and their order, which is the 1.10.163 one.
+// src: PC_PDB_2019 (class NiExtraData, 0x18 bytes: a BSFixedString at 0x10, which the PDB calls m_kName; the field
+// keeps the tree's spelling for now) and CommonLibF4 (RE::NiExtraData, MIT) for the four virtual functions it adds
+// and their order, which is the 1.10.163 one.
 #pragma once
 #include "f4_common.h"
 #include "BSFixedString.h"

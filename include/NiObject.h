@@ -3,10 +3,17 @@
 // (RE::NiObject, MIT) for the virtual functions and their order, which is the 1.10.163 one. The tree names the same
 // functions in its own copies (IsNode in 558 of them, GetRTTI in 403, CreateClone, LoadBinary, LinkObject,
 // RegisterStreamables, SaveBinary, IsEqual, ProcessClone, PostLinkObject), which is the check on the order.
+// Where the two sources disagree the symbols win: IsBhkRigidBody (slot 23) and GetStreamableRTTI (slot 35) are
+// const in PC_PDB_2019 and are written const here, though CommonLibF4 has them without it (reported by
+// communitytranslations, 24 Dec 2026). The trailing const is part of the decorated name (UEBA, not UEAA), so a
+// derived declaration without it does not override the slot: it quietly adds one, and Visual C++ 2012 says nothing
+// at /W3 (C4263 and C4264 are off by default). NiRTTI is a class in PC_PDB_2019, as the forward declaration says.
 // The two IsNode overloads are declared as CommonLibF4 declares them, the one without const first: Visual C++ gives
-// an overload set its slots in reverse, so the const one is slot 3 and the other slot 4.
-// Nothing here is defined, so a unit that only holds or passes an NiObject* compiles as it did. A unit that
-// constructs a derived object now stores the vftables its bases have, as the game's code does.
+// an overload set its slots in reverse, so the const one is slot 3 and the other slot 4. That pair is the one place
+// where the slot numbers below do not ascend; do not reorder it to make them.
+// Nothing here is defined, meaning none of these functions has a body. A unit that only holds or passes an
+// NiObject* compiles as it did; one that constructs a derived object still emits the vftables and the references
+// its bases need, as the game's code does.
 #pragma once
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -37,7 +44,7 @@ class NiSwitchNode;
 class NiTriBasedGeom;
 class NiTriShape;
 class NiTriStrips;
-struct NiRTTI;
+class NiRTTI;
 
 // gamebryo/corelibs/nimain/niobject.h  (size 0x10)
 class NiObject : public NiRefObject
@@ -65,7 +72,7 @@ public:
     virtual NiLight* IsLight();                                        // slot 20 (+0xa0)
     virtual bhkNiCollisionObject* IsBhkNiCollisionObject();            // slot 21 (+0xa8)
     virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();      // slot 22 (+0xb0)
-    virtual bhkRigidBody* IsBhkRigidBody();                            // slot 23 (+0xb8)
+    virtual bhkRigidBody* IsBhkRigidBody() const;                      // slot 23 (+0xb8)
     virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();  // slot 24 (+0xc0)
     virtual bhkNPCollisionObject* IsbhkNPCollisionObject();            // slot 25 (+0xc8)
     virtual NiObject* CreateClone(NiCloningProcess& arCloning);        // slot 26 (+0xd0)
@@ -77,7 +84,7 @@ public:
     virtual void ProcessClone(NiCloningProcess& arCloning);            // slot 32 (+0x100)
     virtual void PostLinkObject(NiStream& arStream);                   // slot 33 (+0x108)
     virtual bool StreamCanSkip();                                      // slot 34 (+0x110)
-    virtual const NiRTTI* GetStreamableRTTI();                         // slot 35 (+0x118)
+    virtual const NiRTTI* GetStreamableRTTI() const;                   // slot 35 (+0x118)
     virtual uint32_t GetBlockAllocationSize() const;                   // slot 36 (+0x120)
     virtual NiObjectGroup* GetGroup() const;                           // slot 37 (+0x128)
     virtual void SetGroup(NiObjectGroup* apGroup);                     // slot 38 (+0x130)
