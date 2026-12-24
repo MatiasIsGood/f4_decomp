@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include <string.h>
@@ -118,7 +119,6 @@ public:
   virtual NiControllerManager *IsNiControllerManager();
   virtual const NiControllerManager *IsNiControllerManager() const;
 };
-class NiExtraData;
 class NiCollisionObject : public NiObject {
 public:
   NiAVObject *m_pkSceneObject;
@@ -179,9 +179,6 @@ public:
   float fFadeAmount;
   unsigned m_lodAndType;
   void CopyTransforms(const NiAVObject *);
-};
-class NiExtraData : public NiObject {
-  BSFixedString m_kName;
 };
 class NiBinaryExtraData : public NiExtraData {
 public:
@@ -364,7 +361,6 @@ class NiCloningProcess;
 class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
-class NiExtraData;
 class NiCullingProcess;
 class NiUpdateData;
 
@@ -447,7 +443,6 @@ private:
     NiExtraDataContainer* m_pExtraData;
 };
 
-class NiExtraData : public NiObject {};
 struct NiTransform { float m_rotation[3][4]; NiPoint3 m_translation; float m_scale; };
 struct NiBound { NiPoint3 m_center; float m_radius; };
 

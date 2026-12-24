@@ -5,6 +5,7 @@
 #include <emmintrin.h>
 #include <math.h>
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 
 // @f4 0x14289f360
@@ -361,10 +362,6 @@ class BSRenderPass;
 class BSFadeNode;
 class BSEffectShaderData;
 class BSShaderMaterial;
-
-class NiObject : public NiRefObject
-{
-};
 
 class NiObjectNET : public NiObject
 {

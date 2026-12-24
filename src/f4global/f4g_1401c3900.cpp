@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "OBJ_REFR.h"
@@ -332,10 +333,6 @@ enum BIPED_OBJECT
 };
 
 // src: PDB 1.10.155 (base over the shared NiRefObject; the size, 0x10)
-class NiObject : public NiRefObject
-{
-};
-
 // src: PDB 1.10.155 (base; the size, 0x28)
 class NiObjectNET : public NiObject
 {

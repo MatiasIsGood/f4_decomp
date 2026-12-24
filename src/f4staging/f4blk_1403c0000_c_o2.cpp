@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403c0000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "TESObjectREFR.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -502,16 +503,6 @@ class BSFadeNode;
 
 // Slot names follow which classes override them in the vtables
 // (NiNode: IsNode, NiSwitchNode: IsSwitchNode, BSFadeNode: IsFadeNode at 0x30).
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual const NiNode* IsNode() const;
-    virtual NiNode* IsNode();
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-};
-
 class NiObjectNET : public NiObject
 {
 public:

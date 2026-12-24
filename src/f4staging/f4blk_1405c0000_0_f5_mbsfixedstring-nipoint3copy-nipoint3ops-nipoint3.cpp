@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiExtraData.h"
 #include "NiTransform.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
@@ -94,10 +95,6 @@ struct Transform {
     }
 };
 } // namespace BGSCharacterMorph
-class NiExtraData {
-  public:
-    char objectData[0x18];
-};
 class BSTransformExtra : public NiExtraData {
   public:
     NiTransform kTransform;

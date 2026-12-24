@@ -1,16 +1,11 @@
 // src/f4staging/f4blk_1410f0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include <intrin.h>
 
 // @f4 0x1410f2100
 namespace f4m_1410f2100 {
-class NiObject {
-public:
-    void* vtable;
-    uint64_t refCount;
-};
-
 void FUN_140e8f060(NiObject* object, void* arg);
 
 void FUN_1410f2100(NiObject* object, void* arg)
@@ -22,12 +17,6 @@ void FUN_1410f2100(NiObject* object, void* arg)
 
 // @f4 0x1410f2140
 namespace f4m_1410f2140 {
-class NiObject {
-public:
-    void* vtable;
-    uint64_t refCount;
-};
-
 void FUN_140e8f110(NiObject* object, void* arg);
 
 void FUN_1410f2140(NiObject* object, void* arg)
@@ -39,12 +28,6 @@ void FUN_1410f2140(NiObject* object, void* arg)
 
 // @f4 0x1410f2510
 namespace f4m_1410f2510 {
-class NiObject {
-public:
-    void* vtable;
-    uint64_t refCount;
-};
-
 void FUN_140e8f060(NiObject* object, void* arg);
 
 void FUN_1410f2510(NiObject* object, void* arg)
@@ -56,12 +39,6 @@ void FUN_1410f2510(NiObject* object, void* arg)
 
 // @f4 0x1410f2550
 namespace f4m_1410f2550 {
-class NiObject {
-public:
-    void* vtable;
-    uint64_t refCount;
-};
-
 void FUN_140e8f110(NiObject* object, void* arg);
 
 void FUN_1410f2550(NiObject* object, void* arg)

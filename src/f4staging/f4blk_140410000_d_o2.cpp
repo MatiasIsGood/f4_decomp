@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSFixedString.h"
@@ -1076,10 +1077,6 @@ private:
 class TESForm;
 class NiTimeController;
 class NiExtraDataContainer;
-
-class NiObject : public NiRefObject
-{
-};
 
 class NiObjectNET : public NiObject
 {

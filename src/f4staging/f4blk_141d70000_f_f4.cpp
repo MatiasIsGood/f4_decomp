@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 
 // @f4 0x141d7f060
@@ -144,10 +145,6 @@ public:
 };
 
 class NiAVObject;
-
-class NiObject : public NiRefObject
-{
-};
 
 class NiCollisionObject : public NiObject
 {

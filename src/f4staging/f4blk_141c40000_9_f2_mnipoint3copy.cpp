@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
@@ -140,10 +141,6 @@ class NiFloatKey : public NiAnimationKey
 public:
     static float GenInterp(float fTime, NiFloatKey* pkKeys, KeyType eType, unsigned int uiNumKeys,
         unsigned int& uiLastIdx, unsigned char ucSize);
-};
-
-class NiObject : public NiRefObject
-{
 };
 
 class NiTimeController;

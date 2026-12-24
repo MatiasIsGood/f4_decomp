@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
@@ -631,8 +632,6 @@ struct NiBound {
 template <class T, class Owner> struct NiTFlags {
     T flags;
 };
-
-class NiObject : public NiRefObject {};
 
 class NiObjectNET : public NiObject {
     BSFixedString name;

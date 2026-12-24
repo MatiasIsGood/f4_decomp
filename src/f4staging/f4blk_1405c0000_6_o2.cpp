@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 
 // @f4 0x1405c6040
@@ -593,7 +594,6 @@ namespace BSContainer
 class NiAVObject;
 class NiNode;
 class BSGeometry;
-class NiExtraData;
 class BSGeometrySegmentData;
 class BGSBodyPartData;
 
@@ -768,12 +768,6 @@ class TESRace
 {
 public:
     BGSBodyPartData* GetBodyPartData() const;
-};
-
-class NiExtraData : public NiObject
-{
-public:
-    BSFixedString m_kName;
 };
 
 class BoneExtraData : public NiExtraData

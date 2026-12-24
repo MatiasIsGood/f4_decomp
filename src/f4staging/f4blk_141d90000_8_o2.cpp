@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d90000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include <intrin.h>
@@ -761,51 +762,6 @@ public:
 
 // The Gamebryo and Havok wrapper classes the shared headers do not carry yet. Virtuals are listed in vftable order with
 // their slot offset; a slot without a name in the symbol map is unkXXX, and only this unit's target is defined.
-class NiObject : public NiRefObject
-{
-public:
-    virtual ~NiObject();                                                      // 00
-    // 08: NiRefObject::DeleteThis
-    virtual const NiRTTI* GetRTTI() const;                                    // 10
-    virtual bool unk18();                                                     // 18
-    virtual bool unk20();                                                     // 20
-    virtual bool unk28();                                                     // 28
-    virtual bool unk30();                                                     // 30
-    virtual bool unk38();                                                     // 38
-    virtual bool unk40();                                                     // 40
-    virtual bool unk48();                                                     // 48
-    virtual bool unk50();                                                     // 50
-    virtual int unk58();                                                      // 58
-    virtual bool unk60();                                                     // 60
-    virtual bool unk68();                                                     // 68
-    virtual bool unk70();                                                     // 70
-    virtual bool unk78();                                                     // 78
-    virtual bool unk80();                                                     // 80
-    virtual bool unk88();                                                     // 88
-    virtual bool unk90();                                                     // 90
-    virtual bool unk98();                                                     // 98
-    virtual bool unkA0();                                                     // A0
-    virtual int unkA8();                                                      // A8
-    virtual bool unkB0();                                                     // B0
-    virtual int unkB8();                                                      // B8
-    virtual bool unkC0();                                                     // C0
-    virtual NiObject* unkC8();                                                // C8: returns this
-    virtual NiObject* CreateClone(NiCloningProcess& cloner);                   // D0
-    virtual void LoadBinary(NiStream& stream);                                // D8
-    virtual void LinkObject(NiStream& stream);                                // E0
-    virtual bool RegisterStreamables(NiStream& stream);                       // E8
-    virtual void SaveBinary(NiStream& stream);                                // F0
-    virtual bool IsEqual(NiObject* unknown);                                  // F8
-    virtual void ProcessClone(NiCloningProcess& cloner);                      // 100
-    virtual void PostLinkObject(NiStream& stream);                            // 108
-    virtual bool unk110();                                                    // 110
-    virtual const NiRTTI* GetStreamableRTTI() const;                          // 118
-    virtual bool unk120();                                                    // 120
-    virtual bool unk128();                                                    // 128
-    virtual void unk130();                                                    // 130
-    virtual bool unk138();                                                    // 138
-};
-
 class NiCollisionObject : public NiObject
 {
 public:

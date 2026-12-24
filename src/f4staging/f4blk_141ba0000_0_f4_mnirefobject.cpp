@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include <new>
@@ -13,7 +14,6 @@ namespace f4m_141ba08c0 {
 
 class NiRTTI;
 class NiNode;
-class NiObject;
 class NiCloningProcess;
 
 // src: PDB 1.10.155 (namespace, the function)
@@ -83,12 +83,6 @@ public:
 class NiTimeController;
 
 // src: PDB 1.10.155 (class, the destructor, the virtual slot at 0x10, the size, 0x10)
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
 // src: PDB 1.10.155 (class, members at their offsets, the size, 0x28)
 class NiObjectNET : public NiObject
 {

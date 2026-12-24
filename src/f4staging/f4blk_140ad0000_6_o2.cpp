@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiObject.h"
 #include <intrin.h>
 
 // @f4 0x140ad6000
@@ -725,12 +726,6 @@ OptionalStringPairWithByte* FUN_140ad6bd0(OptionalStringPairWithByte* optional, 
 
 // @f4 0x140ad6c30
 namespace f4m_140ad6c30 {
-class NiObject {
-public:
-    void* vtable;
-    uint64_t refCount;
-};
-
 void FUN_141b42770(NiObject* object1, NiObject* object2);
 
 NiObject* FUN_140ad6c30(NiObject* object1, NiObject* object2)

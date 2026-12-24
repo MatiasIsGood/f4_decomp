@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
@@ -7,10 +8,6 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include <new>
-
-class NiObject : public NiRefObject
-{
-};
 
 class NiNode : public NiObject
 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c10000_f_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 
@@ -43,10 +44,6 @@ class NiColorKey : public NiAnimationKey
 public:
     static NiColorA GenInterp(float fTime, NiColorKey* pkKeys, KeyType eType, unsigned int uiNumKeys,
                               unsigned int& uiLastIdx, unsigned char ucSize);
-};
-
-class NiObject : public NiRefObject
-{
 };
 
 class NiObjectNET;
@@ -244,10 +241,6 @@ private:
 };
 
 // src: PDB 1.10.155 (base)
-class NiObject : public NiRefObject
-{
-};
-
 // src: PDB 1.10.155 (member, KeyType)
 class NiAnimationKey
 {

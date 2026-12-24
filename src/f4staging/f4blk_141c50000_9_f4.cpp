@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <stdlib.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
@@ -10,7 +11,6 @@
 
 // @f4 0x141c59160
 namespace f4m_141c59160 {
-class NiObject : public NiRefObject {};
 class BSTriShape : public NiObject {};
 extern void FUN_141b10830(unsigned &crc, unsigned __int64 data, unsigned initialValue);
 class NiCloningProcess {
@@ -197,7 +197,6 @@ public:
     ~BSTArray();
 };
 
-class NiObject : public NiRefObject {};
 class NiParticleSystem;
 
 class NiPSysModifier : public NiObject {

@@ -2,12 +2,12 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <new>
 
 // @f4 0x141c61100
 namespace f4m_141c61100 {
-class NiObject : public NiRefObject {};
 class NiAVObject : public NiObject {};
 template <class T> class NiPointer {
 public:
@@ -159,13 +159,6 @@ struct MemoryContextScope {
 };
 
 // The base of Gamebryo's streamable objects: a vtable and a reference count.  src: RTTI
-class NiObject {
-public:
-    virtual ~NiObject();
-protected:
-    uint32_t refCount;
-};
-
 // src: RTTI
 class NiParticleSystem : public NiObject {
 protected:

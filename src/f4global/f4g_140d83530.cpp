@@ -4,6 +4,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
@@ -521,10 +522,6 @@ public:
 };
 
 // src: PDB 1.10.155 (base, virtual slots 0 and 1 are the kit NiRefObject's, the size, 0x10)
-class NiObject : public NiRefObject
-{
-};
-
 // src: PDB 1.10.155 (base, member m_pkParent at 0x28, the size, 0x28)
 class NiObjectNET : public NiObject
 {

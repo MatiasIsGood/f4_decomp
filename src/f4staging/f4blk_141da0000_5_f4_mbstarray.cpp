@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "NiExtraData.h"
 #include "Setting.h"
 #include "BSTArray.h"
 
@@ -97,13 +98,6 @@ inline void SkeletonSetType::Insert(const hkRefPtr<hkaSkeleton>& arKey) {
     while (!FUN_141da8970(&kKernel, kKernel.pEntries, uiHash, arKey, arKey, kFunctor))
         FUN_141daa4b0(&kKernel);
 }
-
-class NiExtraData {
-public:
-    virtual ~NiExtraData();
-    uint64_t uiPad08;
-    uint64_t uiPad10;
-};
 
 class BSClothExtraData : public NiExtraData {
 public:

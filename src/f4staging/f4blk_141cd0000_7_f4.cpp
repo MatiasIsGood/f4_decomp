@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <new>
 
@@ -169,20 +170,6 @@ private:
     MEM_CONTEXT previousContext;
 };
 
-class NiObject : public NiRefObject
-{
-public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
-};
-
 class NiCloningProcess;
 
 namespace BSGraphics
@@ -294,13 +281,6 @@ struct MemoryContextScope {
 };
 
 // The base of Gamebryo's streamable objects: a vtable and a reference count.  src: RTTI
-class NiObject {
-public:
-    virtual ~NiObject();
-protected:
-    uint32_t refCount;
-};
-
 // src: RTTI
 class BSTriShape : public NiObject {
 public:

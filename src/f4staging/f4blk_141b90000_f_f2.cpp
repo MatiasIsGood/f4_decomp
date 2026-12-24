@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <math.h>
 #include <float.h>
@@ -50,7 +51,6 @@ public:
     PerSegmentSharedData* pPerSegmentSharedData;
 };
 
-class NiObject : public NiRefObject {};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Manager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {

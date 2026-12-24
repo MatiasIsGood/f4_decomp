@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -96,7 +97,6 @@ extern TaskQueueInterface* DAT_145ac64f0;
 extern NiPoint3 DAT_1438487e0;
 extern float DAT_1458d08b4;
 
-class NiObject : public NiRefObject { };
 class BSTempEffect : public NiObject {
 public:
     float fLifetime;            // 0x10

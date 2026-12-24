@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "Setting.h"
 
 // @f4 0x141bd0040
@@ -159,7 +160,6 @@ namespace f4m_141bd0360 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject;
 
 // Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
 class NiBinaryStream
@@ -263,7 +263,6 @@ namespace f4m_141bd03d0 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject;
 
 // Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
 class NiBinaryStream
@@ -345,14 +344,6 @@ namespace f4m_141bd0420 {
 
 // Private stand-ins until include/ has the types.
 // src: RTTI (NiObject)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (NiExtraData); name after CommonLibF4 NiExtraData.h
 class NiExtraData : public NiObject
 {

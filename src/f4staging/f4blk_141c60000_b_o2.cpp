@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include <type_traits>
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 
@@ -11,7 +12,6 @@ namespace f4m_141c6b210 {
 // ProcessClone (vtable slot 32): the clone takes the
 // cloned field object (no null test here), else keeps the original one.
 
-struct NiObject;
 
 void FUN_141b10830(uint32_t* out, uint64_t value, uint32_t seed);
 void FUN_141c65080(NiObject* self, void* cloning);
@@ -366,7 +366,6 @@ namespace f4m_141c6b550 {
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
-struct NiObject;
 struct NiCloningProcess;
 
 struct NiPSysBoundUpdateModifier
@@ -594,14 +593,6 @@ struct ScopedMemoryContext_141c6b7b0
     uint32_t saved;
 };
 
-class NiObject
-{
-public:
-    virtual void Slot0();
-    long references;
-    char unknown0c[4];
-};
-
 class NiPSysModifier_FUN_141c65180 : public NiObject
 {
 protected:
@@ -727,14 +718,6 @@ namespace f4m_141c6bdf0 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (NiParticleSystem)
 class NiParticleSystem : public NiObject
 {

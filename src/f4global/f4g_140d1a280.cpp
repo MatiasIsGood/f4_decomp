@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include "Actor.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include <intrin.h>
@@ -160,18 +161,6 @@ public:
 // ---- scene graph ----
 class BSTriShape;
 // NiObject's virtual slots 2 to 9 are not used here; IsTriShape is slot 10 (+0x50).
-class NiObject : public NiRefObject {
-public:
-    virtual void ObjectVirtual2();
-    virtual void ObjectVirtual3();
-    virtual void ObjectVirtual4();
-    virtual void ObjectVirtual5();
-    virtual void ObjectVirtual6();
-    virtual void ObjectVirtual7();
-    virtual void ObjectVirtual8();
-    virtual void ObjectVirtual9();
-    virtual BSTriShape* IsTriShape();
-};
 class NiAVObject : public NiObject {
 public:
     unsigned char pad_0010[0x20];

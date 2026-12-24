@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 
@@ -427,50 +428,6 @@ namespace f4m_141cf1660 {
 class NiRTTI;
 class NiCloningProcess;
 class NiStream;
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual void* AsNode();
-    virtual const void* AsNode() const;
-    virtual void* AsSwitchNode();
-    virtual void* AsFadeNode();
-    virtual void* AsMultiBoundNode();
-    virtual void* AsGeometry();
-    virtual void* AsTriStrips();
-    virtual void* AsTriShape();
-    virtual void* AsDynamicTriShape();
-    virtual void* AsMeshLODTriShape();
-    virtual void* QueryType13();
-    virtual void* AsSubIndexTriShape();
-    virtual void* QueryType15();
-    virtual void* QueryType16();
-    virtual void* QueryType17();
-    virtual void* QueryType18();
-    virtual void* QueryType19();
-    virtual void* QueryType20();
-    virtual void* QueryType21();
-    virtual void* QueryType22();
-    virtual void* QueryType23();
-    virtual void* QueryType24();
-    virtual void* QueryType25();
-    virtual NiObject* CreateClone(NiCloningProcess& cloning);
-    virtual void LoadBinary(NiStream& stream);
-    virtual void LinkObject(NiStream& stream);
-    virtual bool RegisterStreamables(NiStream& stream);
-    virtual void SaveBinary(NiStream& stream);
-    virtual bool IsEqual(NiObject* other);
-    virtual void ProcessClone(NiCloningProcess& cloning);
-    virtual void PostLinkObject(NiStream& stream);
-    virtual bool StreamCanSkip() const;
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual void* GetControllerManager();
-    virtual void* GetStreamableBlock();
-    virtual void LinkStreamableBlock(NiStream& stream);
-    virtual void* GetGroup() const;
-};
-
 class NiCamera {
     unsigned char spatialState[0xa0];
 public:

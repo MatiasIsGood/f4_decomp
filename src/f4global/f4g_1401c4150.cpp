@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "OBJ_REFR.h"
@@ -236,10 +237,6 @@ class BGSObjectInstanceExtra;
 struct NamedEntry;
 
 // src: PDB 1.10.155 (base; the size, 0x10)
-class NiObject : public NiRefObject
-{
-};
-
 // src: PDB 1.10.155 (base and its member; the size, 0x18)
 class NiExtraData : public NiObject
 {

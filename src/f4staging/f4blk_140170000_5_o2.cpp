@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "NiExtraData.h"
 #include <new>
 
 // @f4 0x140175060
@@ -147,7 +148,6 @@ namespace f4m_140175230 {
 // carries the tag.
 
 class BSFixedString;
-class NiExtraData;
 class NiNode;
 
 class NiObjectNET {
@@ -162,13 +162,6 @@ public:
     virtual void unk10();
     virtual void unk18();
     virtual NiNode* GetNiNode();   // +0x20
-};
-
-class NiExtraData {
-public:
-    void* unk00;
-    void* unk08;
-    void* unk10;
 };
 
 class NiIntegerExtraData : public NiExtraData {

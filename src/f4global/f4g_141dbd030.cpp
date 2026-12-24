@@ -4,6 +4,7 @@
 #include "hknpCollisionTypes.h"
 #include "BSReadWriteLock.h"
 #include "BSTArray_inst.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 
 // bhkCollisionQuery::Process: runs the queued physics query batches (ray casts, shape casts and
@@ -670,8 +671,6 @@ public:
                           hknpCollisionQueryCollector* collector) const;
 };
 class hknpBSWorld : public hknpWorld {};
-class NiObject : public NiRefObject {};
-
 class bhkWorld : public NiObject {
 public:
     hkRefPtr<class hkTaskQueue> spTaskQueue;

@@ -2,6 +2,8 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiExtraData.h"
+#include "NiObject.h"
 #include <stddef.h>
 #include <stdint.h>
 
@@ -13,21 +15,7 @@ namespace f4m_141bd1440 {
 
 // Private stand-ins until include/ has the types.
 // src: RTTI (NiObject)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (NiExtraData); name after CommonLibF4 NiExtraData.h
-class NiExtraData : public NiObject
-{
-public:
-    BSFixedString name;   // 010
-};
-
 // src: RTTI (NiFloatExtraData); the field as the NIF format names it (src: nif.xml (NifTools), Float Data).
 class NiFloatExtraData : public NiExtraData
 {
@@ -52,20 +40,6 @@ namespace f4m_141bd1880 {
 // Stand-in layouts for the NiMain base chain; only the members this function
 // touches are named, at their recorded offsets. The vtable pointer sits at
 // offset 0 of NiObject.
-class NiObject
-{
-public:
-    virtual bool IsEqual(NiObject* pObject);  // vptr at 0x00
-    unsigned int m_uiRefCount;                // 0x08
-    unsigned int m_uiUnk0C;                   // 0x0C
-};
-
-class NiExtraData : public NiObject
-{
-public:
-    void* m_pkName;             // 0x10
-};
-
 class NiFloatsExtraData : public NiExtraData
 {
 public:

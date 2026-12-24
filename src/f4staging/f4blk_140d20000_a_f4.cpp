@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 
@@ -425,10 +426,6 @@ namespace f4m_140d2a4d0 {
 // src: PDB 1.10.155 (class, struct, member, method, parameter and local names, layouts and template arguments of the stand-in types)
 
 // src: PDB 1.10.155 (bases)
-class NiObject : public NiRefObject
-{
-};
-
 class NiObjectNET : public NiObject
 {
 };

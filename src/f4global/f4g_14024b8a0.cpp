@@ -2,6 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+#include "NiExtraData.h"
 #include "Workshop_PlacementItemData.h"
 #include "Setting.h"
 #include "TESObjectREFR.h"
@@ -21,12 +22,6 @@ class BGSKeyword;
 class Projectile;
 class NiObjectNET {};
 class NiAVObject : public NiObjectNET {};
-class NiExtraData {
-public:
-    void *vtable;
-    unsigned refCount;
-    BSFixedString name;
-};
 class NiQuaternion {
 public:
     float w, x, y, z;

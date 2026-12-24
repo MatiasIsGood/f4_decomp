@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <new>
@@ -26,10 +27,6 @@ public:
     virtual const NiNode *IsNode() const;
     virtual NiSwitchNode *IsSwitchNode();
     virtual BSFadeNode *IsFadeNode();
-};
-class NiExtraData : public NiObject {
-public:
-    BSFixedString m_kName;
 };
 class NiStringsExtraData : public NiExtraData {
 public:

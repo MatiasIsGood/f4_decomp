@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BaseFormComponent.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 
 // @f4 0x1406792d0
@@ -58,49 +59,6 @@ public:
 
 private:
     T* m_pObject;
-};
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual void UnknownVirtual02();
-    virtual void UnknownVirtual03();
-    virtual void UnknownVirtual04();
-    virtual void UnknownVirtual05();
-    virtual void UnknownVirtual06();
-    virtual void UnknownVirtual07();
-    virtual void UnknownVirtual08();
-    virtual void UnknownVirtual09();
-    virtual void UnknownVirtual0A();
-    virtual void UnknownVirtual0B();
-    virtual void UnknownVirtual0C();
-    virtual void UnknownVirtual0D();
-    virtual void UnknownVirtual0E();
-    virtual void UnknownVirtual0F();
-    virtual void UnknownVirtual10();
-    virtual void UnknownVirtual11();
-    virtual void UnknownVirtual12();
-    virtual void UnknownVirtual13();
-    virtual void UnknownVirtual14();
-    virtual void UnknownVirtual15();
-    virtual void UnknownVirtual16();
-    virtual void UnknownVirtual17();
-    virtual void UnknownVirtual18();
-    virtual void UnknownVirtual19();
-    virtual void UnknownVirtual1A();
-    virtual void UnknownVirtual1B();
-    virtual void UnknownVirtual1C();
-    virtual void UnknownVirtual1D();
-    virtual void UnknownVirtual1E();
-    virtual void UnknownVirtual1F();
-    virtual void UnknownVirtual20();
-    virtual void UnknownVirtual21();
-    virtual void UnknownVirtual22();
-    virtual void UnknownVirtual23();
-    virtual void UnknownVirtual24();
-    virtual void UnknownVirtual25();
-    virtual void UnknownVirtual26();
-    virtual void UnknownVirtual27();
 };
 
 class NiTexture : public NiObject

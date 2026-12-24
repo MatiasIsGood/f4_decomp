@@ -1,6 +1,8 @@
 // src/f4staging/f4blk_1401c0000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiExtraData.h"
+#include "NiObject.h"
 #include <intrin.h>
 
 // @f4 0x1401cec80
@@ -59,14 +61,6 @@ public:
         return *this;
     }
     operator T*() const { return m_pObject; }
-};
-
-class NiObject : public NiRefObject {};
-
-class NiExtraData : public NiObject
-{
-public:
-    const char* m_kName;
 };
 
 class NiIntegerExtraData : public NiExtraData

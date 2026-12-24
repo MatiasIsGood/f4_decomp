@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiExtraData.h"
 #include "NiTransform.h"
 #include "BSFixedString.h"
 #include <new>
@@ -174,14 +175,6 @@ public:
     virtual NiAVObject* Get3D(void) const;
     virtual NiAVObject* Get3D(bool) const;
     void GetTransform(NiTransform& arTransform) const;
-};
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-    BSFixedString m_kName;       // 0x08
-    NiExtraData* m_pkNext;       // 0x10
 };
 
 class NiObjectNET

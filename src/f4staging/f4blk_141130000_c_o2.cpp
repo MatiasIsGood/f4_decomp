@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141130000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include <stdint.h>
 
 // @f4 0x14113c3f0
@@ -49,12 +50,6 @@ extern "C" void FUN_14113c460(void* self, void* dst)
 
 // @f4 0x14113cb90
 namespace f4m_14113cb90 {
-class NiObject {
-public:
-    void* vtable;
-    uint64_t refCount;
-};
-
 void FUN_140e8f060(NiObject* object, void* arg);
 
 void FUN_14113cb90(NiObject* object, void* arg)
@@ -66,12 +61,6 @@ void FUN_14113cb90(NiObject* object, void* arg)
 
 // @f4 0x14113cbd0
 namespace f4m_14113cbd0 {
-class NiObject {
-public:
-    void* vtable;
-    uint64_t refCount;
-};
-
 void FUN_140e8f110(NiObject* object, void* arg);
 
 void FUN_14113cbd0(NiObject* object, void* arg)

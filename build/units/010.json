@@ -50080,7 +50080,7 @@
 "functions":[
 {
 "address":"0x14160bf80",
-"symbol":"?FUN_14160bf80@f4m_14160bf80@@YAPEAVNiObject@1@PEAV21@0@Z",
+"symbol":"?FUN_14160bf80@f4m_14160bf80@@YAPEAVNiObject@@PEAV2@0@Z",
 "size":48
 },
 {
@@ -50149,7 +50149,7 @@
 "?FUN_141b10d50@f4m_14160bbf0@@YAXPEAUBSTArrayBase@@AEAUIAllocatorFunctor@2@II@Z":"0x141b10d50",
 "?FUN_141b10d50@f4m_14160bcb0@@YAXPEAUBSTArrayBase@@AEAUIAllocatorFunctor@2@II@Z":"0x141b10d50",
 "?FUN_141b10fd0@f4m_14160bd70@@YAXPEAVBSTArrayHeapAllocator@@@Z":"0x141b10fd0",
-"?FUN_141b41d70@f4m_14160bf80@@YAXPEAVNiObject@1@0@Z":"0x141b41d70",
+"?FUN_141b41d70@f4m_14160bf80@@YAXPEAVNiObject@@0@Z":"0x141b41d70",
 "FUN_14160d2b0":"0x14160d2b0",
 "FUN_141b10d00":"0x141b10d00",
 "FUN_141b10fd0":"0x141b10fd0",
@@ -51629,7 +51629,7 @@
 },
 {
 "address":"0x141615ad0",
-"symbol":"?FUN_141615ad0@f4m_141615ad0@@YAPEAVNiObject@1@PEAV21@00@Z",
+"symbol":"?FUN_141615ad0@f4m_141615ad0@@YAPEAVNiObject@@PEAV2@00@Z",
 "size":47
 },
 {
@@ -51788,7 +51788,7 @@
 "?FUN_141b41d70@f4m_141615a40@@YAXPEAX00@Z":"0x141b41d70",
 "?FUN_141b41d70@f4m_141615a70@@YAXPEAX00@Z":"0x141b41d70",
 "?FUN_141b41d70@f4m_141615aa0@@YA_KXZ":"0x141b41d70",
-"?FUN_141b41d70@f4m_141615ad0@@YAXPEAVNiObject@1@0@Z":"0x141b41d70",
+"?FUN_141b41d70@f4m_141615ad0@@YAXPEAVNiObject@@0@Z":"0x141b41d70",
 "?FUN_141b41d70@f4m_141615be0@@YAXPEAUBSFixedString@1@PEBU21@@Z":"0x141b41d70",
 "?FUN_141b41d70@f4m_141615c30@@YA_K_K0@Z":"0x141b41d70",
 "?FUN_141b41d70@f4m_141615e90@@YAXPEAUChainTarget@1@PEAX@Z":"0x141b41d70",
@@ -79004,7 +79004,7 @@
 "??_7IAllocatorFunctor@BSTArrayBase@@6B@":"0x142c496c8",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z":"0x141b10d80",
 "?DAT_14609bdd8@f4m_141704710@@3VBSFixedString@1@B":"0x14609bdd8",
-"?GetExtraData@NiObjectNET@f4m_141704710@@QEBAPEAVNiExtraData@2@AEBVBSFixedString@2@@Z":"0x141b97a10",
+"?GetExtraData@NiObjectNET@f4m_141704710@@QEBAPEAVNiExtraData@@AEBVBSFixedString@2@@Z":"0x141b97a10",
 "?QString@BSFixedString@f4m_141704710@@QEBAPEBDXZ":"0x141b41fe0",
 "?SetAllocSize@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@III@Z":"0x141b10f40",
 "__imp__stricmp":"0x142c18038"

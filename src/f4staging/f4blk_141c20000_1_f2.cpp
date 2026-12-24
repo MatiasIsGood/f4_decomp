@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c20000_1_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include <float.h>
 
@@ -12,7 +13,6 @@ namespace f4m_141c216e0 {
 // and curve parameters and the state flags must all agree.
 
 
-class NiObject;
 
 class NiRefObject
 {
@@ -20,42 +20,6 @@ public:
     virtual ~NiRefObject();
     unsigned int m_uiRefCount;      // 0x08
     unsigned int m_uiUnk0C;         // 0x0c
-};
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual bool IsEqual(NiObject* pkObject);   // 0xf8
 };
 
 template <class T>

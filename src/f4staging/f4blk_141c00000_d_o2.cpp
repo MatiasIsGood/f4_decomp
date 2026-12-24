@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 
 // @f4 0x141c0d570
@@ -310,9 +311,6 @@ typedef BSTScatterTableTraits<BSFixedString, NiControllerSequence*, BSTScatterTa
                               8>
     SequenceMapTraits;
 
-class NiObject : public NiRefObject {
-};
-
 class NiControllerSequence : public NiObject {
 public:
     void ClearTargets();
@@ -476,9 +474,6 @@ public:
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& aruiCRC, unsigned __int64 auiData, uint32_t auiSeed);
 }
-
-class NiObject : public NiRefObject {
-};
 
 class NiObjectNET;
 class NiControllerSequence;

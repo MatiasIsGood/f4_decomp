@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 
 // @f4 0x1407ad1e0
@@ -481,10 +482,6 @@ Entry_1407ad590* Streamer_1407ad590::PopRequestIfSameOrBetter(uint32_t auiPriori
 
 // @f4 0x1407ad8c0
 namespace f4m_1407ad8c0 {
-class NiObject : public NiRefObject
-{
-};
-
 class NiTexture : public NiObject
 {
 };
@@ -588,10 +585,6 @@ NiTexture* BGSBtoDB::DBTraits::ArgsType::QDiffuse() const
 
 // @f4 0x1407ada20
 namespace f4m_1407ada20 {
-class NiObject : public NiRefObject
-{
-};
-
 class NiTexture : public NiObject
 {
 };
@@ -697,10 +690,6 @@ NiTexture* BGSBtoDB::DBTraits::ArgsType::QNormal() const
 
 // @f4 0x1407adbb0
 namespace f4m_1407adbb0 {
-class NiObject : public NiRefObject
-{
-};
-
 class NiTexture : public NiObject
 {
 };

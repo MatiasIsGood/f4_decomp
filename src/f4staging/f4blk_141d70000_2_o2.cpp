@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
@@ -508,10 +509,6 @@ class hknpBSWorld : public hknpWorld
 {
 public:
     BSReadWriteLock worldLock;
-};
-
-class NiObject : public NiRefObject
-{
 };
 
 class hkTaskQueue;

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <string.h>
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <xmmintrin.h>
@@ -231,10 +232,6 @@ public:
 };
 
 // src: PC_PDB_2019
-class NiObject : public NiRefObject
-{
-};
-
 namespace BSSkin
 {
     // One bone's bounding sphere and world transform, 0x50 bytes.

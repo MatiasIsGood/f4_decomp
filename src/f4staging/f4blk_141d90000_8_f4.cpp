@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 
 // @f4 0x141d98360
@@ -35,8 +36,6 @@ public:
   }
   T *m_pObject;
 };
-
-class NiObject : public NiRefObject {};
 
 class NiExtraData : public NiObject {
 public:

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c30000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include <new>
 #include <intrin.h>
 #include <stdlib.h>
@@ -30,11 +31,6 @@ struct MemAccess {
     static void Update() { MemoryManager::UpdateInitState(&DAT_1438cc980, &DAT_1438cce00); }
 };
 
-class NiObject {
-public:
-    virtual void Slot0();
-    char pad[8];
-};
 class NiAVObject;
 class NiInterpolator : public NiObject {
 public:
@@ -161,16 +157,6 @@ extern unsigned int DAT_1458d4178;
 extern BSFixedString DAT_1458d4170;
 extern const char DAT_142c4bb83[];
 extern void DAT_142b57d10();
-class NiObject {
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-    void DecRefCount() {
-        unsigned int newRefCount = _InterlockedDecrement(&m_uiRefCount);
-        if (newRefCount == 0) DeleteThis();
-    }
-};
 class NiInterpolator : public NiObject {
 public:
     float m_fLastTime;

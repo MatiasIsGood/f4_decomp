@@ -4,6 +4,7 @@
 #include <new>
 #include <stdlib.h>
 #include <string.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -32,9 +33,6 @@ public:
     T* operator->() const { return m_pObject; }
 
     T* m_pObject;
-};
-
-class NiObject : public NiRefObject {
 };
 
 class NiObjectNET : public NiObject {

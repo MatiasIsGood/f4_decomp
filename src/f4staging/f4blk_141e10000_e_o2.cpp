@@ -6,6 +6,7 @@
 #include "havok_base.h"
 #include "BSTArray.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
+#include "NiObject.h"
 #include <emmintrin.h>
 #include <intrin.h>
 #include <new>
@@ -336,13 +337,6 @@ struct hknpBSCharacterRigidBody
 {
     unsigned char m_characterRigidBody[0xB0];
     bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds* pDeferredCommands;
-};
-
-class NiObject
-{
-public:
-    virtual void DeleteThis();
-    int m_uiRefCount;
 };
 
 class bhkCharacterRigidBody : public NiObject

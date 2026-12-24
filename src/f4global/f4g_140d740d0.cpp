@@ -11,6 +11,7 @@
 #include "IKeywordFormBase.h"
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "MagicTarget.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "OBJ_REFR.h"
@@ -49,18 +50,6 @@ struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; }
 struct NiBound { NiPoint3 m_kCenter; float m_fRadius; };
 
 // Slot names follow the classes that override them (NiNode: IsNode, BSFadeNode: IsFadeNode at 0x30).
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual NiNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-};
-
 class NiObjectNET : public NiObject
 {
 public:

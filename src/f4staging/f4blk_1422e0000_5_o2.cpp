@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdarg.h>
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include <d3d11.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -337,14 +338,6 @@ uint32_t FUN_1422e5ab0()
 
 // @f4 0x1422e5ad0
 namespace f4m_1422e5ad0 {
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned int refCount; // src: modding community
-};
-
 class NiObjectNET : public NiObject
 {
 public:

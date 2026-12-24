@@ -7,6 +7,7 @@
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -25,7 +26,6 @@ namespace f4m_141d2b550 {
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
-class NiExtraData;
 class NiExtraDataContainer;
 class NiProperty;
 class NiTimeController;
@@ -525,12 +525,6 @@ namespace BSSkin
 extern BSFixedString DAT_1465422c0;  // CustomizationRemapNewBonesExtraDataKey (src: PDB 1.10.155; no map name)
 
 // src: PDB 1.10.155 (base, members)
-class NiExtraData : public NiObject
-{
-public:
-    BSFixedString m_kName;  // 10
-};
-
 // src: PDB 1.10.155 (base, members)
 class NiBinaryExtraData : public NiExtraData
 {

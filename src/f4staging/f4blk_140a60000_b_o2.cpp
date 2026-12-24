@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "NiObject.h"
 
 // @f4 0x140a6b2c0
 namespace f4m_140a6b2c0 {
@@ -475,12 +476,6 @@ EventSource_140a6b670::EventSource_140a6b670()
 
 // @f4 0x140a6bf70
 namespace f4m_140a6bf70 {
-class NiObject {
-public:
-    void* vtable;
-    uint64_t refCount;
-};
-
 void FUN_141b42770(NiObject* object1, NiObject* object2);
 
 NiObject* FUN_140a6bf70(NiObject* object1, NiObject* object2)

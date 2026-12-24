@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142810000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "NiRefObject.h"
@@ -40,54 +41,6 @@ class bhkNiCollisionObject;
 class bhkRigidBody;
 
 // src: PDB 1.10.155 (virtual slots 0 to 39, the reference count)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-    virtual void DeleteThis();  // slot 1
-    virtual const NiRTTI* GetRTTI() const;  // slot 2
-    virtual NiNode* IsNode();  // slot 4
-    virtual const NiNode* IsNode() const;  // slot 3
-    virtual NiSwitchNode* IsSwitchNode();  // slot 5
-    virtual BSFadeNode* IsFadeNode();  // slot 6
-    virtual BSMultiBoundNode* IsMultiBoundNode();  // slot 7
-    virtual BSGeometry* IsGeometry();  // slot 8
-    virtual NiTriStrips* IsTriStrips();  // slot 9
-    virtual BSTriShape* IsTriShape();  // slot 10
-    virtual BSDynamicTriShape* IsDynamicTriShape();  // slot 11
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();  // slot 12
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();  // slot 13
-    virtual NiGeometry* IsNiGeometry();  // slot 14
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();  // slot 15
-    virtual NiTriShape* IsNiTriShape();  // slot 16
-    virtual NiParticles* IsParticlesGeom();  // slot 17
-    virtual NiParticleSystem* IsParticleSystem();  // slot 18
-    virtual BSLines* IsLinesGeom();  // slot 19
-    virtual NiLight* IsLight();  // slot 20
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();  // slot 21
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();  // slot 22
-    virtual bhkRigidBody* IsBhkRigidBody() const;  // slot 23
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();  // slot 24
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();  // slot 25
-    virtual NiObject* CreateClone(NiCloningProcess&);  // slot 26
-    virtual void LoadBinary(NiStream&);  // slot 27
-    virtual void LinkObject(NiStream&);  // slot 28
-    virtual bool RegisterStreamables(NiStream&);  // slot 29
-    virtual void SaveBinary(NiStream&);  // slot 30
-    virtual bool IsEqual(NiObject*);  // slot 31
-    virtual void ProcessClone(NiCloningProcess&);  // slot 32
-    virtual void PostLinkObject(NiStream&);  // slot 33
-    virtual bool StreamCanSkip();  // slot 34
-    virtual const NiRTTI* GetStreamableRTTI() const;  // slot 35
-    virtual unsigned int GetBlockAllocationSize() const;  // slot 36
-    virtual NiObjectGroup* GetGroup() const;  // slot 37
-    virtual void SetGroup(NiObjectGroup*);  // slot 38
-    virtual NiControllerManager* IsNiControllerManager();  // slot 39
-
-protected:
-    unsigned int m_uiRefCount;
-};
-
 class NiTransform
 {
 public:

@@ -26,6 +26,7 @@ public:
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "NiPoint3.h"
@@ -939,14 +940,6 @@ class hknpBSWorld;
 class hclBSWorld;
 
 // stand-in: the scene graph base object, its node test in slot 4
-class NiObject : public NiRefObject
-{
-public:
-    virtual void VSlot002();
-    virtual void VSlot003();
-    virtual NiNode* IsNode();   // slot 4 (+0x20)
-};
-
 class NiObjectNET : public NiObject
 {
 public:

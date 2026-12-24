@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -103,10 +104,6 @@ public:
 };
 
 // src: PDB 1.10.155 (class NiObject, the base class)
-class NiObject : public NiRefObject
-{
-};
-
 // src: PDB 1.10.155 (class NiObjectNET: the name and the size)
 class NiObjectNET : public NiObject
 {

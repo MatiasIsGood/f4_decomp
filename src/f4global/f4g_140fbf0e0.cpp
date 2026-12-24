@@ -1,5 +1,6 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "ActorValueOwner.h"
 #include "BSHandleRefObject.h"
@@ -102,7 +103,6 @@ public:
 class PlayerCharacter : public Actor {};
 
 // Primary base chain retained for NiRefObject's reference counting.
-class NiObject : public NiRefObject {};
 class NiCollisionObject : public NiObject {};
 class bhkNPCollisionObjectBase : public NiCollisionObject {};
 class bhkNPCollisionObject : public bhkNPCollisionObjectBase {};

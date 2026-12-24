@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include <memory>
 
 // @f4 0x141b61050
@@ -513,12 +514,6 @@ Pair_141b616d0* FUN_141b616d0(Pair_141b616d0* pair, void* source)
 
 // @f4 0x141b61710
 namespace f4m_141b61710 {
-class NiObject {
-public:
-    void* vtable;
-    uint64_t refCount;
-};
-
 void FUN_141b41d70(NiObject* object1, NiObject* object2);
 
 NiObject* FUN_141b61710(NiObject* object1, NiObject* object2, NiObject* object3)

@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiObject.h"
 
 // src: PC_PDB_2019 0x141c1c0e0 (function name)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, enumerators)
@@ -62,15 +63,6 @@ private:
 };
 
 // src: PDB 1.10.155 (the virtual destructor)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-protected:
-    uint8_t unknown008[0x8];
-};
-
 // src: PDB 1.10.155 (base, the protected constructor)
 class NiInterpController : public NiObject
 {

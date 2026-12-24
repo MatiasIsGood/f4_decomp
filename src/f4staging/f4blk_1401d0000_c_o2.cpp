@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include <stdint.h>
@@ -576,10 +577,6 @@ class NiPointer
 {
 public:
     T* m_pObject;
-};
-
-class NiObject : public NiRefObject
-{
 };
 
 class NiObjectNET : public NiObject

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141bb0000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPointer.h"
 #include "BSTArray_inst.h"
 #include "NiRefObject.h"
@@ -144,9 +145,6 @@ template <class T> struct SkinIterator
     bool operator!=(const SkinIterator& other) const { return cursor != other.cursor; }
 };
 
-class NiObject : public NiRefObject
-{
-};
 class NiAVObject : public NiObject
 {
   public:
@@ -248,10 +246,6 @@ struct NiTransform
 };
 
 class NiNode;
-
-class NiObject : public NiRefObject
-{
-};
 
 class NiObjectNET : public NiObject
 {
@@ -370,9 +364,6 @@ void BSSkin::Instance::MakeBonesReal()
 
 // @f4 0x141bb36d0
 namespace f4m_141bb36d0 {
-class NiObject : public NiRefObject {
-};
-
 template <class T>
 class NiPointer {
 public:
@@ -514,10 +505,6 @@ struct NiTransform {
   float translation[3];
   float scale;
 };
-struct NiObject {
-  void *dispatch;
-  unsigned references;
-};
 struct NiAVObject : NiObject {
   const char *name;
   void *controllers;
@@ -657,7 +644,6 @@ void RemapClonedSkinBones(SkinInstance *source, SkinInstance *copy,
 
 // @f4 0x141bb3c10
 namespace f4m_141bb3c10 {
-class NiObject;
 class NiCloningProcess;
 class NiNode;
 class BSGeometry;

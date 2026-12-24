@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 
 // @f4 0x141cde010
@@ -336,47 +337,6 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
     unsigned int m_uiRefCount;
-};
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual const NiNode* IsNode() const;
-    virtual NiNode* IsNode();
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual NiTriStrips* IsTriStrips();
-    virtual BSTriShape* IsTriShape();
-    virtual BSDynamicTriShape* IsDynamicTriShape();
-    virtual BSSegmentedTriShape* IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* IsSubIndexTriShape();
-    virtual NiGeometry* IsNiGeometry();
-    virtual NiTriBasedGeom* IsNiTriBasedGeom();
-    virtual NiTriShape* IsNiTriShape();
-    virtual NiParticles* IsParticlesGeom();
-    virtual NiParticleSystem* IsParticleSystem();
-    virtual BSLines* IsLinesGeom();
-    virtual NiLight* IsLight();
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
-    virtual bhkRigidBody* IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess&);
-    virtual void LoadBinary(NiStream&);
-    virtual void LinkObject(NiStream&);
-    virtual bool RegisterStreamables(NiStream&);
-    virtual void SaveBinary(NiStream&);
-    virtual bool IsEqual(NiObject*);
-    virtual void ProcessClone(NiCloningProcess&);
-    virtual void PostLinkObject(NiStream&);
-    virtual bool StreamCanSkip();
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual void SetGroup(NiObjectGroup*);
-    virtual NiObjectGroup* GetGroup() const;
-    virtual NiControllerManager* IsNiControllerManager();
-    virtual const NiControllerManager* IsNiControllerManager() const;
 };
 template<class T> struct NiPointer { T* m_pObject; };
 class NiObjectNET : public NiObject {

@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 
@@ -76,49 +77,6 @@ public:
     unsigned int m_uiFlags;
     unsigned int m_uiRenderObjects;
     unsigned int m_uiFadeNodeDepth;
-};
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual void* IsSwitchNode();
-    virtual void* IsFadeNode();
-    virtual void* IsMultiBoundNode();
-    virtual void* IsGeometry();
-    virtual void* IsTriStrips();
-    virtual void* IsTriShape();
-    virtual void* IsDynamicTriShape();
-    virtual void* IsSegmentedTriShape();
-    virtual void* IsSubIndexTriShape();
-    virtual void* IsNiGeometry();
-    virtual void* IsNiTriBasedGeom();
-    virtual void* IsNiTriShape();
-    virtual void* IsParticlesGeom();
-    virtual void* IsParticleSystem();
-    virtual void* IsLinesGeom();
-    virtual void* IsLight();
-    virtual void* IsBhkNiCollisionObject();
-    virtual void* IsBhkBlendCollisionObject();
-    virtual void* IsBhkRigidBody();
-    virtual void* IsBhkLimitedHingeConstraint();
-    virtual void* IsbhkNPCollisionObject();
-    virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-    virtual void LoadBinary(NiStream& kStream);
-    virtual void LinkObject(NiStream& kStream);
-    virtual bool RegisterStreamables(NiStream& kStream);
-    virtual void SaveBinary(NiStream& kStream);
-    virtual bool IsEqual(NiObject* pkObject);
-    virtual void ProcessClone(NiCloningProcess& kCloning);
-    virtual void PostLinkObject(NiStream& kStream);
-    virtual bool StreamCanSkip();
-    virtual const NiRTTI* GetStreamableRTTI();
-    virtual unsigned int GetBlockAllocationSize() const;
-    virtual NiObjectGroup* GetGroup() const;
-    virtual void SetGroup(NiObjectGroup* pkGroup);
-    virtual NiControllerManager* IsNiControllerManager();
 };
 
 class NiObjectNET : public NiObject

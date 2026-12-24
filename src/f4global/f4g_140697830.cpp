@@ -4,6 +4,7 @@
 // TESObjectTREE, TESBoundObject, BGSModelMaterialSwap, TESModel, TESFullName, TESProduceForm, BaseTreeData, OBJ_TREE;
 // shared TESObjectREFR.h, NiRefObject.h, NiPoint3.h, BSFixedString.h, BSTArray.h, BSTArray_inst.h, BSSpinLock.h.
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
@@ -46,10 +47,6 @@ public:
 };
 
 // src: PC_PDB_2019 NiObject
-class NiObject : public NiRefObject
-{
-};
-
 // src: PC_PDB_2019 NiObjectNET
 class NiObjectNET : public NiObject
 {

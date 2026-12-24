@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1402b0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
@@ -200,14 +201,6 @@ public:
 };
 
 // src: RTTI and modding community
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    uint32_t m_uiRefCount;
-};
-
 // src: modding community
 class NiObjectNET : public NiObject
 {

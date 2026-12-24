@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -245,12 +246,6 @@ class NiCloningProcess;
 class NiObjectNET;
 
 // src: PC_PDB_2019 (NiObject, 16 bytes)
-class NiObject : public NiRefObject
-{
-public:
-    virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-};
-
 // src: PC_PDB_2019 (NiTimeController, 0x48 bytes: its flags at 0x10)
 class NiTimeController : public NiObject
 {

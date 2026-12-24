@@ -7,6 +7,7 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "BSTArray.h"
@@ -201,10 +202,6 @@ public:
 };
 
 // src: PDB 1.10.155 (class NiObject, its base NiRefObject and the size)
-class NiObject : public NiRefObject
-{
-};
-
 // src: PDB 1.10.155 (class NiCollisionObject, its base, m_pkSceneObject and GetSceneGraphObject)
 class NiCollisionObject : public NiObject
 {

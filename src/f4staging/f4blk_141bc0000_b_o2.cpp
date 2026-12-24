@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <stdlib.h>
 
@@ -364,11 +365,6 @@ void FUN_141bcbb20(Owner* self, Element* data, int32_t count)
 // @f4 0x141bcbc30
 namespace f4m_141bcbc30 {
 struct NiRTTI;
-
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 
 namespace BSGraphics { class TriShape; }
 class NiSkinPartition : public NiObject {

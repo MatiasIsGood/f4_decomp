@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "Setting.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
@@ -71,12 +72,6 @@ public:
         return *this;
     }
     T* m_pObject;
-};
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual NiObject* CreateClone(NiCloningProcess& arCloning);
 };
 
 class __declspec(align(16)) NiAVObject : public NiObject

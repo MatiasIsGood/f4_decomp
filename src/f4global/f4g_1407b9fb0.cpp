@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include "Setting.h"
@@ -46,49 +47,6 @@ class BSGeometry;
 class NiUpdateData;
 
 // src: PDB 1.10.155 (primary vtable slots 2 to 39; the slots this function does not call are named by their offset)
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual BSGeometry* IsGeometry();
-    virtual void unknownVirtual048();
-    virtual void unknownVirtual050();
-    virtual void unknownVirtual058();
-    virtual void unknownVirtual060();
-    virtual void unknownVirtual068();
-    virtual void unknownVirtual070();
-    virtual void unknownVirtual078();
-    virtual void unknownVirtual080();
-    virtual void unknownVirtual088();
-    virtual void unknownVirtual090();
-    virtual void unknownVirtual098();
-    virtual void unknownVirtual0A0();
-    virtual void unknownVirtual0A8();
-    virtual void unknownVirtual0B0();
-    virtual void unknownVirtual0B8();
-    virtual void unknownVirtual0C0();
-    virtual void unknownVirtual0C8();
-    virtual void unknownVirtual0D0();
-    virtual void unknownVirtual0D8();
-    virtual void unknownVirtual0E0();
-    virtual void unknownVirtual0E8();
-    virtual void unknownVirtual0F0();
-    virtual void unknownVirtual0F8();
-    virtual void unknownVirtual100();
-    virtual void unknownVirtual108();
-    virtual void unknownVirtual110();
-    virtual void unknownVirtual118();
-    virtual void unknownVirtual120();
-    virtual void unknownVirtual128();
-    virtual void unknownVirtual130();
-    virtual void unknownVirtual138();
-};
-
 class NiAVObject : public NiObject
 {
 };

@@ -1,4 +1,5 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#include "NiObject.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
@@ -23,7 +24,6 @@ public:
   }
 };
 
-class NiObject : public NiRefObject {};
 class NiObjectNET;
 class NiTimeController : public NiObject {
 public:

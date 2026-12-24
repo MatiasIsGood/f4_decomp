@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSTArray.h"
+#include "NiObject.h"
 #include <new>
 
 // @f4 0x1427e1280
@@ -282,10 +283,6 @@ public:
         return lCount;
     }
     long uiRefCount;
-};
-
-class NiObject : public NiRefObject
-{
 };
 
 class NiTexture : public NiObject

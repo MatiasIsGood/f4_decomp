@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <string.h>
 
@@ -41,7 +42,6 @@ template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
   }
 };
 
-class NiObject : public NiRefObject {};
 class NiTexture : public NiObject {
 protected:
   const char *m_kName;

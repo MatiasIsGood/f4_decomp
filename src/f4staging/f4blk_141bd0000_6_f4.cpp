@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NiObject.h"
 
 // @f4 0x141bd6910
 namespace f4m_141bd6910 {
@@ -39,13 +40,6 @@ struct MemoryContextScope {
 };
 
 // The base of Gamebryo's streamable objects: a vtable and a reference count.  src: RTTI
-class NiObject {
-public:
-    virtual ~NiObject();
-protected:
-    uint32_t refCount;
-};
-
 // src: RTTI
 class NiTriBasedGeomData : public NiObject {
 protected:

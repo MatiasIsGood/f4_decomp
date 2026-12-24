@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c60000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <stddef.h>
@@ -251,7 +252,6 @@ namespace f4m_141c6f8b0 {
 // NiPSysDragModifier::ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
 
-struct NiObject;
 
 void FUN_141b10830(uint32_t* out, uint64_t value, uint32_t seed);
 void FUN_141c65080(NiObject* self, void* cloning);
@@ -456,11 +456,6 @@ typedef void (*FillKeys)(NiFloatKey*, unsigned, unsigned char);
 extern unsigned char DAT_145c0b7e0[];
 extern CreateKeys DAT_145c0aa60[];
 extern FillKeys DAT_145c0b6c0[];
-class NiObject {
-public:
-    virtual void LoadBinary(NiStream&);
-    unsigned refCount;
-};
 class NiBoolKey;
 typedef NiBoolKey* (*CreateBoolKeys)(NiStream&, unsigned);
 typedef void (*FillBoolKeys)(NiBoolKey*, unsigned, unsigned char);

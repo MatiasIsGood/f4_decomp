@@ -1,15 +1,11 @@
 // src: PC_PDB_2019 0x1402f4c00
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 
 class NiNode;
-class NiExtraData : public NiRefObject {
-public:
-    BSFixedString m_kName;
-};
-
 class NiObjectNET : public NiRefObject {
 public:
     NiExtraData* GetExtraData(const BSFixedString& kKey) const;

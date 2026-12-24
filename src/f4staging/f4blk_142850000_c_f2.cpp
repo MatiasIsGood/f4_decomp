@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142850000_c_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include <math.h>
 #include "NiRefObject.h"
@@ -191,17 +192,6 @@ public:
 };
 
 // src: PDB 1.10.155 (virtual slots 0 and 2 to 6, the overload pair in descending slot order, the size, 0x10)
-class NiObject : public NiRefObject
-{
-public:
-    virtual ~NiObject();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-};
-
 // src: PDB 1.10.155 (base, virtual slots 0 and 2 to 6, members at their offsets, the size, 0x28)
 class NiObjectNET : public NiObject
 {

@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
+#include "NiExtraData.h"
 #include "Setting.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -250,7 +251,6 @@ void BSFaceGenManager::GetFaceGenModel(const char* apNIFFilename, const char* ap
 // @f4 0x140678e40
 namespace f4m_140678e40 {
 class BSFixedString;
-class NiExtraData;
 class NiPoint3;
 class BSDynamicTriShape;
 class ScrapHeap
@@ -335,7 +335,6 @@ public:
     void UpdateDynamicPositionsEyeData(NiPoint3* positions, float* eyeData, bool updateBounds);
 };
 
-class NiExtraData {};
 class BSFaceGenBaseMorphExtraData : public NiExtraData
 {
 public:

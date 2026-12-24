@@ -5,6 +5,7 @@
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
+#include "NiObject.h"
 #include "TESFileContainer.h"
 #include "ENUM_FORM_ID.h"
 #include "NiRefObject.h"
@@ -905,14 +906,6 @@ class bhkWorld;
 class hknpBSWorld;
 
 // src: PDB 1.10.155 (class, base public NiRefObject, virtual slots 2 to 4 (the IsNode pair in descending slot order), the size, 0x10)
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-};
-
 class NiExtraDataContainer;
 class NiTimeController;
 

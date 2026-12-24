@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "BSScrapArray.h"
 #include "NiRefObject.h"
@@ -411,12 +412,6 @@ namespace BSContainer
     };
 }
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);
-};
-
 class NiExtraData : public NiObject
 {
 public:
@@ -601,7 +596,6 @@ public:
     char pad08[0x18 - 0x8];
 };
 
-class NiObject;
 
 // src: RTTI
 class BSBoneMap : public NiExtraData_FUN_141b96610

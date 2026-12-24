@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <type_traits>
 #include <stdarg.h>
@@ -718,7 +719,6 @@ void ReleaseReferencedResourceStorage_140550620(ReferencedResourceStorage1405506
 // @f4 0x1405506b0
 namespace f4m_1405506b0 {
 // src: RTTI and the reference-counted texture payload.
-class NiObject : public NiRefObject {};
 class NiTexture : public NiObject {};
 
 template <class T>
@@ -1160,7 +1160,6 @@ namespace f4m_140550b30 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject;
 
 // Gamebryo's binary stream (layout after CommonLibF4 NiBinaryStream.h).
 class NiBinaryStream

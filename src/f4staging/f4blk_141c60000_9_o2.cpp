@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "NiObject.h"
 #include "NiPoint3.h"
 
 // @f4 0x141c699a0
@@ -75,7 +76,6 @@ extern int DAT_1438cce00;
 extern char DAT_1438cc980;
 extern void* DAT_142e285d8;  // NiPSysAirFieldSpreadCtlr vtable
 
-struct NiObject;
 struct NiCloningProcess;
 
 struct ContextSave_FUN_141c69b00
@@ -361,14 +361,6 @@ namespace f4m_141c69de0 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (NiPSysModifier); the field as the NIF format names it (src: nif.xml (NifTools), Active).
 class NiPSysModifier : public NiObject
 {
@@ -524,7 +516,6 @@ namespace f4m_141c69ee0 {
 
 extern __declspec(thread) uint32_t DAT_146a8c9c0;
 
-struct NiObject;
 struct NiCloningProcess;
 
 struct NiPSysAgeDeathModifier

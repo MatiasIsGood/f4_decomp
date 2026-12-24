@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NiExtraData.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
@@ -391,7 +392,6 @@ public:
 
 class NiAVObject;
 class NiNode;
-class NiExtraData;
 
 struct NiObjectVTable
 {
@@ -420,8 +420,6 @@ public:
 };
 
 class NiNode : public NiAVObject {};
-class NiExtraData : public NiRefObject {};
-
 namespace BSConnectPoint
 {
     class Parent
@@ -853,11 +851,6 @@ class NiNode;
 void FUN_141b41e60(BSFixedString* string);
 
 // src: PDB 1.10.155
-class NiExtraData : public NiRefObject {
-public:
-    BSFixedString m_kName;
-};
-
 // src: PDB 1.10.155
 template <class T>
 class NiPointer {

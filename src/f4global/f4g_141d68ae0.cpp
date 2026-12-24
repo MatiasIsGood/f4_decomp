@@ -2,6 +2,7 @@
 #include "BSFixedString.h"
 #include "BSTSmartPointer_BSConnectPoint_Parent_BSTSmartPointerIntrusiveRefCount.h"
 #include "MemoryManager.h"
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
@@ -10,11 +11,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-class NiExtraData : public NiRefObject
-{
-  public:
-    BSFixedString m_kName;
-};
 class NiObjectNET : public NiRefObject
 {
   public:

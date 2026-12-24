@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140030000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
@@ -176,9 +177,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 }
 
 // src: PC_PDB_2019 NiObject
-class NiObject : public NiRefObject {
-};
-
 // Named data attached to an Ni object.  src: PC_PDB_2019 NiExtraData
 class NiExtraData : public NiObject {
 public:

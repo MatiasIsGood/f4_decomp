@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <new>
@@ -119,7 +120,6 @@ public:
 };
 
 // src: PC_PDB_2019 scene graph prefixes. Unused transform ranges retain their observed extent.
-class NiObject : public NiRefObject {};
 class NiObjectNET : public NiObject
 {
 public:

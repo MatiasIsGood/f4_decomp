@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 #include "NiMatrix3.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
 #include "NiPoint4.h"
@@ -191,11 +192,6 @@ BSResource::ErrorCode Request(const char *apNameText, BSResource::TextureHandle 
                               bool abIsCubeMap, unsigned int auiLoadLevel, unsigned int auiPriority,
                               bool abReplicateCubeMap, bool abIsSRGB, bool aAllowDegrade);
 }
-
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI *GetRTTI() const; // +0x10
-};
 
 class NiAVObject : public NiObject {
 public:

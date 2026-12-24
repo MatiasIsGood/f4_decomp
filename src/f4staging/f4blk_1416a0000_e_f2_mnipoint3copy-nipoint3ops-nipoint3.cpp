@@ -5,6 +5,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
 
@@ -32,10 +33,6 @@ struct AnimationBoneTransform
 {
     NiQuaternion Rotation;
     NiPoint3 Translation;
-};
-
-class NiObject : public NiRefObject
-{
 };
 
 class NiTimeController;

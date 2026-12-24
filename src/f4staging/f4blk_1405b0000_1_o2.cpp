@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 
 // @f4 0x1405b1810
@@ -33,10 +34,6 @@ public:
     const char* QString() const;
 
     const char* m_pData;
-};
-
-class NiObject : public NiRefObject
-{
 };
 
 class NiAVObject : public NiObject

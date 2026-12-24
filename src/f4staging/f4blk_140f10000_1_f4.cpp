@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -713,9 +714,6 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 
 // src: PC_PDB_2019 NiObject
-class NiObject : public NiRefObject {
-};
-
 // src: PC_PDB_2019 NiObjectNET
 class NiObjectNET : public NiObject {
 public:

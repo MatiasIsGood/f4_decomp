@@ -5,6 +5,7 @@
 #include "ActorState.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "NiObject.h"
 #include <windows.h>
 #include <emmintrin.h>
 
@@ -134,12 +135,6 @@ bool FUN_141195110(const ActorState* actorState)
 
 // @f4 0x141195130
 namespace f4m_141195130 {
-class NiObject {
-public:
-    void* vtable;
-    uint64_t refCount;
-};
-
 void FUN_140e8f110(NiObject* object, void* arg);
 
 void FUN_141195130(NiObject* object, void* arg)
