@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
@@ -136,12 +137,6 @@ public:
 
 
 // src: PC_PDB_2019 NiObject (NiRefObject base, no fields)
-
-class NiObject : public NiRefObject {
-
-};
-
-
 
 // src: PC_PDB_2019 NiObjectNET
 

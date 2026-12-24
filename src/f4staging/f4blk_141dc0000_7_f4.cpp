@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "NiObject.h"
 
 // @f4 0x141dc7b90
 namespace f4m_141dc7b90 {
@@ -143,13 +144,6 @@ public:
 
     hkUint8 pad10[0x30 - 0x10];
     hknpBodyId m_bodyId;   // 30
-};
-
-class NiObject
-{
-public:
-    void* vtbl;          // 00
-    hkUint32 uiRefCount; // 08
 };
 
 class bhkCharacterProxy : public NiObject

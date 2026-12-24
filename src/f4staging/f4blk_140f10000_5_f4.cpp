@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 
@@ -35,49 +36,6 @@ class bhkNPCollisionObject;
 struct bhkNiCollisionObject;
 struct bhkRigidBody;
 
-class NiObject : public NiRefObject
-{
-public:
-    virtual ~NiObject();
-    virtual NiRTTI const * GetRTTI() const;
-    virtual NiNode const * IsNode() const;
-    virtual NiNode * IsNode();
-    virtual NiSwitchNode * IsSwitchNode();
-    virtual BSFadeNode * IsFadeNode();
-    virtual BSMultiBoundNode * IsMultiBoundNode();
-    virtual BSGeometry * IsGeometry();
-    virtual NiTriStrips * IsTriStrips();
-    virtual BSTriShape * IsTriShape();
-    virtual BSDynamicTriShape * IsDynamicTriShape();
-    virtual BSSegmentedTriShape * IsSegmentedTriShape();
-    virtual BSSubIndexTriShape * IsSubIndexTriShape();
-    virtual NiGeometry * IsNiGeometry();
-    virtual NiTriBasedGeom * IsNiTriBasedGeom();
-    virtual NiTriShape * IsNiTriShape();
-    virtual NiParticles * IsParticlesGeom();
-    virtual NiParticleSystem * IsParticleSystem();
-    virtual BSLines * IsLinesGeom();
-    virtual NiLight * IsLight();
-    virtual bhkNiCollisionObject * IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject * IsBhkBlendCollisionObject();
-    virtual bhkRigidBody * IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint * IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject * IsbhkNPCollisionObject();
-    virtual NiObject * CreateClone(NiCloningProcess & __formal);
-    virtual void LinkObject(NiStream & __formal);
-    virtual void unresolved_vfunc_28();
-    virtual bool RegisterStreamables(NiStream & stream);
-    virtual void SaveBinary(NiStream & __formal);
-    virtual bool IsEqual(NiObject * pObject);
-    virtual void ProcessClone(NiCloningProcess & kCloning);
-    virtual unsigned int GetBlockAllocationSize() const;
-    virtual void PostLinkObject(NiStream & __formal);
-    virtual NiRTTI const * GetStreamableRTTI() const;
-    virtual void SetGroup(NiObjectGroup * __formal);
-    virtual NiObjectGroup * GetGroup() const;
-    virtual NiControllerManager * IsNiControllerManager();
-    virtual void unresolved_vfunc_39();
-};
 class NiAVObject;
 class TESObjectCELL;
 class NiUpdateData;
@@ -374,49 +332,6 @@ class TESObjectCELL;
 
 // The scene-graph object base. Slots the shared map names carry their names; the rest are unresolved placeholders that
 // only keep the vftable order (40 slots, counted from the game's NiObject vftable 0x142e142c8).
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;   // slot 2
-    virtual void UnresolvedSlot3();
-    virtual void UnresolvedSlot4();
-    virtual void UnresolvedSlot5();
-    virtual void UnresolvedSlot6();
-    virtual void UnresolvedSlot7();
-    virtual void UnresolvedSlot8();
-    virtual void UnresolvedSlot9();
-    virtual void UnresolvedSlot10();
-    virtual void UnresolvedSlot11();
-    virtual void UnresolvedSlot12();
-    virtual void UnresolvedSlot13();
-    virtual void UnresolvedSlot14();
-    virtual void UnresolvedSlot15();
-    virtual void UnresolvedSlot16();
-    virtual void UnresolvedSlot17();
-    virtual void UnresolvedSlot18();
-    virtual void UnresolvedSlot19();
-    virtual void UnresolvedSlot20();
-    virtual void UnresolvedSlot21();
-    virtual void UnresolvedSlot22();
-    virtual void UnresolvedSlot23();
-    virtual void UnresolvedSlot24();
-    virtual void UnresolvedSlot25();
-    virtual void UnresolvedSlot26();
-    virtual void UnresolvedSlot27();
-    virtual void UnresolvedSlot28();
-    virtual bool RegisterStreamables(NiStream& arStream);   // slot 29
-    virtual void SaveBinary(NiStream& arStream);   // slot 30
-    virtual bool IsEqual(NiObject* apObject);   // slot 31
-    virtual void ProcessClone(NiCloningProcess& arCloning);   // slot 32
-    virtual void UnresolvedSlot33();
-    virtual void UnresolvedSlot34();
-    virtual const NiRTTI* GetStreamableRTTI() const;   // slot 35
-    virtual void UnresolvedSlot36();
-    virtual void UnresolvedSlot37();
-    virtual void UnresolvedSlot38();
-    virtual void UnresolvedSlot39();
-};
-
 // A temporary effect placed in a cell. Its new slots in the order of the game's vftable 0x142cfcf68 (Update, SaveGame and
 // LoadGame are named there; the others are the community names for that order). Only the members used here.
 class BSTempEffect : public NiObject

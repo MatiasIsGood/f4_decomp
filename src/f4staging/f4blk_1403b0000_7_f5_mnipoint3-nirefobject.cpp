@@ -3,6 +3,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -75,11 +76,6 @@ public:
 class NiNode : public NiAVObject {
 public:
   NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
-};
-
-class NiObject : public NiRefObject {
-public:
-  ~NiObject() {}
 };
 
 class BSMultiBoundShape : public NiObject {

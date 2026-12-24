@@ -4,6 +4,8 @@
 #include "BSTArray.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
+#include "NiExtraData.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
@@ -25,7 +27,6 @@ class NiAVObject;
 class NiNode;
 class NiTimeController;
 class NiCollisionObject;
-class NiExtraData;
 class NiExtraDataContainer;
 template <class T> class NiTNewInterface;
 
@@ -55,8 +56,6 @@ private:
 };
 
 // src: PC_PDB_2019 layouts
-class NiObject : public NiRefObject {};
-
 class NiObjectNET : public NiObject
 {
 public:
@@ -65,12 +64,6 @@ public:
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer* pExtra;
-};
-
-class NiExtraData : public NiObject
-{
-public:
-    BSFixedString m_kName;
 };
 
 class NiBound

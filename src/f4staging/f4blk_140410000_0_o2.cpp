@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 
 // @f4 0x140410140
@@ -390,12 +391,6 @@ public:
 
 class BSHandleRefObject : public NiRefObject
 {
-};
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
 };
 
 class NiAVObject : public NiObject

@@ -6,6 +6,7 @@
 #include "BSScrapArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NiObject.h"
 
 // @f4 0x141324010
 namespace f4m_141324010 {
@@ -45,12 +46,6 @@ SmartPointer141324010* SmartPointer141324010::FUN_141324010(const SmartPointer14
 
 // @f4 0x141324050
 namespace f4m_141324050 {
-class NiObject {
-public:
-    void* vtable;
-    uint64_t refCount;
-};
-
 void FUN_1412dcc10(NiObject* object1, NiObject* object2);
 
 NiObject* FUN_141324050(NiObject* object1, NiObject* object2)

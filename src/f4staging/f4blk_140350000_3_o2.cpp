@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "BSTSmartPointer_BSConnectPoint_Parent_BSTSmartPointerIntrusiveRefCount.h"
+#include "NiExtraData.h"
 #include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -361,12 +362,6 @@ enum BSVisitControl
 }
 
 // NiExtraData: a named, reference-counted object attached to a scene node  // src: PC_PDB_2019
-class NiExtraData : public NiRefObject
-{
-public:
-    BSFixedString kName;   // 0x10
-};
-
 // NiObjectNET: base class of scene-graph objects holding extra data  // src: PC_PDB_2019
 class NiObjectNET
 {

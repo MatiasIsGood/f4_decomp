@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NiObject.h"
 #include <stddef.h>
 
 // @f4 0x141c39080
@@ -885,14 +886,6 @@ namespace f4m_141c39c70 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (NiBSplineTransformInterpolator); the handles as the NIF format names them (NifTools nif.xml).
 class NiBSplineTransformInterpolator : public NiObject
 {

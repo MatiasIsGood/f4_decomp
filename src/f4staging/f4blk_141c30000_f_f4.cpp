@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NiObject.h"
 
 // @f4 0x141c3f1d0
 namespace f4m_141c3f1d0 {
@@ -16,12 +17,6 @@ public:
 };
 
 // src: RTTI and modding community, reference-counted object base.
-struct NiObject
-{
-    void* vtable;
-    uint32_t referenceCount;
-};
-
 // src: modding community, interpolation time cached by the base class.
 struct NiInterpolator : NiObject
 {

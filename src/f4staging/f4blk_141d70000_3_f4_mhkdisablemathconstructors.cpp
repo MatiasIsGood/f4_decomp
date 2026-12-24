@@ -3,6 +3,7 @@
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <new>
@@ -151,48 +152,6 @@ public:
   void SetSelectiveUpdate(bool bValue) { SetBit(bValue, 0x2); }
   void SetSelectiveUpdateTransforms(bool bValue) { SetBit(bValue, 0x4); }
   void SetSelectiveUpdateRigid(bool bValue) { SetBit(bValue, 0x10); }
-};
-
-class NiObject : public NiRefObject {
-public:
-  virtual void vf02();
-  virtual void vf03();
-  virtual void vf04();
-  virtual void vf05();
-  virtual void vf06();
-  virtual void vf07();
-  virtual void vf08();
-  virtual void vf09();
-  virtual void vf10();
-  virtual void vf11();
-  virtual void vf12();
-  virtual void vf13();
-  virtual void vf14();
-  virtual void vf15();
-  virtual void vf16();
-  virtual void vf17();
-  virtual void vf18();
-  virtual void vf19();
-  virtual void vf20();
-  virtual void vf21();
-  virtual void vf22();
-  virtual void vf23();
-  virtual void vf24();
-  virtual void vf25();
-  virtual void vf26();
-  virtual void vf27();
-  virtual void vf28();
-  virtual void vf29();
-  virtual void vf30();
-  virtual void vf31();
-  virtual void vf32();
-  virtual void vf33();
-  virtual void vf34();
-  virtual void vf35();
-  virtual void vf36();
-  virtual void vf37();
-  virtual void vf38();
-  virtual void vf39();
 };
 
 class NiCollisionObject : public NiObject {

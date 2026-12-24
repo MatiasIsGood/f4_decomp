@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include <new>
@@ -261,10 +262,6 @@ public:
     }
 
     T* m_pObject;
-};
-
-class NiObject : public NiRefObject
-{
 };
 
 class BSOcclusionShape : public NiObject

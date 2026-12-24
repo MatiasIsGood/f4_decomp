@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141cc0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <new>
@@ -8,12 +9,6 @@
 
 // @f4 0x141cc51d0
 namespace f4m_141cc51d0 {
-class NiObject {
-public:
-    virtual ~NiObject();
-    unsigned int refCount;
-};
-
 class BSMultiBoundShape : public NiObject {
 public:
     BSMultiBoundShape();

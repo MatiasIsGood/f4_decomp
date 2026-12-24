@@ -3,12 +3,12 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 
 // @f4 0x141bb3440
 namespace f4m_141bb3440 {
 // src: RTTI
-class NiObject : public NiRefObject {};
 class NiTimeController;
 class NiExtraDataContainer;
 class NiTransform;

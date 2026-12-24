@@ -23,7 +23,6 @@ class NiAVObject;
 struct NiNode;
 struct BSFadeNode;
 struct NiTexture;
-struct NiExtraData;
 struct TESObjectCELL;
 struct TESObjectLAND;
 class TESObjectREFR;
@@ -50,6 +49,7 @@ struct NavMeshObstacleManager;
 extern __declspec(thread) NiAVObject *DAT_146a8c718;
 extern __declspec(thread) TESObjectREFR *DAT_146a8c720;
 
+#include "NiExtraData.h"
 #include "NiPoint3.h"
 #include "NiPoint4.h"
 #include <xmmintrin.h>
@@ -211,10 +211,6 @@ struct NiTexture : NiRefObject
 {
     BSFixedString m_kName;
     unsigned int uiFlags;
-};
-
-struct NiExtraData : NiRefObject
-{
 };
 
 class TESBoundObject

@@ -4,6 +4,8 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
+#include "NiExtraData.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <string.h>
 #include <new>
@@ -24,14 +26,6 @@ public:
     const char* QString() const;
 
     BSStringPool::Entry* pData;
-};
-
-class NiObject : public NiRefObject {
-};
-
-class NiExtraData : public NiObject {
-public:
-    BSFixedString m_kName;
 };
 
 class NiObjectNET : public NiObject {

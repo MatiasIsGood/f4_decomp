@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141d80000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include <intrin.h>
@@ -122,7 +123,6 @@ bool FUN_141d817b0(Object* self, uint16_t flags)
 // @f4 0x141d81840
 namespace f4m_141d81840 {
 class NiAVObject;
-class NiObject : public NiRefObject {};
 class NiCollisionObject : public NiObject {
     NiAVObject* m_pkSceneObject;
 };
@@ -197,10 +197,6 @@ void FUN_141d81880(BhkNpcSelf* self)
 // @f4 0x141d81890
 namespace f4m_141d81890 {
 // src: Gamebryo object hierarchy and scene object accessors.
-class NiObject : public NiRefObject
-{
-};
-
 class NiExtraData : public NiObject
 {
 public:
@@ -400,12 +396,6 @@ public:
 };
 
 // src: RTTI (NiObject)
-class NiObject : public NiRefObject
-{
-public:
-    virtual ~NiObject();
-};
-
 // Gamebryo smart pointer: holds a reference on the object.  src: Gamebryo (NiPointer)
 template <class T>
 class NiPointer

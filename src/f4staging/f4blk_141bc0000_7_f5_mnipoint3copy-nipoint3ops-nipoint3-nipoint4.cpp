@@ -5,6 +5,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiPoint4.h"
 #include "NiPointer.h"
@@ -240,8 +241,6 @@ class BSTHashMapBase : public Traits, public Traits::TableType {};
 
 template <class Key, class Value, template <class, class> class Table = BSTDefaultScatterTable>
 class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, Table<Key, Value> > > {};
-
-class NiObject : public NiRefObject {};
 
 class NiObjectNET : public NiObject {
 public:

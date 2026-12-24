@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NiExtraData.h"
 
 // @f4 0x142845520
 namespace f4m_142845520 {
@@ -123,13 +124,6 @@ unsigned int BSPackedCombinedGeomDataExtra::CountShapes() const
 
 // @f4 0x142845600
 namespace f4m_142845600 {
-class NiExtraData {
-public:
-    void* vtbl;
-    unsigned int m_uiRefCount;
-    void* m_kName;
-};
-
 struct ShapeSource {
     char pad[16];
     unsigned int uiIndexCount;

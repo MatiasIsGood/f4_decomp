@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -173,10 +174,6 @@ class BSTSmartPointer
 {
 public:
     T* object;
-};
-
-class NiObject : public NiRefObject
-{
 };
 
 class NiObjectNET : public NiObject

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "Setting.h"
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -22,13 +23,6 @@ struct MemoryContextScope {
 };
 
 class NiNode;
-
-class NiObject : public NiRefObject {
-public:
-    virtual void* GetRTTI() const;
-    virtual void* GetSlot3();
-    virtual NiNode* IsNode();
-};
 
 class NiNode : public NiObject {};
 class BSTriShape : public NiObject {};

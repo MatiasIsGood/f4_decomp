@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142850000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 
@@ -73,16 +74,6 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {};
 namespace DirectX {
 struct __declspec(align(16)) XMFLOAT4X4A { float m[4][4]; }; // projection matrix
 }
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-    virtual NiSwitchNode* IsSwitchNode();
-    virtual BSFadeNode* IsFadeNode();
-};
 
 class NiObjectNET : public NiObject
 {

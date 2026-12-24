@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
@@ -39,8 +40,6 @@ class NiNode;
 class NiExtraDataContainer;
 class NiTimeController;
 class NiCollisionObject;
-
-class NiObject : public NiRefObject {};
 
 class NiObjectNET : public NiObject {
     BSFixedString m_kName;

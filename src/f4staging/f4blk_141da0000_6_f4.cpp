@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -120,11 +121,6 @@ template <class K> struct ClothSet {
   };
 };
 
-class NiExtraData {
-public:
-  virtual ~NiExtraData();
-  char pad08[0x10];
-};
 class BSClothExtraData : public NiExtraData {
 public:
   ClothArray<hkRefPtr<hclClothData> > ClothDataA;   // 18

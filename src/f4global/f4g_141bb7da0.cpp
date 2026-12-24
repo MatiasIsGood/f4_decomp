@@ -4,6 +4,7 @@
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiPoint4.h"
@@ -68,11 +69,6 @@ class NiTFlags
 {
 public:
     TFlags m_uFlags;
-};
-
-class NiObject : public NiRefObject
-{
-public:
 };
 
 class NiObjectNET : public NiObject

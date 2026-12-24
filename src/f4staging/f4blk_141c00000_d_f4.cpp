@@ -4,6 +4,7 @@
 #include <new>
 #include <stdlib.h>
 #include <string.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 
 // @f4 0x141c0d120
@@ -62,9 +63,6 @@ public:
     T* operator->() const { return m_pObject; }
 
     T* m_pObject;
-};
-
-class NiObject : public NiRefObject {
 };
 
 class NiObjectNET : public NiObject {
@@ -497,9 +495,6 @@ public:
     T* m_pObject;
 };
 
-class NiObject : public NiRefObject {
-};
-
 class NiObjectNET : public NiObject {
 public:
     const BSFixedString& GetName() const { return m_kName; }
@@ -882,9 +877,6 @@ public:
     T* operator->() const { return m_pObject; }
 
     T* m_pObject;
-};
-
-class NiObject : public NiRefObject {
 };
 
 class NiControllerManager;

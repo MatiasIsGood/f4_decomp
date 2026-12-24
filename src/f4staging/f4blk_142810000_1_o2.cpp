@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NiObject.h"
 #include "NiPointer_NiTexture.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
@@ -30,8 +31,6 @@ class NiPointer {
 };
 
 // src: modding community (scene object layouts)
-class NiObject : public NiRefObject {};
-
 class NiObjectNET : public NiObject {
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;

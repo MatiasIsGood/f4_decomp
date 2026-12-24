@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <new>
 #include "BSTArray.h"
+#include "NiObject.h"
 #include <stdlib.h>
 
 // @f4 0x141cc62b0
@@ -167,7 +168,6 @@ public:
     }
     void* Allocate(uint64_t, unsigned int, bool);
 };
-class NiObject { public: virtual ~NiObject(); uint64_t refCount; };
 class NiExtraData : public NiObject {
 public:
     NiExtraData();
@@ -215,16 +215,6 @@ void FUN_141b10fd0(void* allocator);
 void FUN_141b966c0(void* extraData, const void* name);
 
 extern const char DAT_146098d88;
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-private:
-    uint32_t m_uiRefCount;  // 0x08
-    uint32_t m_uiPad;
-};
 
 class NiExtraData : public NiObject
 {

@@ -6,6 +6,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NiExtraData.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
@@ -89,11 +90,6 @@ class CFilter {
     };
     CFilter() : uiFilter(0) {}
     explicit CFilter(unsigned int auiFilter) : uiFilter(auiFilter) {}
-};
-
-class NiExtraData : public NiRefObject {
-  public:
-    BSFixedString m_kName;
 };
 
 class NiIntegerExtraData : public NiExtraData {

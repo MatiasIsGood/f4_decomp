@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -755,14 +756,6 @@ namespace f4m_141cfd950 {
 
 
 // Private stand-ins until include/ has the types.
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 class NiPoint3;
 
 // src: RTTI (NiPSysData)

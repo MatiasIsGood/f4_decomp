@@ -5,6 +5,8 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "NiExtraData.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -303,7 +305,6 @@ class BSFogProperty;
 class NiAVObject;
 class NiCamera;
 class NiCollisionObject;
-class NiExtraData;
 class NiExtraDataContainer;
 class NiLight;
 class NiNode;
@@ -354,52 +355,6 @@ private:
 };
 
 // The unused virtual slots preserve the inherited positions of the calls below.
-class NiObject : public NiRefObject {
-public:
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual BSMultiBoundNode* IsMultiBoundNode();
-    virtual void slot_08();
-    virtual void slot_09();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
-    virtual void slot_16();
-    virtual void slot_17();
-    virtual void slot_18();
-    virtual void slot_19();
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void slot_22();
-    virtual void slot_23();
-    virtual void slot_24();
-    virtual void slot_25();
-    virtual void slot_26();
-    virtual void slot_27();
-    virtual void slot_28();
-    virtual void slot_29();
-    virtual void slot_30();
-    virtual void slot_31();
-    virtual void slot_32();
-    virtual void slot_33();
-    virtual void slot_34();
-    virtual void slot_35();
-    virtual void slot_36();
-    virtual void slot_37();
-    virtual void slot_38();
-    virtual void slot_39();
-};
-
-class NiExtraData : public NiObject {
-    BSFixedString m_kName;
-};
-
 class NiObjectNET : public NiObject {
 public:
     NiExtraData* GetExtraData(const BSFixedString& name) const;

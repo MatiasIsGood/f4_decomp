@@ -14,6 +14,7 @@ public:
 #include "AIProcess.h"
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 
@@ -123,16 +124,6 @@ class NiExtraData;
 class NiTimeController;
 class NiNode;
 class BSFadeNode;
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual void GetRTTI_stub();
-    virtual void CreateClone_stub();
-    virtual NiNode* IsNode();
-    virtual void IsSwitchNode_stub();
-    virtual BSFadeNode* IsFadeNode();
-};
 
 class NiObjectNET : public NiObject
 {

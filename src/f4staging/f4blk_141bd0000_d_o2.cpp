@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 
@@ -12,11 +13,6 @@ class NiRTTI;
 class NiTimeController;
 class NiCollisionObject;
 class NiExtraDataContainer;
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
 template <class T> class NiPointer {
 public:
     operator T*() const { return m_pObject; }
@@ -251,14 +247,6 @@ public:
 // Virtual order from the game's NiObject vftable: GetRTTI at slot 2, the
 // IsNode overload group at slots 3-4 (const first in the table).
 // src: PC_PDB_2019 NiObject::IsNode 0x140037620 (returns 0) and NiNode::IsNode 0x14018b390 (returns this)
-class NiObject : public NiRefObject
-{
-public:
-    virtual const NiRTTI* GetRTTI() const;
-    virtual NiNode* IsNode();
-    virtual const NiNode* IsNode() const;
-};
-
 class NiObjectNET : public NiObject
 {
 public:

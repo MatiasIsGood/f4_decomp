@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
@@ -183,13 +184,6 @@ public:
 
     bhkCharacterProxy* pOwner;   // 0x130
     bool bFlag;                  // 0x138
-};
-
-class NiObject {
-public:
-    virtual ~NiObject();
-
-    unsigned int uiRefCount;   // 0x08
 };
 
 class bhkCharacterProxy : public NiObject {

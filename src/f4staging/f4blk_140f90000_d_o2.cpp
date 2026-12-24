@@ -6,6 +6,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiObject.h"
 
 // @f4 0x140f9d070
 namespace f4m_140f9d070 {
@@ -382,7 +383,6 @@ private:
     long refCount;
 };
 
-class NiObject : public NiRefObject {};
 class bhkPhysicsSystem : public NiObject {};
 
 template <class T> class NiPointer {

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "NiExtraData.h"
 
 // @f4 0x1402b3020
 namespace f4m_1402b3020 {
@@ -353,13 +354,6 @@ struct DismemberGeometryPair {
 };
 
 // src: PDB 1.10.155
-struct NiExtraData {
-    void* vtable;
-    uint32_t refCount;
-    uint32_t pad0C;
-    BSFixedString m_kName;
-};
-
 // BSDismember::BSShaderDismembermentExtraData: the hit blades of a severed shape.
 // src: PDB 1.10.155
 struct BSShaderDismembermentExtraData : NiExtraData {

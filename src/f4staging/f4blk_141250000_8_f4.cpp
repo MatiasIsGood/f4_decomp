@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSHandleRefObject.h"
+#include "NiObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
@@ -920,10 +921,6 @@ public:
     T* operator->() const { return m_pObject; }
 private:
     T* m_pObject;
-};
-
-class NiObject : public NiRefObject
-{
 };
 
 class NiTexture : public NiObject

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <new>
 
@@ -420,11 +421,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
-class NiObject : public NiRefObject {
-public:
-    virtual void LoadBinary(NiStream& stream);
-};
-
 // src: PC_PDB_2019 (class name)
 class NiExtraData : public NiObject {
 public:
@@ -496,13 +492,6 @@ struct MemoryContextScope {
 };
 
 // The base of Gamebryo's streamable objects: a vtable and a reference count.  src: RTTI
-class NiObject {
-public:
-    virtual ~NiObject();
-protected:
-    uint32_t refCount;
-};
-
 // src: RTTI
 class NiExtraData : public NiObject {
 public:

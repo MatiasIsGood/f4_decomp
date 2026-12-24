@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <string.h>
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiMatrix3.h"
 #include "NiPoint3A.h"
@@ -139,10 +140,6 @@ class __declspec(align(16)) NiMatrix3
 {
 public:
     NiPoint4 m_pEntry[3];
-};
-
-class NiObject : public NiRefObject
-{
 };
 
 // src: PC_PDB_2019 (class NiPlane, 16 bytes)

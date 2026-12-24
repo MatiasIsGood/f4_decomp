@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 
 // @f4 0x141c3b000
@@ -1145,10 +1146,6 @@ namespace f4m_141c3bf80 {
 
 void* NiMalloc(size_t stSizeInBytes);
 void NiFree(void* pvMem);
-
-class NiObject : public NiRefObject
-{
-};
 
 class NiSequence : public NiObject
 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1428b0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include "Setting.h"
@@ -164,20 +165,6 @@ public:
 
 private:
     MEM_CONTEXT previousContext;
-};
-
-class NiObject : public NiRefObject
-{
-public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 class NiCloningProcess;

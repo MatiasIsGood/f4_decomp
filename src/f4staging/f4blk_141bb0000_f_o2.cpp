@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <stdint.h>
 #include <string.h>
@@ -11,13 +12,6 @@ namespace f4m_141bbf050 {
 // NiTLargeArray<NiPointer<NiObject>, NiTNewInterface<NiPointer<NiObject>>>::SetAt
 // src: PC_PDB_2019 0x141bbf050
 // src: New Vegas twin NiTLargeArray::SetAt (fnv_decomp gamebryo2.2/corelibs/nimain/nistream.cpp), CC0
-
-class NiObject : public NiRefObject
-{
-public:
-	void IncRefCount() { _InterlockedIncrement((long*)&m_uiRefCount); }
-	void DecRefCount() { unsigned int uiCount = _InterlockedDecrement((long*)&m_uiRefCount); if (!uiCount) DeleteThis(); }
-};
 
 template <class T>
 class NiPointer

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
@@ -54,9 +55,6 @@ struct NiTransform {
 class NiTimeController;
 class NiExtraData;
 class NiNode;
-
-class NiObject : public NiRefObject {
-};
 
 class NiObjectNET : public NiObject {
 public:

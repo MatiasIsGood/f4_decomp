@@ -5,6 +5,8 @@
 #include "BSReadWriteLock.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
 #include "BSTArray_inst.h"
+#include "NiExtraData.h"
+#include "NiObject.h"
 #include "NiPoint3A.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
@@ -60,16 +62,6 @@ class NiTimeController;
 class bhkNPCollisionObject;
 class bhkWorld;
 struct bhkIAddToWorld;
-
-class NiObject : public NiRefObject // src: PC_PDB_2019 bhkWorld base
-{
-};
-
-class NiExtraData : public NiObject // src: reasoned from named extra data base
-{
-public:
-    BSFixedString m_kName;
-};
 
 class NiObjectNET : public NiObject // src: PC_PDB_2019 NiAVObject base
 {
@@ -387,17 +379,9 @@ bool FUN_141d70e90(Object* object,int value,bool recurse,bool force,bool option)
 // @f4 0x141d70f30
 namespace f4m_141d70f30 {
 struct NiRTTI;
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
 class NiObjectNET : public NiObject {};
 class NiAVObject : public NiObjectNET {};
 
-class NiExtraData : public NiObject {
-public:
-    BSFixedString name;
-};
 class NiIntegerExtraData : public NiExtraData {
 public:
     int value;

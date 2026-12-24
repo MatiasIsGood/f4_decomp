@@ -10,6 +10,7 @@
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
 #include "BSUntypedPointerHandle_21_5.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -195,12 +196,6 @@ public:
 };
 
 // src: PDB 1.10.155 (base, the destructor, the size, 0x10)
-class NiObject : public NiRefObject
-{
-public:
-    virtual ~NiObject();
-};
-
 // src: PDB 1.10.155 (base, GetName, members at their offsets, the size, 0x28)
 class NiObjectNET : public NiObject
 {

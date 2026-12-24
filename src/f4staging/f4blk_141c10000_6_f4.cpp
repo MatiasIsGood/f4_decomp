@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c10000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiExtraData.h"
 #include <intrin.h>
 #include <stddef.h>
 #include <stdlib.h>
@@ -171,7 +172,6 @@ public:
     }
 };
 
-class NiExtraData;
 
 // src: PDB 1.10.155 (base, GetExtraData)
 class NiObjectNET : public NiObject
@@ -181,12 +181,6 @@ public:
 };
 
 // src: PDB 1.10.155 (base)
-class NiExtraData : public NiObject
-{
-private:
-    uint8_t unknown008[0x10];
-};
-
 // src: PDB 1.10.155 (base, member, GetValue)
 class NiStringExtraData : public NiExtraData
 {

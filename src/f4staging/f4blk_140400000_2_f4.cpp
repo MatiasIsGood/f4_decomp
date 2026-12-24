@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -50,7 +51,6 @@ private:
     T* m_pObject;
 };
 
-class NiObject : public NiRefObject {};
 class NiTimeController;
 class NiExtraDataContainer;
 class NiNode;

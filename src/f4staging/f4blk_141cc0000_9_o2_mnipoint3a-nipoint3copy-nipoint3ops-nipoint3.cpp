@@ -6,6 +6,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
+#include "NiObject.h"
 #include "NiPoint2.h"
 #include "NiRefObject.h"
 
@@ -19,8 +20,6 @@ namespace f4m_141cc9d20 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
-
-class NiObject : public NiRefObject {};
 
 class NiPlane {
 public:

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 
 // @f4 0x141ce6000
@@ -589,10 +590,6 @@ namespace BSResource
 }
 
 // src: RTTI
-class NiObject : public NiRefObject
-{
-};
-
 // src: RTTI; field offsets from public modding-community layouts, field names reasoned
 class NiTexture : public NiObject
 {

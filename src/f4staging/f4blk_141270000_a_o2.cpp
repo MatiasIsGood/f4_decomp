@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
+#include "NiObject.h"
 #include <stdlib.h>
 #include <type_traits>
 
@@ -781,7 +782,6 @@ private:
 };
 
 // src: RTTI and modding community
-class NiObject : public NiRefObject {};
 class NiObjectNET : public NiObject {};
 class NiAVObject : public NiObjectNET {};
 class NiNode : public NiAVObject {};

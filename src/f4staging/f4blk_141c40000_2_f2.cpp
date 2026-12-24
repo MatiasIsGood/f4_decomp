@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c40000_2_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include <math.h>
 #include "NiRefObject.h"
@@ -455,14 +456,6 @@ namespace f4m_141c42fd0 {
 
 
 extern NiPoint3 DAT_14384aa60;   // the point that marks an interpolator's value as invalid
-
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
 
 // src: RTTI (NiPosData)
 class NiPosData : public NiObject

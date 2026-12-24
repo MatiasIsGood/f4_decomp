@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSTArray.h"
+#include "NiExtraData.h"
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
@@ -250,13 +251,6 @@ extern "C" {
     void FUN_141b96400(void* self, void* stream);
     void FUN_141b8f960(void* param1, void* param2);
 }
-
-struct NiExtraData {
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    void* data_field;
-};
 
 void FUN_141cff5e0(NiExtraData* self, void* stream) {
     FUN_141b96400(self, stream);

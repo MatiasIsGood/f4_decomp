@@ -13,6 +13,7 @@
 #include "BSTEventSource.h"
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
+#include "NiExtraData.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
@@ -538,10 +539,6 @@ public:
     hkPadSpu<float> m_invDeltaTime;
 };
 
-class NiExtraData : public NiObject {
-public:
-    BSFixedString kName;
-};
 class BSBound : public NiExtraData {
 public:
     NiPoint3 Center;

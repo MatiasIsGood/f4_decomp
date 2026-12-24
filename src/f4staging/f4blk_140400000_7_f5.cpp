@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "NiExtraData.h"
 #include "NiPoint3.h"
 #include "havok_base.h"
 #include "BSFixedString.h"
@@ -152,10 +153,6 @@ struct bhkWorld
 {
     char state[0x60];
     hknpBSWorld* world;
-};
-class NiExtraData : public EngineAllocated
-{
-    char state[24];
 };
 struct BSXFlags : NiExtraData
 {

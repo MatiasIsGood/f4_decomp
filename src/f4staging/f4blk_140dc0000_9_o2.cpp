@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
@@ -404,14 +405,6 @@ public:
 };
 
 // src: RTTI and modding community
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    uint32_t m_uiRefCount;
-};
-
 // src: modding community
 class NiObjectNET : public NiObject
 {

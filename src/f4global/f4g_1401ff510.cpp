@@ -1,5 +1,6 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -216,10 +217,6 @@ public:
 };
 
 class NiExtraData;
-
-class NiObject : public NiRefObject
-{
-};
 
 class NiObjectNET : public NiObject
 {

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 
 // @f4 0x140c757c0
@@ -22,14 +23,6 @@ namespace f4m_140c757c0 {
 class NiAVObject;
 
 // src: RTTI (NiObject)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (ReferenceEffect; base BSTempEffect)
 class ReferenceEffect : public NiObject
 {
@@ -66,14 +59,6 @@ namespace f4m_140c757e0 {
 class NiAVObject;
 
 // src: RTTI (NiObject)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (ReferenceEffect; base BSTempEffect)
 class ReferenceEffect : public NiObject
 {

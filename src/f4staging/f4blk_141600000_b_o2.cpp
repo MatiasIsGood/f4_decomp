@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
+#include "NiObject.h"
 
 // @f4 0x14160b4e0
 namespace f4m_14160b4e0 {
@@ -335,12 +336,6 @@ void* FUN_14160bf10(void* apArg1)
 
 // @f4 0x14160bf80
 namespace f4m_14160bf80 {
-class NiObject {
-public:
-    void* vtable;
-    uint64_t refCount;
-};
-
 void FUN_141b41d70(NiObject* object1, NiObject* object2);
 
 NiObject* FUN_14160bf80(NiObject* object1, NiObject* object2)

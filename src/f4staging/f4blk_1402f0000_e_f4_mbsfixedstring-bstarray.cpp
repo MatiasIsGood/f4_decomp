@@ -9,6 +9,7 @@
 #include "BSReadWriteLock.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "NiExtraData.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
@@ -110,7 +111,6 @@ public:
     virtual void unknown1c8();
 };
 
-class NiExtraData;
 class NiExtraDataContainer;
 struct CreateBSXFlags;
 
@@ -223,12 +223,6 @@ public:
 
     template <class U>
     unsigned int Add(U aItem);
-};
-
-class NiExtraData : public NiObject
-{
-public:
-    BSFixedString m_kName;   // 0x10
 };
 
 // The extra data the root's flags live in.

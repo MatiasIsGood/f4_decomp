@@ -3,6 +3,7 @@
 // NiTexture; PDB function facts of BSResource::StreamBase::IncRef / DecRef; shared MemoryManager.h, NiRefObject.h.
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <string.h>
@@ -115,14 +116,6 @@ public:
 };
 
 // src: PC_PDB_2019 NiObject (base NiRefObject, 0x10 bytes)
-class NiObject : public NiRefObject {
-protected:
-    NiObject();   // src: map (exe symbol name, protected)
-public:
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }   // src: reasoned (heap allocation through the memory manager)
-    static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }   // src: reasoned
-};
-
 namespace BSGraphics { class Texture; }
 
 // src: PC_PDB_2019 NiTexture (size 0x48)

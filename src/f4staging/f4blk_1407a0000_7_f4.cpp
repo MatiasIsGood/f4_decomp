@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <new>
+#include "NiExtraData.h"
 #include "Setting.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -620,7 +621,6 @@ class NiCloningProcess;
 class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
-class NiExtraData;
 struct NiUpdateData;
 
 class BSFixedString
@@ -695,11 +695,6 @@ private:
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer* m_pExtraData;
-};
-
-class NiExtraData : public NiObject
-{
-    BSFixedString m_kName;
 };
 
 class NiIntegerExtraData : public NiExtraData

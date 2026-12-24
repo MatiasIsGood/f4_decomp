@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c10000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include <intrin.h>
 #include <stdint.h>
 
@@ -145,13 +146,6 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
-class NiObject {
-public:
-    virtual ~NiObject();
-
-    uint32_t m_uiRefCount;
-};
-
 // src: PC_PDB_2019 (class layout)
 class NiControllerSequence : public NiObject {
 public:

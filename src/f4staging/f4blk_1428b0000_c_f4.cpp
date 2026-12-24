@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1428b0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 
 // @f4 0x1428bcdf0
@@ -31,8 +32,6 @@ public:
 private:
     unsigned int previous;
 };
-
-class NiObject : public NiRefObject {};
 
 template<class Storage> struct NiTFlags {
     Storage bits;

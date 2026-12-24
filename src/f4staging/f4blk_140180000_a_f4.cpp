@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 
@@ -140,7 +141,6 @@ public:
         if (newRefCount == 0) DeleteThis();
     }
 };
-class NiObject : public NiRefObject {};
 template<class T> class NiPointer {
 public:
     T* pObject;

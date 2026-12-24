@@ -3,6 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "Setting.h"
@@ -74,10 +75,6 @@ public:
 
 extern const NiPoint3 DAT_145c08da0;   // all-zero point
 extern const NiMatrix3 DAT_143848810;  // identity rotation
-
-class NiObject : public NiRefObject
-{
-};
 
 class BSMultiBoundShape : public NiObject
 {

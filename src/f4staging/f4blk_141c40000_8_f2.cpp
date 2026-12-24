@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c40000_8_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 
 // @f4 0x141c48540
@@ -36,13 +37,6 @@ bool FUN_141c48540(BSGrabIKNote* pThis, NiObject* apObject)
 namespace f4m_141c48d10 {
 // src: PC_PDB_2019 0x141c48d10
 
-class NiObject;
-
-class NiObject : public NiRefObject
-{
-public:
-    virtual bool IsEqual(NiObject* apObject);
-};
 
 // An animation note: its type and the time it fires at.
 class BSAnimNote : public NiObject

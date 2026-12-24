@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include <math.h>
 
@@ -163,49 +164,6 @@ struct NiRTTI
 };
 
 // src: PC_PDB_2019 NiObject
-class NiObject : public NiRefObject
-{
-  public:
-    virtual const NiRTTI *GetRTTI() const;
-    virtual NiNode *IsNode();
-    virtual const NiNode *IsNode() const;
-    virtual NiSwitchNode *IsSwitchNode();
-    virtual BSFadeNode *IsFadeNode();
-    virtual BSMultiBoundNode *IsMultiBoundNode();
-    virtual BSGeometry *IsGeometry();
-    virtual NiTriStrips *IsTriStrips();
-    virtual BSTriShape *IsTriShape();
-    virtual BSDynamicTriShape *IsDynamicTriShape();
-    virtual BSSegmentedTriShape *IsSegmentedTriShape();
-    virtual BSSubIndexTriShape *IsSubIndexTriShape();
-    virtual NiGeometry *IsNiGeometry();
-    virtual NiTriBasedGeom *IsNiTriBasedGeom();
-    virtual NiTriShape *IsNiTriShape();
-    virtual NiParticles *IsParticlesGeom();
-    virtual NiParticleSystem *IsParticleSystem();
-    virtual BSLines *IsLinesGeom();
-    virtual NiLight *IsLight();
-    virtual bhkNiCollisionObject *IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject *IsBhkBlendCollisionObject();
-    virtual bhkRigidBody *IsBhkRigidBody();
-    virtual bhkLimitedHingeConstraint *IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject *IsbhkNPCollisionObject();
-    virtual NiObject *CreateClone(NiCloningProcess &);
-    virtual void LoadBinary(NiStream &);
-    virtual void LinkObject(NiStream &);
-    virtual bool RegisterStreamables(NiStream &);
-    virtual void SaveBinary(NiStream &);
-    virtual bool IsEqual(NiObject *);
-    virtual void ProcessClone(NiCloningProcess &);
-    virtual void PostLinkObject(NiStream &);
-    virtual bool StreamCanSkip();
-    virtual const NiRTTI *GetStreamableRTTI();
-    virtual unsigned int GetBlockAllocationSize() const;
-    virtual NiObjectGroup *GetGroup() const;
-    virtual void SetGroup(NiObjectGroup *);
-    virtual NiControllerManager *IsNiControllerManager();
-};
-
 class NiColorA;
 class IRendererResourceManager;
 namespace BSRandom

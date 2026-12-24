@@ -7,6 +7,7 @@
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "NiObject.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "BSTArray.h"
@@ -273,18 +274,6 @@ class TESObjectCELL {
 };
 
 class BSTriShape;
-class NiObject : public NiRefObject {
-  public:
-    virtual void ObjectVirtual2();
-    virtual void ObjectVirtual3();
-    virtual void ObjectVirtual4();
-    virtual void ObjectVirtual5();
-    virtual void ObjectVirtual6();
-    virtual void ObjectVirtual7();
-    virtual void ObjectVirtual8();
-    virtual void ObjectVirtual9();
-    virtual BSTriShape *IsTriShape();
-};
 class NiObjectNET : public NiObject {};
 class NiAVObject : public NiObjectNET {};
 class NiNode : public NiAVObject {};

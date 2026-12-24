@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141b90000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include <stddef.h>
 #include <string.h>
 #include <intrin.h>
@@ -217,14 +218,6 @@ void FUN_141b9e210(BSGeometrySegmentData *data, unsigned groups,
 
 // @f4 0x141b9e4d0
 namespace f4m_141b9e4d0 {
-class NiObject {
-public:
-    virtual ~NiObject();
-
-private:
-    uint32_t referenceCount;
-};
-
 class MemoryManager {
 public:
     static MemoryManager* GetSingleton();

@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "NiExtraData.h"
 #include <float.h>
 
 // @f4 0x141e165c0
@@ -40,19 +41,11 @@ public:
 
 template <class T> class BSTSmartPointer { public: T* pObject; };
 
-class NiExtraData;
 class NiObjectNET {
 public:
     NiExtraData* GetExtraData(const BSFixedString& arName) const;
 };
 class NiAVObject : public NiObjectNET {};
-
-class NiExtraData {
-public:
-    virtual ~NiExtraData();
-    uint32_t uiRefCount;   // 08
-    BSFixedString kName;   // 10
-};
 
 namespace BSConnectPoint {
 class Parent;

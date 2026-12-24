@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include <new>
 #include "BSSpinLock.h"
+#include "NiExtraData.h"
 
 // @f4 0x140693010
 namespace f4m_140693010 {
@@ -187,7 +188,6 @@ int FUN_140693560(Target** slot)
 
 // @f4 0x140693580
 namespace f4m_140693580 {
-class NiExtraData {};
 class BSGeometry;
 
 class NiObjectNET {

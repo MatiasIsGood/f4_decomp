@@ -6,6 +6,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiPoint3A.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
@@ -76,7 +77,6 @@ class NiUpdateData {
     NiCamera* camera;
     unsigned int flags, renderObjects, fadeNodeDepth;
 };
-class NiObject : public NiRefObject {};
 class NiObjectNET : public NiObject {
   public:
     BSFixedString name;

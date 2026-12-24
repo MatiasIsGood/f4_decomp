@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -27,7 +28,6 @@ private:
     volatile long m_uiRefCount;
 };
 
-class NiObject : public NiRefObject {};
 class NiObjectNET : public NiObject {};
 class NiAVObject : public NiObjectNET {};
 class NiParticleSystem;
@@ -357,7 +357,6 @@ namespace f4m_141c7f730 {
 // ProcessClone (vtable slot 32): the clone takes the
 // cloned field object when one was made, else keeps the original one.
 
-struct NiObject;
 
 void FUN_141b10830(uint32_t* out, uint64_t value, uint32_t seed);
 void FUN_141c65080(NiObject* self, void* cloning);

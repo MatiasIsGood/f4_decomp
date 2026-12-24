@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "NiObject.h"
 #include <intrin.h>
 
 // @f4 0x141cf5700
@@ -23,13 +24,6 @@ public:
     NiPointer() : pObject(0) {}
 
     T* pObject;
-};
-
-class NiObject {
-public:
-    virtual ~NiObject();
-
-    uint32_t m_uiRefCount;
 };
 
 class NiTimeController : public NiObject {

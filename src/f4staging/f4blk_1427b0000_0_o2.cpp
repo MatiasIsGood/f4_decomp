@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
 #include "NiPoint3.h"
@@ -272,8 +273,6 @@ class NiTFlags
 public:
     T uiUnknown00;  // meaning unknown
 };
-
-class NiObject : public NiRefObject {};
 
 class NiObjectNET : public NiObject
 {

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <new>
+#include "NiExtraData.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
@@ -353,15 +354,6 @@ public:
 
 private:
     char const* data;
-};
-
-class NiExtraData {
-public:
-    virtual ~NiExtraData();
-
-private:
-    unsigned int refCount;
-    BSFixedString name;
 };
 
 namespace BSConnectPoint {

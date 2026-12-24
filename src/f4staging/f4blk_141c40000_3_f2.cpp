@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include <intrin.h>
+#include "NiObject.h"
 #include "NiRefObject.h"
 
 // @f4 0x141c43010
@@ -277,10 +278,6 @@ public:
                               unsigned int& uiLastIdx, unsigned char ucSize);
 };
 
-class NiObject : public NiRefObject
-{
-};
-
 class NiObjectNET;
 
 template <class T> class NiPointer
@@ -482,10 +479,6 @@ private:
 };
 
 // src: PDB 1.10.155 (base)
-class NiObject : public NiRefObject
-{
-};
-
 // src: PDB 1.10.155 (member, KeyType)
 class NiAnimationKey
 {

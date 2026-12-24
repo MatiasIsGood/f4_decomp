@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
+#include "NiObject.h"
 #include <intrin.h>
 #include <xmmintrin.h>
 
@@ -128,7 +129,6 @@ public:
     T* m_pObject;
 };
 namespace BSStringPool { class Entry; }
-class NiObject : public NiRefObject {};
 class NiObjectNET : public NiObject
 {
 public:

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include <stddef.h>
 #include <new>
 
@@ -442,14 +443,6 @@ namespace f4m_141bb5630 {
 
 // Private stand-ins until include/ has the types.
 // src: RTTI (NiObject)
-class NiObject
-{
-public:
-    virtual ~NiObject();
-
-    unsigned char unknown008[0x8];
-};
-
 // src: RTTI (NiExtraData); name after CommonLibF4 NiExtraData.h
 class NiExtraData : public NiObject
 {

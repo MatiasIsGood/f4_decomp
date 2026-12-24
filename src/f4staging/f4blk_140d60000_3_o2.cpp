@@ -4,6 +4,7 @@
 #include <emmintrin.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
 #include <stdint.h>
@@ -142,7 +143,6 @@ enum ForEachResult
 }
 
 // src: RTTI
-class NiObject : public NiRefObject {};
 // src: RTTI
 class NiAVObject : public NiObject {};
 // src: RTTI

@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include <new>
@@ -1071,7 +1072,6 @@ public:
     T Value;
 };
 
-class NiObject;
 class NiNode;
 class NiSwitchNode;
 class BSFadeNode;
@@ -1104,50 +1104,6 @@ class BSShaderData;
 class BSShaderProperty;
 
 // src: PDB 1.10.155 (virtual slots 2 to 39)
-class NiObject : public NiRefObject
-{
-public:
-    virtual void DeleteThis();
-    virtual const NiRTTI* GetRTTI() const;
-    virtual const NiNode* IsNode() const;
-    virtual NiNode* IsNode();
-    virtual NiSwitchNode* IsSwitchNode() const;
-    virtual BSFadeNode* IsFadeNode() const;
-    virtual BSMultiBoundNode* IsMultiBoundNode() const;
-    virtual BSGeometry* IsGeometry() const;
-    virtual NiTriStrips* IsTriStrips() const;
-    virtual BSTriShape* IsTriShape() const;
-    virtual BSDynamicTriShape* IsDynamicTriShape() const;
-    virtual BSSegmentedTriShape* IsSegmentedTriShape() const;
-    virtual BSSubIndexTriShape* IsSubIndexTriShape() const;
-    virtual NiGeometry* IsNiGeometry() const;
-    virtual NiTriBasedGeom* IsNiTriBasedGeom() const;
-    virtual NiTriShape* IsNiTriShape() const;
-    virtual NiParticles* IsParticlesGeom() const;
-    virtual NiParticleSystem* IsParticleSystem() const;
-    virtual BSLines* IsLinesGeom() const;
-    virtual NiLight* IsLight() const;
-    virtual bhkNiCollisionObject* IsBhkNiCollisionObject() const;
-    virtual bhkBlendCollisionObject* IsbhkBlendCollisionObject() const;
-    virtual bhkRigidBody* IsbhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint* IsbhkLimitedHingeConstraint() const;
-    virtual bhkNPCollisionObject* IsbhkNPCollisionObject() const;
-    virtual NiObject* CreateClone(NiCloningProcess&);
-    virtual void LoadBinary(NiStream&);
-    virtual void LinkObject(NiStream&);
-    virtual bool RegisterStreamables(NiStream&);
-    virtual void SaveBinary(NiStream&);
-    virtual bool IsEqual(NiObject*);
-    virtual void ProcessClone(NiCloningProcess&);
-    virtual void PostLinkObject(NiStream&);
-    virtual bool StreamCanSkip() const;
-    virtual const NiRTTI* GetStreamableRTTI() const;
-    virtual unsigned int GetBlockAllocationSize() const;
-    virtual NiObjectGroup* GetGroup() const;
-    virtual void SetGroup(NiObjectGroup*);
-    virtual NiControllerManager* IsNiControllerManager() const;
-};
-
 // src: PDB 1.10.155 (enumerators)
 class BSShaderProperty
 {

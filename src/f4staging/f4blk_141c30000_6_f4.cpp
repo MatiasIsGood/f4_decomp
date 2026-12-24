@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c30000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include <new>
 #include <cfloat>
 
@@ -45,12 +46,6 @@ public:
 
 private:
     uint32_t uiPrevious;
-};
-
-class NiObject {
-public:
-    virtual ~NiObject();
-    void* pUnknown08;
 };
 
 class NiBSplineData;
@@ -119,11 +114,6 @@ private:
     unsigned int previous;
 };
 
-class NiObject {
-public:
-    virtual ~NiObject();
-    unsigned int refCount;
-};
 class NiBSplineData;
 class NiBSplineBasisData;
 class NiBSplineColorInterpolator : public NiObject {

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #include "f4_common.h"
 #include "BSTArray_inst.h"
+#include "NiObject.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include <type_traits>
@@ -125,10 +126,6 @@ public:
     }
 
     long m_uiRefCount;
-};
-
-class NiObject : public NiRefObject
-{
 };
 
 class NiAVObject : public NiObject

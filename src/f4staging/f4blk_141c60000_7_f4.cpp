@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141c60000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiObject.h"
 #include <intrin.h>
 #include <new>
 
@@ -136,11 +137,6 @@ private:
     unsigned int previous;
 };
 
-class NiObject {
-public:
-    virtual ~NiObject();
-    unsigned int refCount;
-};
 class NiTimeController : public NiObject {
 public:
     NiTimeController();
@@ -204,13 +200,6 @@ struct MemoryContextScope {
 };
 
 // The base of Gamebryo's streamable objects: a vtable and a reference count.  src: RTTI
-class NiObject {
-public:
-    virtual ~NiObject();
-protected:
-    uint32_t refCount;
-};
-
 // src: RTTI
 class NiTimeController : public NiObject {
 public:

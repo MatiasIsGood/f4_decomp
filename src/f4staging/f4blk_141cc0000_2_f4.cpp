@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
+#include "NiObject.h"
 
 // @f4 0x141cc2a50
 namespace f4m_141cc2a50 {
@@ -176,12 +177,6 @@ template <class T, class Allocator> class BSTArray {
 public:
     Allocator allocator;
     BSTArrayBase count;
-};
-
-class NiObject {
-public:
-    virtual ~NiObject();
-    uint32_t refCount;
 };
 
 struct NiTransform {

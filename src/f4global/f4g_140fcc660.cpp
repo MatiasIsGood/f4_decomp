@@ -6,6 +6,7 @@
 #include "BaseFormComponent.h"
 #include "CHUNK_ID.h"
 #include "ENUM_FORM_ID.h"
+#include "NiObject.h"
 #include "TESFileContainer.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -216,8 +217,6 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandleM
 
 // RTTI at the NiAVObject vtable (0x142e150a8) establishes the base chain.
 // Only the prefix through the world transform is needed here.
-class NiObject : public NiRefObject {};
-
 class NiObjectNET : public NiObject
 {
 public:

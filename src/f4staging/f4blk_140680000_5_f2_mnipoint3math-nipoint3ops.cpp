@@ -4,6 +4,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFaceGenAnimationData.h"
+#include "NiExtraData.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiMatrix3.h"
@@ -31,7 +32,6 @@ class NiCamera;
 class NiCloningProcess;
 class NiControllerManager;
 class NiCullingProcess;
-class NiExtraData;
 class NiGeometry;
 class NiLight;
 class NiNode;
@@ -139,12 +139,6 @@ public:
 };
 
 // src: PDB 1.10.155 (base NiExtraData, the size, 0x18)
-class NiExtraData : public NiObject
-{
-public:
-    unsigned char unknown010[0x8];
-};
-
 // src: PDB 1.10.155 (members, the size, 0x10)
 class NiBound
 {

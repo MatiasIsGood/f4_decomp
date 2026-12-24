@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NiExtraData.h"
 
 // src: PC_PDB_2019 0x141baaa40
 
@@ -56,15 +57,6 @@ class NiStream
 public:
     uint8_t m_reserved[0x398];
     NiBinaryStream* m_pkIstr;                   // 0x398
-};
-
-class NiExtraData
-{
-public:
-    virtual ~NiExtraData();
-
-private:
-    uint8_t m_reserved[0x10];
 };
 
 class BSPositionData : public NiExtraData

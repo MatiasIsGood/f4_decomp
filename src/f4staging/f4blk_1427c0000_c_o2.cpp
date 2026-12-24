@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -450,7 +451,6 @@ void* AllocWithTag_1427cc300()
 namespace f4m_1427cc390 {
 class NiObjectGroup;
 class NiSearchPath;
-class NiObject;
 class NiTimeController;
 class NiExtraDataContainer;
 class BSFadeNode;
@@ -577,7 +577,6 @@ public:
     virtual void LoadBinary(NiStream& stream);
 };
 
-class NiObject : public NiRefObject {};
 class NiObjectNET : public NiObject {
     BSFixedString name;
     NiPointer<NiTimeController> controllers;
@@ -721,10 +720,6 @@ public:
     T* m_pObject;
 };
 
-class NiObject : public NiRefObject
-{
-};
-
 class BSTextureSet : public NiObject
 {
 };
@@ -854,7 +849,6 @@ extern "C" bool FUN_1427cc660(Cls_1427cc660* self, void* arg)
 
 // @f4 0x1427cc6d0
 namespace f4m_1427cc6d0 {
-class NiObject;
 
 // src: PC_PDB_2019 (class name)
 class NiBinaryStream
