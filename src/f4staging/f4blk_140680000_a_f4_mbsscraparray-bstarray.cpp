@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFaceGenAnimationData.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
@@ -140,12 +141,6 @@ class BSGeometry : public NiAVObject {
 public:
     uint8_t pad010[0x140 - 0x10];
     BSSkin::Instance* spSkinInstance;
-};
-
-class BSFaceGenAnimationData {
-public:
-    BSFaceGenAnimationData();
-    uint8_t pad[0x2e8];
 };
 
 class BSFaceGenNiNode : public NiAVObject {

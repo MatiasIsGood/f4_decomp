@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e70000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFaceGenAnimationData.h"
 #include <intrin.h>
 
 // @f4 0x140e73480
@@ -15,7 +16,6 @@ class TESRace;
 class TESIdleForm;
 class BGSAction;
 class BSFurnitureMarker;
-class BSFaceGenAnimationData;
 class Actor;
 
 enum SEX { SEX_MALE, SEX_FEMALE };
@@ -245,15 +245,6 @@ public:
     BSPointerHandle<TESObjectREFR> hCurrentFurniture;  // 3A8
     char pad3AC[0x47C - 0x3AC];
     unsigned int uiCurrentFurnitureMarkerID;  // 47C
-};
-
-class BSFaceGenAnimationData
-{
-public:
-    char pad0[0x2DB];
-    bool bDead;  // 2DB
-
-    void SetDead(bool abDead, bool abImmediate);
 };
 
 class BGSDefaultObjectManager

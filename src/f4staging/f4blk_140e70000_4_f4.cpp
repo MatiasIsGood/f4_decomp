@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e70000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFaceGenAnimationData.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 
@@ -338,15 +339,6 @@ public:
 };
 
 extern PlayerCamera* DAT_1458ceb28;   // PlayerCamera::pinstanceS
-
-class BSFaceGenAnimationData
-{
-public:
-    void SetDead(bool abDead, bool abImmediate);
-
-    uint8_t pad000[0x2db];
-    bool bDead;   // 2DB (stand-in name)
-};
 
 class MiddleHighProcessData;
 

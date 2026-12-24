@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "AITimer.h"
 #include "ActorPackage.h"
+#include "BSFaceGenAnimationData.h"
 #include "BSPointerHandle.h"
 #include "BSSimpleList.h"
 #include "Actor.h"
@@ -16,14 +17,6 @@ struct ObjectstoAcquire;
 class TESBoundObject;
 class TESObjectREFR;
 
-class BSSoundHandle
-{
-public:
-    unsigned int iSoundID;   // 0x0
-    bool bAssumeSuccess;   // 0x4
-    unsigned char eState;   // 0x5
-};
-
 class LipSynchAnim;
 
 // The resource database traits of the lip-synch animations (private stand-ins for the BSResource templates).
@@ -32,15 +25,6 @@ namespace LipSynchAnimDB
     struct DBTraits {};
 }
 
-namespace BSResource
-{
-    template <class T0> class EntryDB {};
-    template <class T0, class T1> struct EntryDBTraits { struct CArgs {}; };
-    template <class T0, class T1> class Entry {};
-    template <class T0, class T1> class RHandleType { public: void* pData; };
-}
-
-typedef BSResource::RHandleType<BSResource::Entry<LipSynchAnim*, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits> >::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits> > LipSynchAnimHandle;
 
 namespace NonMorphFaceManagement
 {
@@ -50,108 +34,12 @@ namespace NonMorphFaceManagement
     };
 
     void RequestInstanceHandle(InstanceData& arData, unsigned int aiCount, const BSFixedString* apNames, IAnimationGraphManagerHolder& arHolder);
-    void SpeakSound(InstanceData& arData, const LipSynchAnimHandle& arhAnim, BSSoundHandle ahSound);
+    void SpeakSound(InstanceData& arData, const LipResourceHandle& arhAnim, BSSoundHandle ahSound);
 }
 
 struct HighProcessData
 {
     NonMorphFaceManagement::InstanceData faceData;   // 0x0
-};
-
-class BSFaceGenAnimationData
-{
-public:
-    uint64_t unk000;   // 0x0
-    uint64_t unk008;   // 0x8
-    uint64_t unk010;   // 0x10
-    uint64_t unk018;   // 0x18
-    uint64_t unk020;   // 0x20
-    uint64_t unk028;   // 0x28
-    uint64_t unk030;   // 0x30
-    uint64_t unk038;   // 0x38
-    uint64_t unk040;   // 0x40
-    uint64_t unk048;   // 0x48
-    uint64_t unk050;   // 0x50
-    uint64_t unk058;   // 0x58
-    uint64_t unk060;   // 0x60
-    uint64_t unk068;   // 0x68
-    uint64_t unk070;   // 0x70
-    uint64_t unk078;   // 0x78
-    uint64_t unk080;   // 0x80
-    uint64_t unk088;   // 0x88
-    uint64_t unk090;   // 0x90
-    uint64_t unk098;   // 0x98
-    uint64_t unk0A0;   // 0xa0
-    uint64_t unk0A8;   // 0xa8
-    uint64_t unk0B0;   // 0xb0
-    uint64_t unk0B8;   // 0xb8
-    uint64_t unk0C0;   // 0xc0
-    uint64_t unk0C8;   // 0xc8
-    uint64_t unk0D0;   // 0xd0
-    uint64_t unk0D8;   // 0xd8
-    uint64_t unk0E0;   // 0xe0
-    uint64_t unk0E8;   // 0xe8
-    uint64_t unk0F0;   // 0xf0
-    uint64_t unk0F8;   // 0xf8
-    uint64_t unk100;   // 0x100
-    uint64_t unk108;   // 0x108
-    uint64_t unk110;   // 0x110
-    uint64_t unk118;   // 0x118
-    uint64_t unk120;   // 0x120
-    uint64_t unk128;   // 0x128
-    uint64_t unk130;   // 0x130
-    uint64_t unk138;   // 0x138
-    uint64_t unk140;   // 0x140
-    uint64_t unk148;   // 0x148
-    uint64_t unk150;   // 0x150
-    uint64_t unk158;   // 0x158
-    uint64_t unk160;   // 0x160
-    uint64_t unk168;   // 0x168
-    uint64_t unk170;   // 0x170
-    uint64_t unk178;   // 0x178
-    uint64_t unk180;   // 0x180
-    uint64_t unk188;   // 0x188
-    uint64_t unk190;   // 0x190
-    uint64_t unk198;   // 0x198
-    uint64_t unk1A0;   // 0x1a0
-    uint64_t unk1A8;   // 0x1a8
-    uint64_t unk1B0;   // 0x1b0
-    uint64_t unk1B8;   // 0x1b8
-    uint64_t unk1C0;   // 0x1c0
-    uint64_t unk1C8;   // 0x1c8
-    uint64_t unk1D0;   // 0x1d0
-    uint64_t unk1D8;   // 0x1d8
-    uint64_t unk1E0;   // 0x1e0
-    uint64_t unk1E8;   // 0x1e8
-    uint64_t unk1F0;   // 0x1f0
-    uint64_t unk1F8;   // 0x1f8
-    uint64_t unk200;   // 0x200
-    uint64_t unk208;   // 0x208
-    uint64_t unk210;   // 0x210
-    uint64_t unk218;   // 0x218
-    uint64_t unk220;   // 0x220
-    uint64_t unk228;   // 0x228
-    uint64_t unk230;   // 0x230
-    uint64_t unk238;   // 0x238
-    uint64_t unk240;   // 0x240
-    uint64_t unk248;   // 0x248
-    uint64_t unk250;   // 0x250
-    uint64_t unk258;   // 0x258
-    uint64_t unk260;   // 0x260
-    uint64_t unk268;   // 0x268
-    uint64_t unk270;   // 0x270
-    uint64_t unk278;   // 0x278
-    uint64_t unk280;   // 0x280
-    uint64_t unk288;   // 0x288
-    uint64_t unk290;   // 0x290
-    uint64_t unk298;   // 0x298
-    uint64_t unk2A0;   // 0x2a0
-    uint64_t unk2A8;   // 0x2a8
-    uint64_t unk2B0;   // 0x2b0
-    uint64_t unk2B8;   // 0x2b8
-    uint64_t unk2C0;   // 0x2c0
-    BSSoundHandle hSound;   // 0x2c8
-    void SetLipSynchAnimResource(LipSynchAnimHandle& arhAnim);
 };
 
 class TESRace
@@ -428,15 +316,15 @@ public:
     bool InitializingPosition;   // 0xe6
 
     BSFaceGenAnimationData* GetFaceAnimationData(Actor& arActor);
-    void SetFacesLipSynchResourceAndSoundHandle(Actor& arActor, LipSynchAnimHandle& arhAnim, BSSoundHandle ahSound);
+    void SetFacesLipSynchResourceAndSoundHandle(Actor& arActor, LipResourceHandle& arhAnim, BSSoundHandle ahSound);
 };
 
-void AIProcess::SetFacesLipSynchResourceAndSoundHandle(Actor& arActor, LipSynchAnimHandle& arhAnim, BSSoundHandle ahSound)
+void AIProcess::SetFacesLipSynchResourceAndSoundHandle(Actor& arActor, LipResourceHandle& arhAnim, BSSoundHandle ahSound)
 {
     BSFaceGenAnimationData* pFaceAnimationData = GetFaceAnimationData(arActor);
     if (pFaceAnimationData)
     {
-        pFaceAnimationData->hSound = ahSound;
+        pFaceAnimationData->hCurrentSound = ahSound;
         pFaceAnimationData->SetLipSynchAnimResource(arhAnim);
         return;
     }

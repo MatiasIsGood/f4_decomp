@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140680000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSFaceGenAnimationData.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "NiTransform.h"
@@ -148,31 +149,6 @@ public:
     unsigned char ucType;
     bool Registered;
     unsigned char unknown15a[0x6];
-};
-enum SEX
-{
-    SEX_NONE = -1,
-    SEX_MALE = 0,
-    SEX_FEMALE = 1,
-    SEX_COUNT = 2
-};
-class BSFaceGenAnimationData : public NiExtraData
-{
-public:
-    bool Update(float afTime, bool abProceduralBlinking);
-    void ResetCurrentMorphs(float afTime);
-    bool GetChangedLastUpdate() const { return bChangedLastUpdate; }
-    bool GetMustUpdate() const { return bMustUpdate; }
-    bool GetDead() const { return bDead; }
-    void SetMustUpdate(bool abMustUpdate) { bMustUpdate = abMustUpdate; }
-    void SetSex(SEX aeSex) { eSex = aeSex; }
-    unsigned char unknown018[0x2c0];
-    bool bChangedLastUpdate;
-    bool bMustUpdate;
-    unsigned char unknown2da;
-    bool bDead;
-    SEX eSex;
-    unsigned char unknown2e0[0x8];
 };
 class NiUpdateData
 {

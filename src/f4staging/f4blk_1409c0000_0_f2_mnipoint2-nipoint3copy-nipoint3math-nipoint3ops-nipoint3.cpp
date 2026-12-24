@@ -6,6 +6,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFaceGenAnimationData.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
 #include "NiPointer.h"
@@ -62,11 +63,6 @@ static inline bool operator==(const NiPoint2& a, const NiPoint2& b) {
 static inline bool operator!=(const NiPoint2& a, const NiPoint2& b) {
     return a.x != b.x || a.y != b.y;
 }
-
-class BSFaceGenAnimationData {
-  public:
-    void SetLidsToFollowEyes(float afEyeUpDown);
-};
 
 extern NiPoint2 DAT_145c08fd8;     // NiPoint2::ZERO
 extern unsigned int DAT_146721cc4; // which of the two texture offsets is current
